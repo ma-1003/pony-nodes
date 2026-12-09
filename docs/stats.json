@@ -1,43 +1,34 @@
 {
-  "updated_at": "2026-12-09 23:14:05",
+  "updated_at": "2026-12-09 23:37:45",
   "updated_at_tz": "Asia/Shanghai",
-  "total": 500,
-  "total_deduped": 1906,
+  "total": 16,
+  "total_deduped": 4916,
   "tested": true,
+  "verify_mode": "e2e_proxy",
+  "e2e_verified": 10,
+  "avg_latency_ms": 2389,
   "reason": "",
-  "tcp_passed": 1777,
-  "tcp_total": 1906,
+  "tcp_passed": 16,
+  "tcp_total": 2207,
   "by_country": {
-    "Other": 409,
-    "DE": 20,
-    "US": 18,
-    "GB": 10,
-    "NL": 7,
-    "SG": 7,
-    "HK": 4,
-    "FI": 4,
-    "JP": 3,
-    "IN": 3,
-    "SE": 3,
-    "RU": 3,
-    "TW": 3,
-    "CH": 2,
-    "FR": 1,
-    "DK": 1,
-    "KR": 1,
-    "PL": 1
+    "Other": 8,
+    "US": 3,
+    "RU": 1,
+    "NL": 1,
+    "CH": 1,
+    "SE": 1,
+    "HK": 1
   },
   "by_protocol": {
-    "trojan": 396,
-    "vless": 86,
-    "vmess": 14,
-    "anytls": 4
+    "vless": 8,
+    "vmess": 6,
+    "trojan": 2
   },
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
       "fetched": true,
-      "count": 120
+      "count": 183
     },
     {
       "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
@@ -47,7 +38,7 @@
     {
       "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt",
       "fetched": true,
-      "count": 1661
+      "count": 1237
     },
     {
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en",
@@ -57,12 +48,12 @@
     {
       "url": "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
       "fetched": true,
-      "count": 104
+      "count": 94
     },
     {
-      "url": "https://raw.githubusercontent.com/clashfreenodecom/clashfreenode.com/main/feed/clash-20261209.yaml",
+      "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
       "fetched": true,
-      "count": 0
+      "count": 3381
     }
   ]
 }

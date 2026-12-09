@@ -1038,7 +1038,7 @@ a {
 
     <div class="kpi-card">
       <div class="kpi-label">
-        <span>TCP 测活通过率</span>
+        <span>端到端实测延迟</span>
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
       </div>
       <div class="kpi-value" id="kpi-rate"><span class="skeleton"></span></div>
@@ -1508,9 +1508,15 @@ a {
       const passed = Number(s.tcp_passed || 0);
       const tcpTotal = Number(s.tcp_total || 0);
       const pct = tcpTotal > 0 ? ((passed / tcpTotal) * 100) : 0;
-      rateEl.textContent = pct.toFixed(1) + '%';
-      barEl.style.width = Math.min(pct, 100).toFixed(1) + '%';
-      testedEl.textContent = `TCP 通过 ${passed.toLocaleString()} / ${tcpTotal.toLocaleString()}`;
+      if (s.verify_mode === 'e2e_proxy') {
+        rateEl.textContent = s.avg_latency_ms ? (s.avg_latency_ms + ' ms') : (pct.toFixed(1) + '%');
+        barEl.style.width = Math.min(Math.max(pct * 5, 18), 100).toFixed(1) + '%';
+        testedEl.textContent = `实测可用 ${passed} / ${tcpTotal.toLocaleString()} (E2E 204)`;
+      } else {
+        rateEl.textContent = pct.toFixed(1) + '%';
+        barEl.style.width = Math.min(pct, 100).toFixed(1) + '%';
+        testedEl.textContent = `TCP 通过 ${passed.toLocaleString()} / ${tcpTotal.toLocaleString()}`;
+      }
     } else {
       rateEl.textContent = '未测活';
       barEl.style.width = '100%';
