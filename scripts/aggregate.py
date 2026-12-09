@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """pony-nodes: aggregate public free proxy nodes, dedupe, real E2E liveness-test, publish.
 
-Sources are public aggregators only, no login required.
+Sources: public aggregators + wild-hunting aggregators + Telegram web preview.
+Phase 1 wild hunt (2026-12-10, no API key needed):
+  - New upstream aggregators that themselves hunt Telegram/blogs (nodesradar,
+    Au1rxx, 0xRadikal verified, mahdibland sub_merge, Barabama per-site crawls)
+  - Telegram web preview t.me/s/<channel> (no login): raw node links + the
+    subscription URLs posted in the channel (fetched one level deep).
+  - Note: some TG channels post nodes as images (e.g. @jichangcha) - those
+    yield 0 text links and are kept in the list for future OCR, not counted on.
+No FOFA / Telegram API in Phase 1. Liveness strategy untouched.
 Upgrades liveness checking from TCP-only to real protocol verification:
   - Trojan & VLESS (tcp/ws + tls/none): real end-to-end proxy request to cp.cloudflare.com/generate_204
   - VMess (ws/tls): real TLS + WebSocket 101 Upgrade handshake
@@ -24,6 +32,7 @@ import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, unquote, urlparse
+import html as html_lib
 
 try:
     import yaml
@@ -36,12 +45,36 @@ DIST = os.path.join(ROOT, "dist")
 DOCS = os.path.join(ROOT, "docs")
 
 SOURCES = [
+    # --- Phase 1: wild-hunting aggregators first (verified, high live rate) ---
+    # nodesradar: tested every 6h, ranked by 28-test pass rate, ~494 links
+    "https://radarhub.top/v2ray.txt",
+    # Au1rxx: hourly, sing-box HTTP-204 verified, ~1800 links (per-line base64)
+    "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
+    # 0xRadikal verified: every 15m, 3-round verified, ~1110 links
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
+    # --- original 6 aggregators ---
     "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
     "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
     "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt",
     "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en",
     "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
     "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+    # --- Phase 1 bulk wild sources (large, lower live rate, last) ---
+    # mahdibland V2RayAggregator: scrapes TG/blogs/public subs, default branch master
+    "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
+    # Barabama FreeNodes: per-site crawler, daily 12:00
+    "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/nodev2ray.txt",
+    "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashnode.txt",
+]
+
+# Telegram web preview, no API key / no login. Raw links + posted sub URLs.
+# jichangcha / freenodedaily mostly post images -> expect 0 text links there.
+TELEGRAM_CHANNELS = [
+    "proxygogogo",  # raw links + sub.proxygo.org rotating sub URLs
+    "CNTCafe",
+    "dns68",        # posts zhuhai.uk/subs/TG-@dns68-*.txt
+    "freenodedaily",
+    "jichangcha",
 ]
 
 LINK_RE = re.compile(
@@ -108,6 +141,58 @@ def fetch(url, timeout=25):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", errors="ignore")
 
+
+
+SUB_URL_RE = re.compile(
+    r'https?://[^\s"\'<>]+(?:v2ray\.php\?key=[A-Za-z0-9]+|/subs/[^\s"\'<>]*\.txt|/sub[^\s"\'<>]*|\.txt|\.yaml|\.yml)'
+)
+
+def fetch_telegram_channels(channels=TELEGRAM_CHANNELS):
+    """Fetch t.me/s/<channel> pages (no login) and the sub URLs posted there.
+
+    Returns list of (label, text). Raw node links are in the page HTML itself;
+    sub URLs are fetched one level deep. Best-effort: any failure -> skip.
+    """
+    out = []
+    seen_sub = set()
+    for ch in channels:
+        url = f"https://t.me/s/{ch}"
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+            )
+            with urllib.request.urlopen(req, timeout=20) as r:
+                page = r.read().decode("utf-8", errors="ignore")
+        except Exception as e:
+            print(f"TG {ch}: FAIL {e}")
+            out.append((f"telegram:{ch}", ""))
+            continue
+        page = html_lib.unescape(page)
+        out.append((f"telegram:{ch}", page))
+        # sub URLs posted in the channel, e.g. sub.proxygo.org/v2ray.php?key=...,
+        # zhuhai.uk/subs/TG-@dns68-*.txt - fetch each once, max 5 per channel
+        subs = []
+        for m in SUB_URL_RE.findall(page):
+            u = m.rstrip(".,)")
+            if "t.me" in u or "telegram.org" in u or "telesco.pe" in u or "cdn" in u or "muse.ai" in u or "/files/" in u:
+                continue
+            if u in seen_sub:
+                continue
+            seen_sub.add(u)
+            subs.append(u)
+        for u in subs[:5]:
+            try:
+                req = urllib.request.Request(
+                    u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+                )
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    txt = r.read().decode("utf-8", errors="ignore")
+                out.append((f"telegram-sub:{ch}:{u[:60]}", txt))
+                print(f"TG {ch} sub {u[:60]} -> {len(txt)}B")
+            except Exception as e:
+                print(f"TG {ch} sub {u[:60]}: FAIL {e}")
+        time.sleep(1)
+    return out
 
 def extract_links(text):
     links = LINK_RE.findall(text)
@@ -600,6 +685,38 @@ def main():
         except Exception as e:
             sources_stat.append({"url": url, "fetched": False, "count": 0, "error": str(e)[:120]})
             print(f"FAIL {url}: {e}")
+
+    # --- Phase 1 wild hunt: Telegram web preview (no API key) ---
+    for label, text in fetch_telegram_channels():
+        if not text:
+            sources_stat.append({"url": label, "fetched": False, "count": 0})
+            continue
+        links = extract_links(text)
+        kept = 0
+        for link in links:
+            parsed = parse_link(link)
+            if not parsed or not parsed["host"] or not parsed["port"]:
+                continue
+            key = (parsed["proto"], parsed["host"], parsed["port"], parsed["user"])
+            if key in seen:
+                continue
+            backend_key = (parsed["proto"], (parsed.get("sni") or parsed.get("ws_host") or parsed["host"]).lower(), parsed["user"])
+            if domain_user_count[backend_key] >= 3:
+                continue
+            seen.add(key)
+            domain_user_count[backend_key] += 1
+            parsed["country"] = country_of(parsed["name"])
+            nodes.append(parsed)
+            kept += 1
+        sources_stat.append({"url": label, "fetched": True, "count": kept})
+        print(f"OK {label} -> {kept} new (raw links in page: {len(links)})")
+
+    # Freshest first: Telegram nodes were appended last, move them to the
+    # front so they are inside the 3500-candidate test cap (source order only,
+    # liveness test itself unchanged).
+    _tg_start = len(nodes) - sum(s["count"] for s in sources_stat if str(s["url"]).startswith("telegram"))
+    if _tg_start < len(nodes):
+        nodes = nodes[_tg_start:] + nodes[:_tg_start]
 
     print(f"deduped total (after anti-spam): {len(nodes)}")
 
