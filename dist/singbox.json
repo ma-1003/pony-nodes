@@ -1,0 +1,3614 @@
+{
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "tag": "Other-vless-001",
+      "server": "45.62.114.36",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b789f9f2-4c24-49f5-8c8d-d023b8777f3f",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-002",
+      "server": "162.159.152.4",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "f2a73750-3087-48ff-a763-1348c15dce68",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-003",
+      "server": "164.92.228.56",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b789f9f2-4c24-49f5-8c8d-d023b8777f3f",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-004",
+      "server": "45.135.235.255",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "fc8c97f4-2864-4ded-9c16-c0393c49831a",
+      "flow": ""
+    },
+    {
+      "tag": "US-vmess-001",
+      "server": "141.193.213.20",
+      "server_port": 8443,
+      "type": "vmess",
+      "uuid": "bd67fcd2-ec34-40a6-aac6-67731f2d7011",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "JP-vmess-001",
+      "server": "168.138.43.75",
+      "server_port": 80,
+      "type": "vmess",
+      "uuid": "11c3627f-31e8-4695-dfbd-34076e2f1f5d",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "US-vmess-002",
+      "server": "141.193.213.21",
+      "server_port": 8443,
+      "type": "vmess",
+      "uuid": "bd67fcd2-ec34-40a6-aac6-67731f2d7011",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "IN-vmess-001",
+      "server": "152.67.8.205",
+      "server_port": 80,
+      "type": "vmess",
+      "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "US-vmess-003",
+      "server": "169.197.141.159",
+      "server_port": 443,
+      "type": "vmess",
+      "uuid": "ee716238-0808-4db5-a6be-145dab475114",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "US-vmess-004",
+      "server": "avgobeat.org",
+      "server_port": 443,
+      "type": "vmess",
+      "uuid": "ee716238-0808-4db5-a6be-145dab475114",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "DE-vmess-001",
+      "server": "172.104.240.130",
+      "server_port": 8080,
+      "type": "vmess",
+      "uuid": "1100b632-d82f-4427-ae6b-608cbeb48d46",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "DE-vmess-002",
+      "server": "vlesse.fsonwon.tech",
+      "server_port": 443,
+      "type": "vmess",
+      "uuid": "1100b632-d82f-4427-ae6b-608cbeb48d46",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "DE-vmess-003",
+      "server": "vlesse.fsonwon.tech",
+      "server_port": 8080,
+      "type": "vmess",
+      "uuid": "1100b632-d82f-4427-ae6b-608cbeb48d46",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "GB-vmess-001",
+      "server": "uk01a.anyco.vip",
+      "server_port": 443,
+      "type": "vmess",
+      "uuid": "9242ddb3-4b5c-451e-890a-7d7294a28f8f",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "DE-vmess-004",
+      "server": "172.104.240.130",
+      "server_port": 443,
+      "type": "vmess",
+      "uuid": "1100b632-d82f-4427-ae6b-608cbeb48d46",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "FR-vless-001",
+      "server": "152.228.162.19",
+      "server_port": 80,
+      "type": "vless",
+      "uuid": "25f86cb1-2140-4085-abcb-c3a0ea7a4be0",
+      "flow": ""
+    },
+    {
+      "tag": "FR-vless-002",
+      "server": "ov-france1.09vpn.com",
+      "server_port": 80,
+      "type": "vless",
+      "uuid": "f5c47e9c-914a-4a91-a81e-a5a77bc10fc1",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-001",
+      "server": "31.77.131.6",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "31bb50c4-06cf-43f0-a599-71cc3e76dc10",
+      "flow": ""
+    },
+    {
+      "tag": "US-trojan-001",
+      "server": "bestcdn2.868863.xyz",
+      "server_port": 2096,
+      "type": "trojan",
+      "password": "8ac125bd-8201-4426-b1da-2628e8a3519c"
+    },
+    {
+      "tag": "Other-vless-005",
+      "server": "proxyip.lv.cmliussss.net",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "dcf8afe4-f082-43cd-9c7e-efabc25fa905",
+      "flow": ""
+    },
+    {
+      "tag": "US-trojan-002",
+      "server": "bestcdn2.868863.xyz",
+      "server_port": 2087,
+      "type": "trojan",
+      "password": "8ac125bd-8201-4426-b1da-2628e8a3519c"
+    },
+    {
+      "tag": "Other-vless-006",
+      "server": "109.224.231.4",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "3e0d1767-7d1b-49ca-80b1-134926d6aaac",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-007",
+      "server": "109.224.231.4",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "69e67b28-2e41-4ded-b66e-5a1bba9d4cfd",
+      "flow": ""
+    },
+    {
+      "tag": "DK-vless-001",
+      "server": "193.180.209.28",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "5d7b401c-78fa-4254-872e-6d42bf7e75ec",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-001",
+      "server": "141.98.41.20",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "5d7b401c-78fa-4254-872e-6d42bf7e75ec",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-002",
+      "server": "172.66.0.118",
+      "server_port": 8443,
+      "type": "vless",
+      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-003",
+      "server": "mild-wolf.nyc.boxd.sh",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "c8cd6460-ca0d-4d73-875b-abf6e7cf436e",
+      "flow": ""
+    },
+    {
+      "tag": "HK-vless-001",
+      "server": "45.135.119.123",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "5d7b401c-78fa-4254-872e-6d42bf7e75ec",
+      "flow": ""
+    },
+    {
+      "tag": "SG-vless-001",
+      "server": "43.160.254.163",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "5d7b401c-78fa-4254-872e-6d42bf7e75ec",
+      "flow": ""
+    },
+    {
+      "tag": "IN-vless-001",
+      "server": "xray-dmr3b3hy-calm-maple-7.cloady.io",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "06a5afa1-2bbc-a5d1-1770-becd1089c636",
+      "flow": ""
+    },
+    {
+      "tag": "IN-vless-002",
+      "server": "xray-ikmqcro3-rapid-river-6.cloady.io",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "213224a4-6cd1-b7f4-8bbc-4f50e5ed847b",
+      "flow": ""
+    },
+    {
+      "tag": "SG-vless-002",
+      "server": "161.118.227.139",
+      "server_port": 8443,
+      "type": "vless",
+      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
+      "flow": ""
+    },
+    {
+      "tag": "CH-vless-001",
+      "server": "194.147.173.117",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "fda89998-7e9a-4494-857a-cd0d00661b58",
+      "flow": ""
+    },
+    {
+      "tag": "SG-vless-003",
+      "server": "47.84.59.83",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b789f9f2-4c24-49f5-8c8d-d023b8777f3f",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-002",
+      "server": "188.164.248.110",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "13134515-adc7-404b-8d2a-f9ad99e8dcbd",
+      "flow": ""
+    },
+    {
+      "tag": "SE-vless-001",
+      "server": "51.20.160.11",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "fda89998-7e9a-4494-857a-cd0d00661b58",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-001",
+      "server": "31.76.29.167",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "90a7ce1b-39bc-4297-b427-456aca5fad01",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-004",
+      "server": "chuixuecf.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-002",
+      "server": "91.98.97.161",
+      "server_port": 48544,
+      "type": "vless",
+      "uuid": "edc2eab1-0fd6-4d8c-948e-37a4348ee2e4",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-003",
+      "server": "89.124.99.206",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-004",
+      "server": "135.126.12.63",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "ef425596-cebf-4b9a-a717-e8723a9af17c",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-005",
+      "server": "150.241.87.52",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "ecc0e60a-f2cc-4266-8353-b228df89730a",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-003",
+      "server": "163.245.42.56",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-004",
+      "server": "163.245.42.48",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-005",
+      "server": "9.247.23.209",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-006",
+      "server": "104.164.82.74",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-005",
+      "server": "195.206.235.72",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "26843758-24de-4f76-b5d0-624038e353c4",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-008",
+      "server": "212.2.36.103",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "ba93203b-4f07-4bd1-a170-6f19d93665bf",
+      "flow": ""
+    },
+    {
+      "tag": "US-vmess-005",
+      "server": "172.245.106.236",
+      "server_port": 23567,
+      "type": "vmess",
+      "uuid": "94b804fa-f7f0-4105-9544-ec667c876bee",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "DE-vless-006",
+      "server": "153.56.228.241",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "2d0e52a0-2600-46a2-9b98-14ac868ce341",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-007",
+      "server": "153.52.85.198",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "26843758-24de-4f76-b5d0-624038e353c4",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-006",
+      "server": "79.182.70.192",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "26843758-24de-4f76-b5d0-624038e353c4",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-009",
+      "server": "196.196.148.227",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "2d0e52a0-2600-46a2-9b98-14ac868ce341",
+      "flow": ""
+    },
+    {
+      "tag": "US-vmess-006",
+      "server": "38.22.17.197",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "RU-vless-001",
+      "server": "9a7c6ct.msk5.hopnode.icu",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-001",
+      "server": "8d3887t.nl25.h1clayd.shop",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "2d6b68d0-8376-4338-8225-db1c8226a6eb",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-002",
+      "server": "71b840t.de7.h1clayd.click",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "26843758-24de-4f76-b5d0-624038e353c4",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-010",
+      "server": "196.242.10.64",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "f89f6a45-0ef5-463e-b0ce-10ceb7ba6044",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-003",
+      "server": "bdc5a0t.lt3.h1clayd.click",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "891f0db1-7a8c-40b5-9c47-39f540e12c64",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-004",
+      "server": "55661dt.nl9.hopnode.icu",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "1921f41b-3860-4a73-93c1-2d89e7b44b0b",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-005",
+      "server": "c3c488t.de27.hopnode.icu",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "flow": ""
+    },
+    {
+      "tag": "RU-vless-002",
+      "server": "155.212.190.83",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "IMBAVPN_ebe820b6_1_1",
+      "flow": ""
+    },
+    {
+      "tag": "RU-vless-003",
+      "server": "155.212.190.83",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "9d5eed7b-48f6-5c06-a080-f41e378dffa8",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-008",
+      "server": "185.134.203.106",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "11fbe374-35e9-45f7-8402-01a7b6842768",
+      "flow": ""
+    },
+    {
+      "tag": "TW-vless-001",
+      "server": "free.fugui.lol",
+      "server_port": 19482,
+      "type": "vless",
+      "uuid": "a76b07ff-6fde-48d3-9c00-17a17ec3850d",
+      "flow": ""
+    },
+    {
+      "tag": "TW-vless-002",
+      "server": "free.fugui.lol",
+      "server_port": 47396,
+      "type": "vless",
+      "uuid": "36edddde-95f7-4f30-966e-6c19c737ef55",
+      "flow": ""
+    },
+    {
+      "tag": "RU-vless-004",
+      "server": "nl-ams-ovh-01.kolhoz.fuck-rkn.xyz",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "3fca127d-f515-4afe-8742-32478fc784e4",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-011",
+      "server": "196.242.3.9",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-009",
+      "server": "153.56.231.249",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "f89f6a45-0ef5-463e-b0ce-10ceb7ba6044",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-010",
+      "server": "ger10.starmy.store",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
+      "flow": ""
+    },
+    {
+      "tag": "SE-vless-002",
+      "server": "94.185.83.38",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "c1e03378-a52a-0002-898a-1edd57c26ed5",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-011",
+      "server": "193.148.253.75",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-012",
+      "server": "45.15.179.54",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "891f0db1-7a8c-40b5-9c47-39f540e12c64",
+      "flow": ""
+    },
+    {
+      "tag": "FI-vless-001",
+      "server": "164.5.225.125",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "1921f41b-3860-4a73-93c1-2d89e7b44b0b",
+      "flow": ""
+    },
+    {
+      "tag": "FI-vless-002",
+      "server": "164.5.225.144",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "1921f41b-3860-4a73-93c1-2d89e7b44b0b",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-007",
+      "server": "47.251.163.147",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "0aa4c943-cb18-4c8c-80be-34424b93ee29",
+      "flow": ""
+    },
+    {
+      "tag": "FI-vless-003",
+      "server": "static.237.152.62.46.clients.your-server.de",
+      "server_port": 8009,
+      "type": "vless",
+      "uuid": "d5d738da-85e7-5ed0-fad0-491488c77ccf",
+      "flow": ""
+    },
+    {
+      "tag": "SG-vless-004",
+      "server": "103.106.229.177",
+      "server_port": 21004,
+      "type": "vless",
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-013",
+      "server": "45.92.143.22",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-007",
+      "server": "87.58.203.180",
+      "server_port": 8443,
+      "type": "vless",
+      "uuid": "655be710-3419-4bd8-8e74-27636bb9f041",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-006",
+      "server": "95e489t.pl17.hopnode.icu",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "flow": ""
+    },
+    {
+      "tag": "FI-vless-004",
+      "server": "46.62.152.237",
+      "server_port": 8009,
+      "type": "vless",
+      "uuid": "d5d738da-85e7-5ed0-fad0-491488c77ccf",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-008",
+      "server": "13.141.36.164",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "891f0db1-7a8c-40b5-9c47-39f540e12c64",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-009",
+      "server": "87.58.203.176",
+      "server_port": 8443,
+      "type": "vless",
+      "uuid": "6e79ac0c-fe6a-4160-9ce3-27bc98a8d8dd",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-014",
+      "server": "196.196.148.85",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-010",
+      "server": "87.58.203.170",
+      "server_port": 8443,
+      "type": "vless",
+      "uuid": "57f04d25-ae16-465d-ae51-317eef24f89d",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-012",
+      "server": "4263735de24626gem.garluma.ir",
+      "server_port": 3393,
+      "type": "vless",
+      "uuid": "845f5627-0cbb-4bd1-b1ce-f50836a18ee9",
+      "flow": ""
+    },
+    {
+      "tag": "TW-vless-003",
+      "server": "free.fugui.lol",
+      "server_port": 19482,
+      "type": "vless",
+      "uuid": "36edddde-95f7-4f30-966e-6c19c737ef55",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-008",
+      "server": "demsn.welnax.ir",
+      "server_port": 9443,
+      "type": "vless",
+      "uuid": "7a46821a-fbd6-36e8-6a92-31b25d114920",
+      "flow": ""
+    },
+    {
+      "tag": "US-trojan-003",
+      "server": "sclass-c2.catcat321.com",
+      "server_port": 20003,
+      "type": "trojan",
+      "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
+    },
+    {
+      "tag": "RU-vless-005",
+      "server": "82.202.180.133",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "ada7e824-5efe-46f9-bbe9-0568f7798800",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-009",
+      "server": "130.12.102.125",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "6429d27e-a7d4-4e04-ae57-e88243fbbfe3",
+      "flow": ""
+    },
+    {
+      "tag": "NL-vless-011",
+      "server": "13.141.51.162",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "1921f41b-3860-4a73-93c1-2d89e7b44b0b",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-013",
+      "server": "24c-48cf-8-de-d.vitaminp.ir",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "109fe686-024c-48cf-8f74-6a8e938a0464",
+      "flow": ""
+    },
+    {
+      "tag": "SG-vless-005",
+      "server": "119.161.102.60",
+      "server_port": 12960,
+      "type": "vless",
+      "uuid": "d18884a7-5319-4e12-96d1-aba749b91b35",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-014",
+      "server": "212.17.225.65",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-015",
+      "server": "194.87.138.206",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-015",
+      "server": "152.53.182.222",
+      "server_port": 8443,
+      "type": "vless",
+      "uuid": "9e42c913-9d18-46ba-8017-93bcd6fce6c2",
+      "flow": ""
+    },
+    {
+      "tag": "FI-vless-005",
+      "server": "138.124.121.153",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "36c7a91d-d589-4c26-ac59-a4999d700eb2",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-007",
+      "server": "bdc5a0t.lt1.h1clayd.click",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "891f0db1-7a8c-40b5-9c47-39f540e12c64",
+      "flow": ""
+    },
+    {
+      "tag": "JP-vless-001",
+      "server": "chuixuevl1.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "JP-vless-002",
+      "server": "chuixuevl2.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "SG-vless-006",
+      "server": "chuixuevl5.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "SG-vless-007",
+      "server": "chuixuevl6.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "HK-vless-002",
+      "server": "chuixuevl9.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "HK-vless-003",
+      "server": "chuixuevl10.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "TW-vless-004",
+      "server": "chuixuevl13.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "KR-vless-001",
+      "server": "chuixuevl15.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "US-vless-010",
+      "server": "chuixuevl17.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "GB-vless-008",
+      "server": "chuixuevl20.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-016",
+      "server": "chuixuevl22.blowingsnowclouds.cc",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "32931daa-15d3-48e6-b5ca-fa51ea3af879",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vmess-005",
+      "server": "91.107.169.224",
+      "server_port": 80,
+      "type": "vmess",
+      "uuid": "014f8bf6-9221-4f99-838f-4c16ca90334f",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "tag": "GB-vless-009",
+      "server": "c2a3fcg.de27.hopnode.icu",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-016",
+      "server": "45.95.169.31",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
+      "flow": ""
+    },
+    {
+      "tag": "DE-vless-017",
+      "server": "153.56.230.6",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "flow": ""
+    },
+    {
+      "tag": "Other-vless-017",
+      "server": "89.150.40.253",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "flow": ""
+    },
+    {
+      "tag": "PL-vless-001",
+      "server": "a5f590g.nl26.hopnode.icu",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "1921f41b-3860-4a73-93c1-2d89e7b44b0b",
+      "flow": ""
+    },
+    {
+      "tag": "SE-vless-003",
+      "server": "212.2.36.103",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "6b15d456-3843-411d-9812-da7a57df4e0a",
+      "flow": ""
+    },
+    {
+      "tag": "CH-vless-002",
+      "server": "153.56.229.45",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "flow": ""
+    },
+    {
+      "tag": "Other-trojan-001",
+      "server": "104.20.21.144",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-002",
+      "server": "104.20.21.155",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-003",
+      "server": "104.20.21.162",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-004",
+      "server": "104.20.21.186",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-005",
+      "server": "104.20.21.187",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-006",
+      "server": "104.20.21.199",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-007",
+      "server": "104.20.21.20",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-008",
+      "server": "104.20.21.229",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-009",
+      "server": "104.20.21.251",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-010",
+      "server": "104.20.21.3",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-011",
+      "server": "104.20.21.54",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-012",
+      "server": "104.20.21.5",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-013",
+      "server": "104.20.21.63",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-014",
+      "server": "104.20.21.78",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-015",
+      "server": "104.20.21.89",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-016",
+      "server": "104.20.22.111",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-017",
+      "server": "104.20.22.149",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-018",
+      "server": "104.20.22.170",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-019",
+      "server": "104.20.22.182",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-020",
+      "server": "104.20.22.19",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-021",
+      "server": "104.20.22.1",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-022",
+      "server": "104.20.22.218",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-023",
+      "server": "104.20.22.232",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-024",
+      "server": "104.20.22.244",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-025",
+      "server": "104.20.22.250",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-026",
+      "server": "104.20.22.253",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-027",
+      "server": "104.20.22.26",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-028",
+      "server": "104.20.22.27",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-029",
+      "server": "104.20.22.51",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-030",
+      "server": "104.20.22.58",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-031",
+      "server": "104.20.22.7",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-032",
+      "server": "104.20.22.92",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-033",
+      "server": "104.20.22.95",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-034",
+      "server": "104.20.6.134",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-035",
+      "server": "104.21.21.129",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-036",
+      "server": "104.21.31.51",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-037",
+      "server": "104.21.35.43",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-038",
+      "server": "104.21.48.61",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-039",
+      "server": "104.21.50.74",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-040",
+      "server": "104.21.72.108",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-041",
+      "server": "104.21.81.225",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-042",
+      "server": "104.21.90.210",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-043",
+      "server": "104.26.13.31",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-044",
+      "server": "104.26.3.36",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-045",
+      "server": "104.26.8.160",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-046",
+      "server": "104.26.9.160",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-047",
+      "server": "104.27.207.92",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-048",
+      "server": "108.162.195.135",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-049",
+      "server": "108.162.195.154",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-050",
+      "server": "108.162.195.169",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-051",
+      "server": "108.162.195.176",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-052",
+      "server": "108.162.195.187",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-053",
+      "server": "108.162.195.209",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-054",
+      "server": "159.246.55.132",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-055",
+      "server": "162.159.128.233",
+      "server_port": 8443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-056",
+      "server": "162.159.135.232",
+      "server_port": 8443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-057",
+      "server": "162.159.136.232",
+      "server_port": 8443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-058",
+      "server": "162.159.138.232",
+      "server_port": 8443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-059",
+      "server": "162.159.152.166",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-060",
+      "server": "162.159.44.110",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-061",
+      "server": "162.159.44.148",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-062",
+      "server": "162.159.44.154",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-063",
+      "server": "162.159.44.169",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-064",
+      "server": "162.159.44.176",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-065",
+      "server": "162.159.44.205",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-066",
+      "server": "162.159.44.83",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-067",
+      "server": "172.64.35.110",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-068",
+      "server": "172.64.35.135",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-069",
+      "server": "172.64.35.154",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-070",
+      "server": "172.64.35.168",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-071",
+      "server": "172.64.35.176",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-072",
+      "server": "172.64.35.202",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-073",
+      "server": "172.64.35.205",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-074",
+      "server": "172.64.35.209",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-075",
+      "server": "172.64.35.217",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-076",
+      "server": "172.66.44.106",
+      "server_port": 8443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-077",
+      "server": "172.66.44.131",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-078",
+      "server": "172.66.44.237",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-079",
+      "server": "172.66.44.86",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-080",
+      "server": "172.66.45.2",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-081",
+      "server": "172.66.46.254",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-082",
+      "server": "172.66.47.150",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-083",
+      "server": "172.66.47.150",
+      "server_port": 8443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-084",
+      "server": "172.66.47.170",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-085",
+      "server": "172.67.174.21",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-086",
+      "server": "172.67.174.252",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-087",
+      "server": "172.67.193.36",
+      "server_port": 8443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-088",
+      "server": "172.67.198.203",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-089",
+      "server": "172.67.213.48",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-090",
+      "server": "172.67.68.157",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-091",
+      "server": "172.67.70.84",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-092",
+      "server": "172.67.73.216",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-093",
+      "server": "172.67.75.208",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-094",
+      "server": "185.146.173.158",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-095",
+      "server": "188.114.96.0",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-096",
+      "server": "188.114.99.222",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-097",
+      "server": "huxley.ns.cloudflare.com",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "auto"
+    },
+    {
+      "tag": "Other-trojan-098",
+      "server": "104.21.36.165",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "azadnet-trojan"
+    },
+    {
+      "tag": "Other-trojan-099",
+      "server": "172.67.196.253",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "azadnet-trojan"
+    },
+    {
+      "tag": "Other-trojan-100",
+      "server": "23.227.38.11",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "b17fa17d-13a0-4e8a-a398-8e549ea8b208"
+    },
+    {
+      "tag": "Other-trojan-101",
+      "server": "20.187.85.198",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "b26e31e5-eac1-45b0-9069-83830bd69521"
+    },
+    {
+      "tag": "Other-trojan-102",
+      "server": "104.16.159.4",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "b4e8771997c94732acbc9ec4d19c2589"
+    },
+    {
+      "tag": "Other-trojan-103",
+      "server": "51.38.71.175",
+      "server_port": 80,
+      "type": "trojan",
+      "password": "b640d791-ff83-4300-b509-c2a02f97f167"
+    },
+    {
+      "tag": "Other-trojan-104",
+      "server": "104.26.9.227",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "b80Iy90Fma"
+    },
+    {
+      "tag": "Other-trojan-105",
+      "server": "51.38.99.96",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "b8808043-6566-4923-9195-e66bfb553d57"
+    },
+    {
+      "tag": "Other-trojan-106",
+      "server": "104.17.228.60",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "b9e82117-ed3a-4098-8153-100ca12aa523"
+    },
+    {
+      "tag": "Other-trojan-107",
+      "server": "104.17.207.36",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bIa-DailY_cOnFIgs"
+    },
+    {
+      "tag": "Other-trojan-108",
+      "server": "104.17.97.5",
+      "server_port": 2053,
+      "type": "trojan",
+      "password": "bIa-DailY_cOnFIgs"
+    },
+    {
+      "tag": "Other-trojan-109",
+      "server": "104.16.201.94",
+      "server_port": 2053,
+      "type": "trojan",
+      "password": "bacfc613-672e-5078-b489-3752f8ed0a60"
+    },
+    {
+      "tag": "Other-trojan-110",
+      "server": "172.66.44.223",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bba5ce00-09e4-4fce-8d26-35db5b4e38d4"
+    },
+    {
+      "tag": "Other-trojan-111",
+      "server": "172.66.47.33",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bba5ce00-09e4-4fce-8d26-35db5b4e38d4"
+    },
+    {
+      "tag": "Other-trojan-112",
+      "server": "172.66.44.58",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bc953cb6-7112-4d3c-bbf4-eaf8a0d004cb"
+    },
+    {
+      "tag": "Other-trojan-113",
+      "server": "104.21.91.180",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bce0c7cb-08d1-46a7-b77b-7bff8b46252f"
+    },
+    {
+      "tag": "Other-trojan-114",
+      "server": "104.21.87.120",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bd85f5fe32d9446a8b1f59e4f710455b"
+    },
+    {
+      "tag": "Other-trojan-115",
+      "server": "172.66.44.150",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bf7e1009-1574-44f7-86df-6cbecd338477"
+    },
+    {
+      "tag": "Other-trojan-116",
+      "server": "172.66.47.106",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "bf7e1009-1574-44f7-86df-6cbecd338477"
+    },
+    {
+      "tag": "Other-trojan-117",
+      "server": "56.228.1.76",
+      "server_port": 8054,
+      "type": "trojan",
+      "password": "bkod2kzcke1rgm5u"
+    },
+    {
+      "tag": "Other-trojan-118",
+      "server": "104.16.104.65",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-119",
+      "server": "104.16.105.39",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-120",
+      "server": "104.16.107.194",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-121",
+      "server": "104.16.11.5",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-122",
+      "server": "104.16.110.24",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-123",
+      "server": "104.16.110.37",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-124",
+      "server": "104.16.112.144",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-125",
+      "server": "104.16.113.121",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-126",
+      "server": "104.16.116.100",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-127",
+      "server": "104.16.117.208",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-128",
+      "server": "104.16.127.23",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-129",
+      "server": "104.16.144.63",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-130",
+      "server": "104.16.145.98",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-131",
+      "server": "104.16.146.105",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-132",
+      "server": "104.16.150.224",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-133",
+      "server": "104.16.154.93",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-134",
+      "server": "104.16.160.4",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-135",
+      "server": "104.16.169.178",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-136",
+      "server": "104.16.178.249",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-137",
+      "server": "104.16.186.43",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-138",
+      "server": "104.16.208.241",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-139",
+      "server": "104.16.209.80",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-140",
+      "server": "104.16.209.98",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-141",
+      "server": "104.16.211.107",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-142",
+      "server": "104.16.217.6",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-143",
+      "server": "104.16.223.254",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-144",
+      "server": "104.16.225.24",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-145",
+      "server": "104.16.233.153",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-146",
+      "server": "104.16.239.18",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-147",
+      "server": "104.16.239.254",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-148",
+      "server": "104.16.243.204",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-149",
+      "server": "104.16.246.20",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-150",
+      "server": "104.16.252.52",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-151",
+      "server": "104.16.254.101",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-152",
+      "server": "104.16.255.10",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-153",
+      "server": "104.16.39.226",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-154",
+      "server": "104.16.44.207",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-155",
+      "server": "104.16.5.34",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-156",
+      "server": "104.16.57.207",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-157",
+      "server": "104.16.58.50",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-158",
+      "server": "104.16.6.205",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-159",
+      "server": "104.16.60.199",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-160",
+      "server": "104.16.64.250",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-161",
+      "server": "104.16.70.220",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-162",
+      "server": "104.16.72.34",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-163",
+      "server": "104.16.8.32",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-164",
+      "server": "104.16.80.177",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-165",
+      "server": "104.16.84.42",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-166",
+      "server": "104.16.93.142",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-167",
+      "server": "104.16.95.97",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-168",
+      "server": "104.16.97.152",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-169",
+      "server": "104.16.99.204",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-170",
+      "server": "104.17.1.234",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-171",
+      "server": "104.17.114.140",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-172",
+      "server": "104.17.120.23",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-173",
+      "server": "104.17.135.219",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-174",
+      "server": "104.17.142.12",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-175",
+      "server": "104.17.146.191",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-176",
+      "server": "104.17.147.167",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-177",
+      "server": "104.17.16.170",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-178",
+      "server": "104.17.165.253",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-179",
+      "server": "104.17.169.219",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-180",
+      "server": "104.17.176.80",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-181",
+      "server": "104.17.179.241",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-182",
+      "server": "104.17.196.26",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-183",
+      "server": "104.17.203.150",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-184",
+      "server": "104.17.208.66",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-185",
+      "server": "104.17.222.191",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-186",
+      "server": "104.17.226.120",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-187",
+      "server": "104.17.229.59",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-188",
+      "server": "104.17.235.35",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-189",
+      "server": "104.17.236.240",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-190",
+      "server": "104.17.237.148",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-191",
+      "server": "104.17.246.107",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-192",
+      "server": "104.17.255.92",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-193",
+      "server": "104.17.36.105",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-194",
+      "server": "104.17.37.105",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-195",
+      "server": "104.17.40.244",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-196",
+      "server": "104.17.48.63",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-197",
+      "server": "104.17.50.31",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-198",
+      "server": "104.17.52.12",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-199",
+      "server": "104.17.60.1",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-200",
+      "server": "104.17.68.85",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-201",
+      "server": "104.17.71.31",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-202",
+      "server": "104.17.71.89",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-203",
+      "server": "104.17.87.167",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-204",
+      "server": "104.17.90.26",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-205",
+      "server": "104.18.108.137",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-206",
+      "server": "104.18.112.2",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-207",
+      "server": "104.18.117.191",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-208",
+      "server": "104.18.121.158",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-209",
+      "server": "104.18.123.217",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-210",
+      "server": "104.18.127.92",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-211",
+      "server": "104.18.139.97",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-212",
+      "server": "104.18.147.140",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-213",
+      "server": "104.18.153.204",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-214",
+      "server": "104.18.153.27",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-215",
+      "server": "104.18.158.83",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-216",
+      "server": "104.18.160.63",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-217",
+      "server": "104.18.163.43",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-218",
+      "server": "104.18.171.44",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-219",
+      "server": "104.18.183.55",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-220",
+      "server": "104.18.187.171",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-221",
+      "server": "104.18.191.251",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-222",
+      "server": "104.18.199.255",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-223",
+      "server": "104.18.211.40",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-224",
+      "server": "104.18.215.209",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-225",
+      "server": "104.18.216.135",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-226",
+      "server": "104.18.230.100",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-227",
+      "server": "104.18.238.150",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-228",
+      "server": "104.18.243.10",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-229",
+      "server": "104.18.246.149",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-230",
+      "server": "104.18.46.185",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-231",
+      "server": "104.18.68.189",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-232",
+      "server": "104.18.69.126",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-233",
+      "server": "104.18.79.171",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-234",
+      "server": "104.18.84.67",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-235",
+      "server": "104.18.86.187",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-236",
+      "server": "104.18.88.163",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-237",
+      "server": "104.18.93.219",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-238",
+      "server": "104.19.120.87",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-239",
+      "server": "104.19.143.99",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-240",
+      "server": "104.19.166.7",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-241",
+      "server": "104.19.167.20",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-242",
+      "server": "104.19.168.73",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-243",
+      "server": "104.19.173.13",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-244",
+      "server": "104.19.184.114",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-245",
+      "server": "104.19.185.248",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-246",
+      "server": "104.19.190.86",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-247",
+      "server": "104.19.218.79",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-248",
+      "server": "104.19.229.39",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-249",
+      "server": "104.19.234.198",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-250",
+      "server": "104.19.235.40",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-251",
+      "server": "104.19.238.216",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-252",
+      "server": "104.19.238.246",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-253",
+      "server": "104.19.240.154",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-254",
+      "server": "104.19.242.185",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-255",
+      "server": "104.19.88.19",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-256",
+      "server": "104.19.90.210",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-257",
+      "server": "104.19.95.126",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-258",
+      "server": "104.20.18.226",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-259",
+      "server": "104.20.18.41",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-260",
+      "server": "104.20.25.249",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-261",
+      "server": "104.20.31.147",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-262",
+      "server": "104.20.52.65",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-263",
+      "server": "104.20.8.70",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-264",
+      "server": "104.21.104.93",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-265",
+      "server": "104.21.14.176",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-266",
+      "server": "104.21.197.136",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-267",
+      "server": "104.21.204.134",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-268",
+      "server": "104.21.70.175",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-269",
+      "server": "104.21.71.16",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-270",
+      "server": "104.21.77.64",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-271",
+      "server": "104.21.97.119",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-272",
+      "server": "104.24.141.116",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-273",
+      "server": "104.24.160.227",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-274",
+      "server": "104.24.220.147",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-275",
+      "server": "104.24.237.141",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-276",
+      "server": "104.24.244.143",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-277",
+      "server": "104.24.7.196",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-278",
+      "server": "104.25.171.3",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-279",
+      "server": "104.25.187.232",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-280",
+      "server": "104.25.226.234",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-281",
+      "server": "104.25.232.199",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-282",
+      "server": "104.25.253.24",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-283",
+      "server": "104.25.53.167",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-284",
+      "server": "104.25.80.32",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-285",
+      "server": "104.25.94.47",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-286",
+      "server": "104.26.14.203",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-287",
+      "server": "104.26.6.112",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-288",
+      "server": "104.26.7.112",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-289",
+      "server": "104.26.7.89",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-290",
+      "server": "104.27.116.34",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-291",
+      "server": "104.27.125.51",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-292",
+      "server": "104.27.206.92",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-293",
+      "server": "104.27.41.214",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-294",
+      "server": "104.27.55.88",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-295",
+      "server": "108.162.193.55",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-296",
+      "server": "108.162.195.155",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-297",
+      "server": "108.162.195.161",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-298",
+      "server": "108.162.195.173",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-299",
+      "server": "108.162.195.192",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-300",
+      "server": "108.162.195.194",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-301",
+      "server": "108.162.195.202",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-302",
+      "server": "108.162.195.217",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-303",
+      "server": "108.162.196.53",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-304",
+      "server": "108.162.198.167",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-305",
+      "server": "108.162.198.6",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-306",
+      "server": "108.165.216.88",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-307",
+      "server": "14.102.229.63",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-308",
+      "server": "141.101.113.195",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-309",
+      "server": "141.101.114.139",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-310",
+      "server": "141.101.115.240",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-311",
+      "server": "141.101.115.34",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-312",
+      "server": "141.101.121.90",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-313",
+      "server": "154.197.64.77",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-314",
+      "server": "159.112.235.208",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-315",
+      "server": "162.159.128.104",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-316",
+      "server": "162.159.128.183",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-317",
+      "server": "162.159.130.124",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-318",
+      "server": "162.159.133.85",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-319",
+      "server": "162.159.135.218",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-320",
+      "server": "162.159.135.98",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-321",
+      "server": "162.159.138.112",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-322",
+      "server": "162.159.153.35",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-323",
+      "server": "162.159.195.30",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-324",
+      "server": "162.159.197.109",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-325",
+      "server": "162.159.21.210",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-326",
+      "server": "162.159.22.138",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-327",
+      "server": "162.159.36.104",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-328",
+      "server": "162.159.39.190",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-329",
+      "server": "162.159.44.135",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-330",
+      "server": "162.159.44.155",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-331",
+      "server": "162.159.44.161",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-332",
+      "server": "162.159.44.173",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-333",
+      "server": "162.159.44.187",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-334",
+      "server": "162.159.44.188",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-335",
+      "server": "162.159.44.194",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-336",
+      "server": "162.159.44.202",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-337",
+      "server": "162.159.44.207",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-338",
+      "server": "162.159.44.217",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-339",
+      "server": "164.38.155.188",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-340",
+      "server": "172.64.146.66",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-341",
+      "server": "172.64.156.166",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-342",
+      "server": "172.64.157.183",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-343",
+      "server": "172.64.35.155",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-344",
+      "server": "172.64.35.159",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-345",
+      "server": "172.64.35.188",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-346",
+      "server": "172.64.35.192",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-347",
+      "server": "172.64.35.207",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-348",
+      "server": "172.64.35.83",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-349",
+      "server": "172.64.90.183",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-350",
+      "server": "172.66.44.129",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-351",
+      "server": "172.67.106.26",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-352",
+      "server": "172.67.109.241",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-353",
+      "server": "172.67.109.39",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-354",
+      "server": "172.67.110.232",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-355",
+      "server": "172.67.120.0",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-356",
+      "server": "172.67.122.48",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-357",
+      "server": "172.67.133.143",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-358",
+      "server": "172.67.142.60",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-359",
+      "server": "172.67.150.93",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-360",
+      "server": "172.67.160.28",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-361",
+      "server": "172.67.179.208",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-362",
+      "server": "172.67.181.209",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-363",
+      "server": "172.67.223.240",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-364",
+      "server": "172.67.237.28",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-365",
+      "server": "172.67.67.255",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-366",
+      "server": "172.67.68.101",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-367",
+      "server": "172.67.73.242",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-368",
+      "server": "172.67.76.107",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-369",
+      "server": "172.67.79.211",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-370",
+      "server": "172.67.95.24",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-371",
+      "server": "173.245.49.104",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-372",
+      "server": "173.245.49.131",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-373",
+      "server": "173.245.49.143",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-374",
+      "server": "173.245.49.161",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-375",
+      "server": "173.245.49.162",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-376",
+      "server": "173.245.49.213",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-377",
+      "server": "173.245.49.251",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    }
+  ]
+}
