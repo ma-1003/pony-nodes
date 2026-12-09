@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="pony-nodes · 自动聚合公开免费节点，每 6 小时自动更新并 TCP 测活，支持通用订阅、Clash / Mihomo、sing-box 一键导入。">
-<title>pony-nodes · 免费节点打野分享站</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='56'>🐴</text></svg>">
+<title>PONY-NODES · 免费节点打野分享站</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='6' y='6' width='88' height='88' rx='8' fill='%23a3e635' stroke='%23111111' stroke-width='8'/><text x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-size='52'>🐴</text></svg>">
 <script>
 (function(){
   try {
     var t = localStorage.getItem('pony-theme');
-    if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    if (t === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
     }
   } catch (e) {}
@@ -18,60 +18,48 @@
 </script>
 <style>
 :root {
-  --bg: #f6f8fc;
-  --bg-subtle: #eef2f9;
+  --bg: #fffdf5;
+  --dot: rgba(17, 17, 17, 0.12);
   --surface: #ffffff;
-  --surface-hover: #fafbff;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: rgba(79, 70, 229, 0.09);
-  --accent-border: rgba(79, 70, 229, 0.22);
-  --green: #059669;
-  --green-soft: rgba(16, 185, 129, 0.12);
-  --amber: #d97706;
-  --amber-soft: rgba(245, 158, 11, 0.12);
-  --amber-border: rgba(245, 158, 11, 0.32);
-  --red: #dc2626;
-  --red-soft: rgba(239, 68, 68, 0.12);
-  --code-bg: #f1f5f9;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --surface-alt: #f4f4f0;
+  --ink: #111111;
+  --ink-secondary: #27272a;
+  --ink-muted: #52525b;
+  --border: #111111;
+  --shadow-color: #111111;
+
+  /* Neo-Brutalism Pop Palette */
+  --lime: #a3e635;
+  --yellow: #facc15;
+  --yellow-soft: #fef08a;
+  --coral: #fb7185;
+  --sky: #38bdf8;
+  --lavender: #c4b5fd;
+  --orange: #fb923c;
+  --mint: #34d399;
+
+  --on-pop: #111111;
+  --bw: 2.5px;
+  --radius: 4px;
+  --shadow-sm: 3px 3px 0 var(--shadow-color);
+  --shadow-md: 5px 5px 0 var(--shadow-color);
+  --shadow-lg: 7px 7px 0 var(--shadow-color);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
 }
 
 [data-theme="dark"] {
-  --bg: #0b0f1a;
-  --bg-subtle: #111827;
-  --surface: #131b2e;
-  --surface-hover: #182238;
-  --border: #23304a;
-  --border-strong: #334569;
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent: #6366f1;
-  --accent-hover: #818cf8;
-  --accent-soft: rgba(99, 102, 241, 0.16);
-  --accent-border: rgba(129, 140, 248, 0.32);
-  --green: #34d399;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.12);
-  --amber-border: rgba(251, 191, 36, 0.28);
-  --red: #f87171;
-  --red-soft: rgba(248, 113, 113, 0.14);
-  --code-bg: #0c1220;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.42);
+  --bg: #121212;
+  --dot: rgba(255, 255, 255, 0.1);
+  --surface: #1c1c1e;
+  --surface-alt: #262629;
+  --ink: #fafafa;
+  --ink-secondary: #e4e4e7;
+  --ink-muted: #a1a1aa;
+  --border: #fafafa;
+  --shadow-color: #fafafa;
+  --yellow-soft: #2e2a14;
 }
 
 *, *::before, *::after {
@@ -80,48 +68,27 @@
 
 html {
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  line-height: 1.55;
   min-height: 100vh;
-  position: relative;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: 360px;
-  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(99, 102, 241, 0.13), transparent 72%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-[data-theme="dark"] body::before {
-  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 72%);
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
-
 .container {
-  position: relative;
-  z-index: 1;
-  max-width: 980px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 28px 20px 56px;
 }
@@ -129,7 +96,7 @@ a:hover {
 /* Header */
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 24px;
@@ -139,20 +106,27 @@ a:hover {
 .brand-wrap {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .brand-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  width: 56px;
+  height: 56px;
+  background: var(--lime);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
   display: grid;
   place-items: center;
-  font-size: 26px;
-  box-shadow: 0 6px 18px -4px rgba(79, 70, 229, 0.45);
+  font-size: 30px;
+  transform: rotate(-3deg);
   flex-shrink: 0;
   user-select: none;
+  transition: transform 0.15s ease;
+}
+
+.brand-logo:hover {
+  transform: rotate(3deg) scale(1.04);
 }
 
 .brand-title-row {
@@ -164,88 +138,94 @@ a:hover {
 
 .brand-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 .live-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--green);
-  background: var(--green-soft);
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--on-pop);
+  background: var(--yellow);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  padding: 2px 9px;
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  text-transform: uppercase;
 }
 
 .live-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
+  background: #16a34a;
+  border: 1.5px solid #111111;
   border-radius: 50%;
-  background: var(--green);
-  position: relative;
+  animation: blink 1.6s steps(2, start) infinite;
 }
 
-.live-dot::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 2px solid var(--green);
-  opacity: 0.45;
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(0.85); opacity: 0.55; }
-  50% { transform: scale(1.45); opacity: 0; }
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
 .brand-subtitle {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-size: 14px;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.icon-btn {
+.brutal-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  height: 38px;
-  padding: 0 13px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  height: 40px;
+  padding: 0 14px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--ink);
   font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: all 0.15s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
   text-decoration: none !important;
 }
 
-.icon-btn:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-hover);
-  color: var(--text);
+.brutal-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0 var(--shadow-color);
 }
 
-.icon-btn.square {
-  width: 38px;
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color);
+}
+
+.brutal-btn.square {
+  width: 40px;
   padding: 0;
-  justify-content: center;
+}
+
+.brutal-btn.bg-yellow {
+  background: var(--yellow);
+  color: var(--on-pop);
 }
 
 .icon {
@@ -259,77 +239,91 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .kpi-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  box-shadow: var(--shadow-sm);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.kpi-card:hover {
-  border-color: var(--border-strong);
+.kpi-card.pop-lime { background: var(--lime); color: var(--on-pop); }
+.kpi-card.pop-sky { background: var(--sky); color: var(--on-pop); }
+.kpi-card.pop-lavender { background: var(--lavender); color: var(--on-pop); }
+
+.kpi-card.pop-lime .kpi-label,
+.kpi-card.pop-lime .kpi-sub,
+.kpi-card.pop-sky .kpi-label,
+.kpi-card.pop-sky .kpi-sub,
+.kpi-card.pop-lavender .kpi-label,
+.kpi-card.pop-lavender .kpi-sub {
+  color: rgba(17, 17, 17, 0.78);
 }
 
 .kpi-label {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
 }
 
 .kpi-value {
-  font-size: 24px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .kpi-value.sm {
-  font-size: 18px;
-  line-height: 1.35;
+  font-size: 19px;
+  line-height: 1.3;
+  font-family: var(--font-sans);
 }
 
 .kpi-sub {
   font-size: 12px;
-  color: var(--text-muted);
+  font-weight: 700;
+  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
-  height: 5px;
-  border-radius: 999px;
-  background: var(--bg-subtle);
+  height: 10px;
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-alt);
   overflow: hidden;
   margin-top: 2px;
 }
 
 .progress-fill {
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: var(--lime);
+  border-right: 2px solid #111111;
   width: 0%;
-  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.5s ease;
 }
 
-/* Panel / Card */
+/* Main Panel */
 .panel {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
   padding: 20px 22px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
 }
 
 .panel-header {
@@ -338,7 +332,9 @@ a:hover {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--border);
 }
 
 .panel-title-group {
@@ -349,89 +345,102 @@ a:hover {
 
 .panel-title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 900;
   display: flex;
   align-items: center;
   gap: 8px;
+  letter-spacing: -0.01em;
+}
+
+.title-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  background: var(--yellow);
+  color: var(--on-pop);
+  border: 2px solid var(--border);
+  border-radius: 2px;
 }
 
 .panel-desc {
-  margin: 0;
+  margin: 2px 0 0;
   font-size: 13px;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
-/* Segmented Mirror Switch */
+/* Mirror Switcher */
 .segmented {
   display: inline-flex;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 3px;
-  gap: 2px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--surface-alt);
 }
 
 .seg-btn {
   border: none;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   font-family: inherit;
   font-size: 12.5px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 7px;
+  font-weight: 800;
+  padding: 8px 14px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.15s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.seg-btn + .seg-btn {
+  border-left: var(--bw) solid var(--border);
 }
 
 .seg-btn:hover {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .seg-btn.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  background: var(--sky);
+  color: var(--on-pop);
 }
 
 .seg-tag {
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 900;
   padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--yellow);
+  color: var(--on-pop);
+  border: 1.5px solid #111111;
+  border-radius: 2px;
 }
 
 /* Subscription Cards */
 .sub-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .sub-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
   padding: 16px;
-  background: var(--bg-subtle);
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-[data-theme="dark"] .sub-card {
-  background: rgba(15, 23, 42, 0.45);
+  gap: 11px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .sub-card:hover {
-  border-color: var(--accent-border);
-  box-shadow: var(--shadow-sm);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow-color);
 }
 
 .sub-top {
@@ -442,49 +451,52 @@ a:hover {
 }
 
 .sub-name {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 900;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .format-pill {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 900;
   font-family: var(--font-mono);
   padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
+  border-radius: 2px;
+  background: var(--lavender);
+  color: var(--on-pop);
+  border: 2px solid var(--border);
 }
 
 .sub-clients {
   font-size: 12.5px;
-  color: var(--text-muted);
-  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 3px 0 0;
 }
 
 .url-box {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-secondary);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow-soft);
+  border: 2px solid var(--border);
+  border-radius: 2px;
   padding: 9px 11px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
   user-select: all;
-  transition: border-color 0.15s ease;
 }
 
 .url-box:hover {
-  border-color: var(--accent-border);
+  background: var(--yellow);
+  color: var(--on-pop);
 }
 
 .sub-actions {
@@ -499,41 +511,47 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 3px;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.15s ease;
+  border: 2px solid var(--border);
+  box-shadow: 2.5px 2.5px 0 var(--shadow-color);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
   text-decoration: none !important;
 }
 
-.btn-primary {
-  background: var(--accent);
-  color: #ffffff;
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--shadow-color);
 }
 
-.btn-primary:hover {
-  background: var(--accent-hover);
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0.5px 0.5px 0 var(--shadow-color);
+}
+
+.btn-primary {
+  background: var(--coral);
+  color: var(--on-pop);
 }
 
 .btn-primary.copied {
-  background: var(--green);
+  background: var(--lime);
+  color: var(--on-pop);
+}
+
+.btn-accent {
+  background: var(--sky);
+  color: var(--on-pop);
 }
 
 .btn-ghost {
   background: var(--surface);
-  border-color: var(--border);
-  color: var(--text-secondary);
-}
-
-.btn-ghost:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
-  background: var(--surface-hover);
+  color: var(--ink);
 }
 
 /* Two Column Data Grid */
@@ -542,7 +560,7 @@ a:hover {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 18px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .two-col .panel {
@@ -552,18 +570,23 @@ a:hover {
 /* Protocol Stacked Bar & Legend */
 .stacked-bar {
   display: flex;
-  height: 12px;
-  border-radius: 999px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 3px;
   overflow: hidden;
-  background: var(--bg-subtle);
-  gap: 2px;
+  background: var(--surface-alt);
   margin-bottom: 16px;
+  box-shadow: 2px 2px 0 var(--shadow-color);
 }
 
 .stacked-seg {
   height: 100%;
+  min-width: 6px;
   transition: width 0.5s ease;
-  min-width: 4px;
+}
+
+.stacked-seg + .stacked-seg {
+  border-left: 2px solid #111111;
 }
 
 .proto-list {
@@ -577,6 +600,10 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  padding: 6px 10px;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: 3px;
   font-size: 13.5px;
 }
 
@@ -587,14 +614,15 @@ a:hover {
 }
 
 .color-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #111111;
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
 .proto-name {
-  font-weight: 600;
+  font-weight: 900;
   font-family: var(--font-mono);
   text-transform: uppercase;
   font-size: 12.5px;
@@ -608,13 +636,16 @@ a:hover {
 }
 
 .proto-count {
-  font-weight: 650;
+  font-weight: 900;
+  font-family: var(--font-mono);
 }
 
 .proto-pct {
-  color: var(--text-muted);
+  font-family: var(--font-mono);
   font-size: 12px;
-  min-width: 44px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  min-width: 46px;
   text-align: right;
 }
 
@@ -627,7 +658,7 @@ a:hover {
 
 .country-row {
   display: grid;
-  grid-template-columns: 112px 1fr 56px;
+  grid-template-columns: 116px 1fr 54px;
   align-items: center;
   gap: 10px;
   font-size: 13px;
@@ -640,56 +671,62 @@ a:hover {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .country-bar-track {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--bg-subtle);
+  height: 12px;
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-alt);
   overflow: hidden;
 }
 
 .country-bar-fill {
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), #818cf8);
+  background: var(--sky);
+  border-right: 2px solid #111111;
   transition: width 0.5s ease;
 }
 
 .country-val {
   text-align: right;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-weight: 900;
 }
 
 .expand-btn {
-  margin-top: 12px;
+  margin-top: 14px;
   width: 100%;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px dashed var(--border-strong);
-  background: transparent;
-  color: var(--text-muted);
+  height: 36px;
+  border-radius: 3px;
+  border: 2px solid var(--border);
+  background: var(--yellow);
+  color: var(--on-pop);
   font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 900;
   cursor: pointer;
-  transition: all 0.15s ease;
+  box-shadow: 2.5px 2.5px 0 var(--shadow-color);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .expand-btn:hover {
-  color: var(--text);
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--shadow-color);
+}
+
+.expand-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0.5px 0.5px 0 var(--shadow-color);
 }
 
 /* Upstream Sources */
 .sources-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .source-item {
@@ -698,22 +735,22 @@ a:hover {
   justify-content: space-between;
   gap: 8px;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  color: var(--text);
+  border-radius: 3px;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
   font-size: 12.5px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  font-weight: 700;
+  box-shadow: 2.5px 2.5px 0 var(--shadow-color);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
   text-decoration: none !important;
 }
 
-[data-theme="dark"] .source-item {
-  background: rgba(15, 23, 42, 0.45);
-}
-
 .source-item:hover {
-  border-color: var(--accent-border);
-  background: var(--surface-hover);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+  background: var(--lime);
+  color: var(--on-pop);
 }
 
 .source-left {
@@ -723,33 +760,33 @@ a:hover {
   min-width: 0;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.status-sq {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #111111;
+  border-radius: 1px;
   flex-shrink: 0;
 }
 
-.status-dot.ok { background: var(--green); }
-.status-dot.empty { background: var(--amber); }
-.status-dot.err { background: var(--red); }
+.status-sq.ok { background: var(--lime); }
+.status-sq.empty { background: var(--yellow); }
+.status-sq.err { background: var(--coral); }
 
 .source-name {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 500;
 }
 
 .source-count {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 900;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
@@ -758,42 +795,50 @@ a:hover {
 .steps-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .step-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: flex-start;
   gap: 12px;
 }
 
 .step-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  color: var(--on-pop);
+  font-family: var(--font-mono);
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 900;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: 2px 2px 0 var(--shadow-color);
 }
 
+.step-num.s1 { background: var(--lime); }
+.step-num.s2 { background: var(--sky); }
+.step-num.s3 { background: var(--coral); }
+
 .step-title {
-  font-size: 13.5px;
-  font-weight: 650;
-  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 900;
+  margin: 0 0 3px;
 }
 
 .step-desc {
   font-size: 12.5px;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--ink-muted);
   margin: 0;
   line-height: 1.5;
 }
@@ -802,55 +847,68 @@ a:hover {
 .callout {
   display: flex;
   align-items: flex-start;
-  gap: 13px;
-  padding: 15px 18px;
-  border-radius: var(--radius-md);
-  background: var(--amber-soft);
-  border: 1px solid var(--amber-border);
-  color: var(--text);
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--yellow);
+  border: var(--bw) solid var(--border);
+  box-shadow: var(--shadow-md);
+  color: var(--on-pop);
   font-size: 13.5px;
+  font-weight: 600;
   line-height: 1.65;
 }
 
 .callout-icon {
-  color: var(--amber);
   margin-top: 2px;
   flex-shrink: 0;
 }
 
 .callout-title {
   display: block;
-  margin-bottom: 2px;
-  font-size: 14px;
-  font-weight: 700;
+  margin-bottom: 3px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.callout strong {
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
 }
 
 /* Footer */
 .footer {
   margin-top: 28px;
   padding-top: 18px;
-  border-top: 1px solid var(--border);
+  border-top: 2px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
   font-size: 12.5px;
-  color: var(--text-muted);
+  font-weight: 700;
+  color: var(--ink-muted);
 }
 
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .footer-links a {
-  color: var(--text-muted);
+  padding: 2px 6px;
+  border: 1.5px solid transparent;
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  background: var(--yellow);
+  color: var(--on-pop);
+  border-color: var(--border);
 }
 
 /* Toast */
@@ -858,26 +916,22 @@ a:hover {
   position: fixed;
   bottom: 24px;
   left: 50%;
-  transform: translateX(-50%) translateY(16px);
-  background: #0f172a;
-  color: #f8fafc;
-  padding: 10px 16px;
-  border-radius: 10px;
+  transform: translateX(-50%) translateY(18px);
+  background: var(--lime);
+  color: var(--on-pop);
+  border: var(--bw) solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  padding: 10px 18px;
+  border-radius: 3px;
   font-size: 13.5px;
-  font-weight: 500;
-  box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.35);
+  font-weight: 900;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease;
   z-index: 100;
-}
-
-[data-theme="dark"] .toast {
-  background: #f8fafc;
-  color: #0f172a;
 }
 
 .toast.show {
@@ -889,17 +943,10 @@ a:hover {
 .skeleton {
   display: inline-block;
   height: 1em;
-  width: 72px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border) 50%, var(--bg-subtle) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s infinite;
+  width: 68px;
+  background: rgba(17, 17, 17, 0.14);
+  border-radius: 2px;
   vertical-align: middle;
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
 }
 
 /* Responsive */
@@ -922,16 +969,16 @@ a:hover {
     padding: 18px 14px 40px;
   }
   .brand-title {
-    font-size: 21px;
+    font-size: 22px;
   }
   .kpi-grid {
     gap: 10px;
   }
   .kpi-card {
-    padding: 14px;
+    padding: 13px;
   }
   .kpi-value {
-    font-size: 20px;
+    font-size: 22px;
   }
   .panel {
     padding: 16px;
@@ -957,33 +1004,33 @@ a:hover {
       <div class="brand-logo" aria-hidden="true">🐴</div>
       <div>
         <div class="brand-title-row">
-          <h1 class="brand-title">pony-nodes</h1>
+          <h1 class="brand-title">PONY-NODES</h1>
           <span class="live-badge" id="status-badge">
             <span class="live-dot"></span>
-            <span id="status-text">每 6 小时自动更新</span>
+            <span id="status-text">LIVE · 6H AUTO</span>
           </span>
         </div>
-        <p class="brand-subtitle">免费节点打野分享站 · 自动聚合去重与 TCP 测活 · 无需注册，导入订阅即可</p>
+        <p class="brand-subtitle">免费节点打野分享站 · 自动聚合去重 + TCP 测活 · 无需注册，导入即用</p>
       </div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn square" id="theme-toggle" type="button" title="切换浅色/深色主题" aria-label="切换浅色/深色主题">
-        <svg class="icon" id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        <svg class="icon" id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <button class="brutal-btn square bg-yellow" id="theme-toggle" type="button" title="切换浅色/深色主题" aria-label="切换浅色/深色主题">
+        <svg class="icon" id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon" id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
-      <a class="icon-btn" href="https://github.com/ma-1003/pony-nodes" target="_blank" rel="noopener noreferrer">
+      <a class="brutal-btn" href="https://github.com/ma-1003/pony-nodes" target="_blank" rel="noopener noreferrer">
         <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        <span>GitHub</span>
+        <span>GITHUB ↗</span>
       </a>
     </div>
   </header>
 
-  <!-- KPI Cards -->
+  <!-- KPI Strip -->
   <section class="kpi-grid" aria-label="节点概览指标">
-    <div class="kpi-card">
+    <div class="kpi-card pop-lime">
       <div class="kpi-label">
         <span>可用精选节点</span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
       </div>
       <div class="kpi-value" id="kpi-total"><span class="skeleton"></span></div>
       <div class="kpi-sub" id="kpi-deduped">去重节点池加载中…</div>
@@ -992,29 +1039,29 @@ a:hover {
     <div class="kpi-card">
       <div class="kpi-label">
         <span>TCP 测活通过率</span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
       </div>
       <div class="kpi-value" id="kpi-rate"><span class="skeleton"></span></div>
       <div class="progress-track"><div class="progress-fill" id="kpi-rate-bar"></div></div>
       <div class="kpi-sub" id="kpi-tested">测活状态加载中…</div>
     </div>
 
-    <div class="kpi-card">
+    <div class="kpi-card pop-sky">
       <div class="kpi-label">
-        <span>支持协议 / 地区</span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span>协议 / 地区覆盖</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
       </div>
       <div class="kpi-value sm" id="kpi-coverage"><span class="skeleton"></span></div>
-      <div class="kpi-sub" id="kpi-coverage-sub">协议与地区统计中…</div>
+      <div class="kpi-sub" id="kpi-coverage-sub">统计加载中…</div>
     </div>
 
-    <div class="kpi-card">
+    <div class="kpi-card pop-lavender">
       <div class="kpi-label">
-        <span>最近更新 (北京时间)</span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>最近更新 (CST)</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <div class="kpi-value sm" id="kpi-updated"><span class="skeleton"></span></div>
-      <div class="kpi-sub" id="kpi-relative">每 6 小时由 Actions 自动刷新</div>
+      <div class="kpi-sub" id="kpi-relative">每 6 小时自动刷新</div>
     </div>
   </section>
 
@@ -1023,33 +1070,31 @@ a:hover {
     <div class="panel-header">
       <div class="panel-title-group">
         <h2 class="panel-title">
-          <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          订阅链接（地址固定，节点自动更新）
+          <span class="title-tag">SUB</span>
+          订阅链接（地址固定，内容自动刷新）
         </h2>
-        <p class="panel-desc">国内直连 GitHub Raw 不稳时，可一键切换至 jsDelivr CDN 线路</p>
+        <p class="panel-desc">国内直连 GitHub Raw 不稳时，一键切换至 jsDelivr CDN 线路</p>
       </div>
       <div class="segmented" role="tablist" aria-label="镜像线路切换">
         <button class="seg-btn active" type="button" data-mirror="raw" role="tab" aria-selected="true">
           GitHub Raw
         </button>
         <button class="seg-btn" type="button" data-mirror="jsdelivr" role="tab" aria-selected="false">
-          jsDelivr CDN <span class="seg-tag">国内推荐</span>
+          jsDelivr CDN <span class="seg-tag">推荐</span>
         </button>
       </div>
     </div>
 
-    <div class="sub-grid" id="sub-grid">
-      <!-- Rendered by JS -->
-    </div>
+    <div class="sub-grid" id="sub-grid"></div>
   </section>
 
   <!-- Protocol & Country Distribution -->
   <section class="two-col" aria-label="节点分布统计">
     <div class="panel">
-      <div class="panel-header" style="margin-bottom:14px">
+      <div class="panel-header">
         <div class="panel-title-group">
           <h2 class="panel-title">
-            <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span class="title-tag" style="background:var(--coral)">PROTO</span>
             协议分布
           </h2>
           <p class="panel-desc">当前导出节点的代理协议占比</p>
@@ -1062,10 +1107,10 @@ a:hover {
     </div>
 
     <div class="panel">
-      <div class="panel-header" style="margin-bottom:14px">
+      <div class="panel-header">
         <div class="panel-title-group">
           <h2 class="panel-title">
-            <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="title-tag" style="background:var(--sky)">GEO</span>
             地区分布
           </h2>
           <p class="panel-desc">按节点名称与归属地自动识别</p>
@@ -1080,15 +1125,15 @@ a:hover {
 
   <!-- Upstream Sources -->
   <section class="panel" aria-label="上游聚合源状态">
-    <div class="panel-header" style="margin-bottom:14px">
+    <div class="panel-header">
       <div class="panel-title-group">
         <h2 class="panel-title">
-          <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          <span class="title-tag" style="background:var(--lime)">SRC</span>
           上游公开聚合源
         </h2>
         <p class="panel-desc">仅拉取公开免费聚合仓库，自动解码、去重并并发测活</p>
       </div>
-      <span class="kpi-sub" id="sources-summary"></span>
+      <span class="title-tag" id="sources-summary" style="background:var(--surface-alt);color:var(--ink)">加载中…</span>
     </div>
     <div class="sources-grid" id="sources-grid">
       <span class="kpi-sub">加载中…</span>
@@ -1098,31 +1143,31 @@ a:hover {
   <!-- Quick Start -->
   <section class="steps-row" aria-label="使用步骤">
     <div class="step-card">
-      <div class="step-num">1</div>
+      <div class="step-num s1">01</div>
       <div>
-        <p class="step-title">选择合适线路</p>
-        <p class="step-desc">国内环境建议切换至 jsDelivr CDN，海外或已有代理可直接使用 GitHub Raw。</p>
+        <p class="step-title">选择镜像线路</p>
+        <p class="step-desc">国内建议切换 jsDelivr CDN，海外或已有代理可直接使用 GitHub Raw。</p>
       </div>
     </div>
     <div class="step-card">
-      <div class="step-num">2</div>
+      <div class="step-num s2">02</div>
       <div>
-        <p class="step-title">复制对应客户端订阅</p>
-        <p class="step-desc">Clash / Mihomo、小火箭 / v2rayN、sing-box 均提供专属格式，无需手动转换。</p>
+        <p class="step-title">复制对应订阅</p>
+        <p class="step-desc">Clash / Mihomo、小火箭 / v2rayN、sing-box 均提供专属格式，开箱即用。</p>
       </div>
     </div>
     <div class="step-card">
-      <div class="step-num">3</div>
+      <div class="step-num s3">03</div>
       <div>
-        <p class="step-title">开启自动更新订阅</p>
-        <p class="step-desc">建议在客户端设置每 6~12 小时自动拉取一次，并优先选择低延迟节点。</p>
+        <p class="step-title">开启自动更新</p>
+        <p class="step-desc">在客户端设置每 6~12 小时自动更新订阅，优先选用低延迟节点。</p>
       </div>
     </div>
   </section>
 
   <!-- Security Warning -->
   <section class="callout" role="note" aria-label="安全提示与免责声明">
-    <svg class="icon callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <svg class="icon callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
     <div>
       <span class="callout-title">安全提示与免责声明</span>
       免费公开节点仅供临时测试与学习交流，节点运营者可能记录经过的流量。<strong>请勿用于网银、支付、邮箱或任何重要账号登录</strong>。免费节点速度慢、随时失效属于常态，请遵守当地法律法规。
@@ -1131,7 +1176,7 @@ a:hover {
 
   <!-- Footer -->
   <footer class="footer">
-    <span>pony-nodes · 由 GitHub Actions 每 6 小时自动构建与部署</span>
+    <span>PONY-NODES // GITHUB ACTIONS 每 6 小时自动构建部署</span>
     <div class="footer-links">
       <a href="stats.json" target="_blank" rel="noopener noreferrer">stats.json</a>
       <a href="https://github.com/ma-1003/pony-nodes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
@@ -1154,7 +1199,7 @@ a:hover {
     {
       id: 'base64',
       name: '通用订阅',
-      format: 'Base64',
+      format: 'BASE64',
       file: 'sub_base64.txt',
       clients: 'Shadowrocket · v2rayN · v2rayNG · Nekoray',
       clashImport: false
@@ -1224,18 +1269,18 @@ a:hover {
   };
 
   const PROTO_COLORS = {
-    trojan: '#6366f1',
-    vless: '#06b6d4',
-    vmess: '#10b981',
-    ss: '#f59e0b',
-    shadowsocks: '#f59e0b',
-    ssr: '#ec4899',
-    hysteria2: '#8b5cf6',
-    hy2: '#8b5cf6',
-    tuic: '#14b8a6',
-    anytls: '#f97316'
+    trojan: '#fb7185',
+    vless: '#38bdf8',
+    vmess: '#a3e635',
+    ss: '#facc15',
+    shadowsocks: '#facc15',
+    ssr: '#c4b5fd',
+    hysteria2: '#fb923c',
+    hy2: '#fb923c',
+    tuic: '#34d399',
+    anytls: '#facc15'
   };
-  const FALLBACK_COLORS = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+  const FALLBACK_COLORS = ['#fb7185', '#38bdf8', '#a3e635', '#facc15', '#c4b5fd', '#fb923c'];
 
   let currentMirror = 'raw';
   try {
@@ -1249,7 +1294,7 @@ a:hover {
 
   function showToast(msg) {
     const el = document.getElementById('toast');
-    el.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>' + msg + '</span>';
+    el.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>' + msg + '</span>';
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
@@ -1262,7 +1307,7 @@ a:hover {
         const orig = btn.dataset.origHtml || btn.innerHTML;
         btn.dataset.origHtml = orig;
         btn.classList.add('copied');
-        btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>已复制</span>';
+        btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>已复制!</span>';
         setTimeout(() => {
           btn.classList.remove('copied');
           btn.innerHTML = orig;
@@ -1313,17 +1358,17 @@ a:hover {
           <div class="url-box" title="点击复制链接" data-copy-url="${url}">${url}</div>
           <div class="sub-actions">
             <button class="btn btn-primary" type="button" data-copy-btn="${url}">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               <span>复制链接</span>
             </button>
             ${sub.clashImport ? `
-              <a class="btn btn-ghost" href="${clashHref}" title="唤起本地 Clash 客户端导入">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <a class="btn btn-accent" href="${clashHref}" title="唤起本地 Clash 客户端导入">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                 <span>一键导入</span>
               </a>
             ` : ''}
             <a class="btn btn-ghost" href="${url}" target="_blank" rel="noopener noreferrer" title="在新标签页查看原始文件">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
               <span>打开</span>
             </a>
           </div>
@@ -1373,7 +1418,6 @@ a:hover {
     syncThemeIcons();
   });
 
-  // Format relative time for Beijing timestamp ("YYYY-MM-DD HH:MM:SS")
   function formatRelativeBeijing(tsStr) {
     if (!tsStr) return '';
     const iso = tsStr.replace(' ', 'T') + '+08:00';
@@ -1403,7 +1447,7 @@ a:hover {
 
     listEl.innerHTML = visible.map(([code, count]) => {
       const info = COUNTRY_MAP[code] || ['🏳️', code];
-      const pct = Math.max((count / maxVal) * 100, 3);
+      const pct = Math.max((count / maxVal) * 100, 4);
       return `
         <div class="country-row">
           <div class="country-name" title="${info[1]} (${code})">
@@ -1421,8 +1465,8 @@ a:hover {
     if (allCountries.length > limit) {
       toggleBtn.style.display = 'block';
       toggleBtn.textContent = countriesExpanded
-        ? '收起地区列表'
-        : `展开全部 ${allCountries.length} 个地区`;
+        ? '▲ 收起地区列表'
+        : `▼ 展开全部 ${allCountries.length} 个地区`;
     } else {
       toggleBtn.style.display = 'none';
     }
@@ -1452,13 +1496,11 @@ a:hover {
   }
 
   function renderStats(s) {
-    // KPI 1: Total
     const total = Number(s.total || 0);
     const deduped = Number(s.total_deduped || 0);
     document.getElementById('kpi-total').textContent = total.toLocaleString();
     document.getElementById('kpi-deduped').textContent = `去重节点池 ${deduped.toLocaleString()} 个`;
 
-    // KPI 2: TCP Health
     const rateEl = document.getElementById('kpi-rate');
     const barEl = document.getElementById('kpi-rate-bar');
     const testedEl = document.getElementById('kpi-tested');
@@ -1472,24 +1514,21 @@ a:hover {
     } else {
       rateEl.textContent = '未测活';
       barEl.style.width = '100%';
-      barEl.style.background = 'var(--amber)';
+      barEl.style.background = 'var(--yellow)';
       testedEl.textContent = s.reason ? `保留全量（${s.reason}）` : '当前环境保留全量节点';
     }
 
-    // KPI 3: Coverage
     const protos = Object.entries(s.by_protocol || {});
     const countries = Object.entries(s.by_country || {});
     const knownCountries = countries.filter(([k]) => k !== 'Other').length;
     document.getElementById('kpi-coverage').textContent = `${protos.length} 协议 · ${knownCountries || countries.length} 地区`;
     document.getElementById('kpi-coverage-sub').textContent = protos.map(([k]) => k.toUpperCase()).slice(0, 4).join(' / ') || '暂无数据';
 
-    // KPI 4: Updated time
     const updatedShort = s.updated_at ? s.updated_at.slice(5, 16) : '-';
     document.getElementById('kpi-updated').textContent = updatedShort;
     document.getElementById('kpi-updated').title = (s.updated_at || '') + ' (北京时间)';
     document.getElementById('kpi-relative').textContent = formatRelativeBeijing(s.updated_at);
 
-    // Protocols
     const protoTotal = protos.reduce((acc, [, v]) => acc + v, 0) || 1;
     document.getElementById('proto-bar').innerHTML = protos.map(([k, v], i) => {
       const color = PROTO_COLORS[k.toLowerCase()] || FALLBACK_COLORS[i % FALLBACK_COLORS.length];
@@ -1514,7 +1553,6 @@ a:hover {
       `;
     }).join('') : '<span class="kpi-sub">暂无协议数据</span>';
 
-    // Countries (put Other at bottom for cleaner visual hierarchy, or keep sorted with known first)
     allCountries = [...countries].sort((a, b) => {
       if (a[0] === 'Other') return 1;
       if (b[0] === 'Other') return -1;
@@ -1522,18 +1560,17 @@ a:hover {
     });
     renderCountries();
 
-    // Sources
     const sources = Array.isArray(s.sources) ? s.sources : [];
     const okCount = sources.filter(src => src.fetched && src.count > 0).length;
     document.getElementById('sources-summary').textContent = `有效源 ${okCount} / ${sources.length}`;
     document.getElementById('sources-grid').innerHTML = sources.length ? sources.map(src => {
       const meta = parseSourceLabel(src.url);
-      const dotClass = !src.fetched ? 'err' : (src.count > 0 ? 'ok' : 'empty');
+      const sqClass = !src.fetched ? 'err' : (src.count > 0 ? 'ok' : 'empty');
       const statusText = !src.fetched ? '拉取失败' : (src.count > 0 ? `成功获取 ${src.count} 条` : '本次无新增');
       return `
         <a class="source-item" href="${meta.href}" target="_blank" rel="noopener noreferrer" title="${statusText}">
           <div class="source-left">
-            <span class="status-dot ${dotClass}"></span>
+            <span class="status-sq ${sqClass}"></span>
             <span class="source-name">${meta.label}</span>
           </div>
           <span class="source-count">${src.fetched ? src.count : 'ERR'}</span>
@@ -1542,7 +1579,6 @@ a:hover {
     }).join('') : '<span class="kpi-sub">暂无来源记录</span>';
   }
 
-  // Initial render
   updateMirrorUI();
 
   fetch('stats.json', { cache: 'no-cache' })
