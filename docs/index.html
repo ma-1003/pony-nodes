@@ -3,61 +3,1568 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="pony-nodes · 自动聚合公开免费节点，每 6 小时自动更新并 TCP 测活，支持通用订阅、Clash / Mihomo、sing-box 一键导入。">
 <title>pony-nodes · 免费节点打野分享站</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='56'>🐴</text></svg>">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('pony-theme');
+    if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
-body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#222;background:#fafafa}
-h1{font-size:26px} .card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:16px;margin:14px 0}
-code{word-break:break-all;background:#f2f2f2;padding:2px 6px;border-radius:6px;font-size:13px}
-button{padding:8px 14px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;margin-left:8px}
-button:hover{background:#eee}
-.warn{background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:14px 16px}
-.muted{color:#777;font-size:13px}
-table{border-collapse:collapse} td,th{border:1px solid #ddd;padding:4px 10px;font-size:14px}
+:root {
+  --bg: #f6f8fc;
+  --bg-subtle: #eef2f9;
+  --surface: #ffffff;
+  --surface-hover: #fafbff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.22);
+  --green: #059669;
+  --green-soft: rgba(16, 185, 129, 0.12);
+  --amber: #d97706;
+  --amber-soft: rgba(245, 158, 11, 0.12);
+  --amber-border: rgba(245, 158, 11, 0.32);
+  --red: #dc2626;
+  --red-soft: rgba(239, 68, 68, 0.12);
+  --code-bg: #f1f5f9;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0f1a;
+  --bg-subtle: #111827;
+  --surface: #131b2e;
+  --surface-hover: #182238;
+  --border: #23304a;
+  --border-strong: #334569;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-border: rgba(129, 140, 248, 0.32);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.28);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --code-bg: #0c1220;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.42);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 360px;
+  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(99, 102, 241, 0.13), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] body::before {
+  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 72%);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  box-shadow: 0 6px 18px -4px rgba(79, 70, 229, 0.45);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--green-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  position: relative;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  opacity: 0.45;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.55; }
+  50% { transform: scale(1.45); opacity: 0; }
+}
+
+.brand-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+  text-decoration: none !important;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.icon-btn.square {
+  width: 38px;
+  padding: 0;
+  justify-content: center;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--border-strong);
+}
+
+.kpi-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kpi-value.sm {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  width: 0%;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Panel / Card */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.panel-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Segmented Mirror Switch */
+.segmented {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.seg-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Subscription Cards */
+.sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sub-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-theme="dark"] .sub-card {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.sub-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.sub-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sub-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.format-pill {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.sub-clients {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.url-box {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  user-select: all;
+  transition: border-color 0.15s ease;
+}
+
+.url-box:hover {
+  border-color: var(--accent-border);
+}
+
+.sub-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  text-decoration: none !important;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-primary.copied {
+  background: var(--green);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+/* Two Column Data Grid */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.two-col .panel {
+  margin-bottom: 0;
+}
+
+/* Protocol Stacked Bar & Legend */
+.stacked-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.stacked-seg {
+  height: 100%;
+  transition: width 0.5s ease;
+  min-width: 4px;
+}
+
+.proto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.proto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.proto-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.proto-name {
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 12.5px;
+}
+
+.proto-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.proto-count {
+  font-weight: 650;
+}
+
+.proto-pct {
+  color: var(--text-muted);
+  font-size: 12px;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* Country Distribution */
+.country-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.country-row {
+  display: grid;
+  grid-template-columns: 112px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.country-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.country-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.country-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #818cf8);
+  transition: width 0.5s ease;
+}
+
+.country-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.expand-btn {
+  margin-top: 12px;
+  width: 100%;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.expand-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Upstream Sources */
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.source-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 12.5px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  text-decoration: none !important;
+}
+
+[data-theme="dark"] .source-item {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.source-item:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-hover);
+}
+
+.source-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.ok { background: var(--green); }
+.status-dot.empty { background: var(--amber); }
+.status-dot.err { background: var(--red); }
+
+.source-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.source-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quick Guide Steps */
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.step-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  margin: 0 0 2px;
+}
+
+.step-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Warning Callout */
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.callout-icon {
+  color: var(--amber);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.callout-title {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Footer */
+.footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+}
+
+[data-theme="dark"] .toast {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Skeleton */
+.skeleton {
+  display: inline-block;
+  height: 1em;
+  width: 72px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  vertical-align: middle;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sub-grid,
+  .two-col,
+  .steps-row {
+    grid-template-columns: 1fr;
+  }
+  .sources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 18px 14px 40px;
+  }
+  .brand-title {
+    font-size: 21px;
+  }
+  .kpi-grid {
+    gap: 10px;
+  }
+  .kpi-card {
+    padding: 14px;
+  }
+  .kpi-value {
+    font-size: 20px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .sources-grid {
+    grid-template-columns: 1fr;
+  }
+  .segmented {
+    width: 100%;
+  }
+  .seg-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
 </style>
 </head>
 <body>
-<h1>🐴 pony-nodes · 免费节点打野分享站</h1>
-<p class="muted">自动聚合公开免费节点，每 6 小时更新一次 · 不用注册 · 导入一次订阅链接即可</p>
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="brand-logo" aria-hidden="true">🐴</div>
+      <div>
+        <div class="brand-title-row">
+          <h1 class="brand-title">pony-nodes</h1>
+          <span class="live-badge" id="status-badge">
+            <span class="live-dot"></span>
+            <span id="status-text">每 6 小时自动更新</span>
+          </span>
+        </div>
+        <p class="brand-subtitle">免费节点打野分享站 · 自动聚合去重与 TCP 测活 · 无需注册，导入订阅即可</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn square" id="theme-toggle" type="button" title="切换浅色/深色主题" aria-label="切换浅色/深色主题">
+        <svg class="icon" id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon" id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/ma-1003/pony-nodes" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
 
-<div class="card">
-  <div>更新时间：<b id="updated">加载中…</b></div>
-  <div>节点总数：<b id="total">-</b></div>
-  <div>测活状态：<b id="tested">-</b></div>
-  <div id="countries" style="margin-top:8px"></div>
-  <div id="protocols" style="margin-top:4px"></div>
+  <!-- KPI Cards -->
+  <section class="kpi-grid" aria-label="节点概览指标">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>可用精选节点</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+      </div>
+      <div class="kpi-value" id="kpi-total"><span class="skeleton"></span></div>
+      <div class="kpi-sub" id="kpi-deduped">去重节点池加载中…</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>TCP 测活通过率</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+      </div>
+      <div class="kpi-value" id="kpi-rate"><span class="skeleton"></span></div>
+      <div class="progress-track"><div class="progress-fill" id="kpi-rate-bar"></div></div>
+      <div class="kpi-sub" id="kpi-tested">测活状态加载中…</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>支持协议 / 地区</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      </div>
+      <div class="kpi-value sm" id="kpi-coverage"><span class="skeleton"></span></div>
+      <div class="kpi-sub" id="kpi-coverage-sub">协议与地区统计中…</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>最近更新 (北京时间)</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="kpi-value sm" id="kpi-updated"><span class="skeleton"></span></div>
+      <div class="kpi-sub" id="kpi-relative">每 6 小时由 Actions 自动刷新</div>
+    </div>
+  </section>
+
+  <!-- Subscription Hub -->
+  <section class="panel" aria-label="订阅链接">
+    <div class="panel-header">
+      <div class="panel-title-group">
+        <h2 class="panel-title">
+          <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          订阅链接（地址固定，节点自动更新）
+        </h2>
+        <p class="panel-desc">国内直连 GitHub Raw 不稳时，可一键切换至 jsDelivr CDN 线路</p>
+      </div>
+      <div class="segmented" role="tablist" aria-label="镜像线路切换">
+        <button class="seg-btn active" type="button" data-mirror="raw" role="tab" aria-selected="true">
+          GitHub Raw
+        </button>
+        <button class="seg-btn" type="button" data-mirror="jsdelivr" role="tab" aria-selected="false">
+          jsDelivr CDN <span class="seg-tag">国内推荐</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sub-grid" id="sub-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- Protocol & Country Distribution -->
+  <section class="two-col" aria-label="节点分布统计">
+    <div class="panel">
+      <div class="panel-header" style="margin-bottom:14px">
+        <div class="panel-title-group">
+          <h2 class="panel-title">
+            <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            协议分布
+          </h2>
+          <p class="panel-desc">当前导出节点的代理协议占比</p>
+        </div>
+      </div>
+      <div class="stacked-bar" id="proto-bar"></div>
+      <div class="proto-list" id="proto-list">
+        <span class="kpi-sub">加载中…</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" style="margin-bottom:14px">
+        <div class="panel-title-group">
+          <h2 class="panel-title">
+            <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            地区分布
+          </h2>
+          <p class="panel-desc">按节点名称与归属地自动识别</p>
+        </div>
+      </div>
+      <div class="country-list" id="country-list">
+        <span class="kpi-sub">加载中…</span>
+      </div>
+      <button class="expand-btn" id="country-toggle" type="button" style="display:none"></button>
+    </div>
+  </section>
+
+  <!-- Upstream Sources -->
+  <section class="panel" aria-label="上游聚合源状态">
+    <div class="panel-header" style="margin-bottom:14px">
+      <div class="panel-title-group">
+        <h2 class="panel-title">
+          <svg class="icon" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          上游公开聚合源
+        </h2>
+        <p class="panel-desc">仅拉取公开免费聚合仓库，自动解码、去重并并发测活</p>
+      </div>
+      <span class="kpi-sub" id="sources-summary"></span>
+    </div>
+    <div class="sources-grid" id="sources-grid">
+      <span class="kpi-sub">加载中…</span>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section class="steps-row" aria-label="使用步骤">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div>
+        <p class="step-title">选择合适线路</p>
+        <p class="step-desc">国内环境建议切换至 jsDelivr CDN，海外或已有代理可直接使用 GitHub Raw。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div>
+        <p class="step-title">复制对应客户端订阅</p>
+        <p class="step-desc">Clash / Mihomo、小火箭 / v2rayN、sing-box 均提供专属格式，无需手动转换。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div>
+        <p class="step-title">开启自动更新订阅</p>
+        <p class="step-desc">建议在客户端设置每 6~12 小时自动拉取一次，并优先选择低延迟节点。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Warning -->
+  <section class="callout" role="note" aria-label="安全提示与免责声明">
+    <svg class="icon callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <div>
+      <span class="callout-title">安全提示与免责声明</span>
+      免费公开节点仅供临时测试与学习交流，节点运营者可能记录经过的流量。<strong>请勿用于网银、支付、邮箱或任何重要账号登录</strong>。免费节点速度慢、随时失效属于常态，请遵守当地法律法规。
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>pony-nodes · 由 GitHub Actions 每 6 小时自动构建与部署</span>
+    <div class="footer-links">
+      <a href="stats.json" target="_blank" rel="noopener noreferrer">stats.json</a>
+      <a href="https://github.com/ma-1003/pony-nodes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      <a href="https://github.com/ma-1003/pony-nodes/actions" target="_blank" rel="noopener noreferrer">构建日志</a>
+    </div>
+  </footer>
 </div>
 
-<div class="card">
-  <h3>订阅链接（一键复制）</h3>
-  <p>通用订阅（小火箭 / v2rayN / v2rayNG）<br>
-    <code id="u1">https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub_base64.txt</code>
-    <button onclick="copyText('u1')">复制</button></p>
-  <p>Clash / Mihomo<br>
-    <code id="u2">https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/clash.yaml</code>
-    <button onclick="copyText('u2')">复制</button></p>
-  <p>原始链接列表<br>
-    <code id="u3">https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub.txt</code>
-    <button onclick="copyText('u3')">复制</button></p>
-  <p class="muted">国内拉 raw 不稳时改用 jsDelivr：把 raw.githubusercontent.com/ma-1003/pony-nodes/main 换成 cdn.jsdelivr.net/gh/ma-1003/pony-nodes@main</p>
-  <p><a href="https://github.com/ma-1003/pony-nodes">GitHub 仓库 →</a></p>
-</div>
-
-<div class="warn">
-  ⚠️ 免费节点仅供临时测试，勿登重要账号。节点运营者能看到你的流量，不要用于网银、支付和重要账号登录。速度慢、随时失效是常态。
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-function copyText(id){
-  const t=document.getElementById(id).textContent;
-  navigator.clipboard.writeText(t).then(()=>alert('已复制'));
-}
-fetch('stats.json').then(r=>r.json()).then(s=>{
-  document.getElementById('updated').textContent=s.updated_at+' (北京时间)';
-  document.getElementById('total').textContent=s.total+'（去重后 '+s.total_deduped+'）';
-  document.getElementById('tested').textContent=s.tested?('已测活，通过 '+s.tcp_passed+'/'+s.tcp_total):('未测活（'+(s.reason||'')+'），保留全部节点');
-  document.getElementById('countries').innerHTML='按国家：'+Object.entries(s.by_country||{}).slice(0,10).map(([k,v])=>k+' '+v).join(' · ');
-  document.getElementById('protocols').innerHTML='按协议：'+Object.entries(s.by_protocol||{}).map(([k,v])=>k+' '+v).join(' · ');
-}).catch(()=>{document.getElementById('updated').textContent='暂无数据（等第一次 Actions 跑完）';});
+(function() {
+  const REPO = 'ma-1003/pony-nodes';
+  const MIRRORS = {
+    raw: `https://raw.githubusercontent.com/${REPO}/main/dist/`,
+    jsdelivr: `https://cdn.jsdelivr.net/gh/${REPO}@main/dist/`
+  };
+
+  const SUBS = [
+    {
+      id: 'base64',
+      name: '通用订阅',
+      format: 'Base64',
+      file: 'sub_base64.txt',
+      clients: 'Shadowrocket · v2rayN · v2rayNG · Nekoray',
+      clashImport: false
+    },
+    {
+      id: 'clash',
+      name: 'Clash / Mihomo',
+      format: 'YAML',
+      file: 'clash.yaml',
+      clients: 'Clash Verge · FlClash · Stash · Mihomo Party',
+      clashImport: true
+    },
+    {
+      id: 'singbox',
+      name: 'sing-box 配置',
+      format: 'JSON',
+      file: 'singbox.json',
+      clients: 'sing-box · SFI · SFA · NekoBox',
+      clashImport: false
+    },
+    {
+      id: 'raw',
+      name: '原始节点列表',
+      format: 'TXT',
+      file: 'sub.txt',
+      clients: '纯文本分享链接 · 适合脚本解析或二次转换',
+      clashImport: false
+    }
+  ];
+
+  const COUNTRY_MAP = {
+    US: ['🇺🇸', '美国'],
+    DE: ['🇩🇪', '德国'],
+    GB: ['🇬🇧', '英国'],
+    NL: ['🇳🇱', '荷兰'],
+    SG: ['🇸🇬', '新加坡'],
+    HK: ['🇭🇰', '香港'],
+    JP: ['🇯🇵', '日本'],
+    TW: ['🇹🇼', '台湾'],
+    KR: ['🇰🇷', '韩国'],
+    FR: ['🇫🇷', '法国'],
+    FI: ['🇫🇮', '芬兰'],
+    SE: ['🇸🇪', '瑞典'],
+    CH: ['🇨🇭', '瑞士'],
+    RU: ['🇷🇺', '俄罗斯'],
+    IN: ['🇮🇳', '印度'],
+    DK: ['🇩🇰', '丹麦'],
+    PL: ['🇵🇱', '波兰'],
+    CA: ['🇨🇦', '加拿大'],
+    AU: ['🇦🇺', '澳大利亚'],
+    TR: ['🇹🇷', '土耳其'],
+    IT: ['🇮🇹', '意大利'],
+    ES: ['🇪🇸', '西班牙'],
+    BR: ['🇧🇷', '巴西'],
+    VN: ['🇻🇳', '越南'],
+    TH: ['🇹🇭', '泰国'],
+    MY: ['🇲🇾', '马来西亚'],
+    ID: ['🇮🇩', '印度尼西亚'],
+    AE: ['🇦🇪', '阿联酋'],
+    UA: ['🇺🇦', '乌克兰'],
+    AT: ['🇦🇹', '奥地利'],
+    BE: ['🇧🇪', '比利时'],
+    CZ: ['🇨🇿', '捷克'],
+    IE: ['🇮🇪', '爱尔兰'],
+    NO: ['🇳🇴', '挪威'],
+    Other: ['🌐', '其他 / 未标注']
+  };
+
+  const PROTO_COLORS = {
+    trojan: '#6366f1',
+    vless: '#06b6d4',
+    vmess: '#10b981',
+    ss: '#f59e0b',
+    shadowsocks: '#f59e0b',
+    ssr: '#ec4899',
+    hysteria2: '#8b5cf6',
+    hy2: '#8b5cf6',
+    tuic: '#14b8a6',
+    anytls: '#f97316'
+  };
+  const FALLBACK_COLORS = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+
+  let currentMirror = 'raw';
+  try {
+    const savedMirror = localStorage.getItem('pony-mirror');
+    if (savedMirror === 'raw' || savedMirror === 'jsdelivr') currentMirror = savedMirror;
+  } catch (e) {}
+
+  let allCountries = [];
+  let countriesExpanded = false;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>' + msg + '</span>';
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function copyToClipboard(text, btn) {
+    const onSuccess = () => {
+      showToast('订阅链接已复制到剪贴板');
+      if (btn) {
+        const orig = btn.dataset.origHtml || btn.innerHTML;
+        btn.dataset.origHtml = orig;
+        btn.classList.add('copied');
+        btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>已复制</span>';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = orig;
+        }, 1600);
+      }
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+    } else {
+      fallbackCopy(text, onSuccess);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      cb();
+    } catch (e) {
+      showToast('复制失败，请手动选中链接复制');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function getSubUrl(file) {
+    return MIRRORS[currentMirror] + file;
+  }
+
+  function renderSubscriptions() {
+    const grid = document.getElementById('sub-grid');
+    grid.innerHTML = SUBS.map(sub => {
+      const url = getSubUrl(sub.file);
+      const clashHref = `clash://install-config?url=${encodeURIComponent(url)}&name=pony-nodes`;
+      return `
+        <div class="sub-card">
+          <div class="sub-top">
+            <div>
+              <h3 class="sub-name">${sub.name} <span class="format-pill">${sub.format}</span></h3>
+              <p class="sub-clients">${sub.clients}</p>
+            </div>
+          </div>
+          <div class="url-box" title="点击复制链接" data-copy-url="${url}">${url}</div>
+          <div class="sub-actions">
+            <button class="btn btn-primary" type="button" data-copy-btn="${url}">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>复制链接</span>
+            </button>
+            ${sub.clashImport ? `
+              <a class="btn btn-ghost" href="${clashHref}" title="唤起本地 Clash 客户端导入">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span>一键导入</span>
+              </a>
+            ` : ''}
+            <a class="btn btn-ghost" href="${url}" target="_blank" rel="noopener noreferrer" title="在新标签页查看原始文件">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span>打开</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-copy-btn]').forEach(btn => {
+      btn.addEventListener('click', () => copyToClipboard(btn.dataset.copyBtn, btn));
+    });
+    grid.querySelectorAll('[data-copy-url]').forEach(box => {
+      box.addEventListener('click', () => copyToClipboard(box.dataset.copyUrl));
+    });
+  }
+
+  function updateMirrorUI() {
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      const active = btn.dataset.mirror === currentMirror;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    renderSubscriptions();
+  }
+
+  document.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentMirror = btn.dataset.mirror;
+      try { localStorage.setItem('pony-mirror', currentMirror); } catch (e) {}
+      updateMirrorUI();
+      showToast(currentMirror === 'jsdelivr' ? '已切换至 jsDelivr CDN 线路' : '已切换至 GitHub Raw 线路');
+    });
+  });
+
+  // Theme toggle
+  function syncThemeIcons() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.getElementById('theme-icon-sun').style.display = isDark ? 'block' : 'none';
+    document.getElementById('theme-icon-moon').style.display = isDark ? 'none' : 'block';
+  }
+  syncThemeIcons();
+
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('pony-theme', next); } catch (e) {}
+    syncThemeIcons();
+  });
+
+  // Format relative time for Beijing timestamp ("YYYY-MM-DD HH:MM:SS")
+  function formatRelativeBeijing(tsStr) {
+    if (!tsStr) return '';
+    const iso = tsStr.replace(' ', 'T') + '+08:00';
+    const date = new Date(iso);
+    if (isNaN(date.getTime())) return '每 6 小时自动更新';
+    const diffMin = Math.floor((Date.now() - date.getTime()) / 60000);
+    if (diffMin < 1) return '刚刚更新';
+    if (diffMin < 60) return `${diffMin} 分钟前更新`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr} 小时前更新`;
+    const diffDay = Math.floor(diffHr / 24);
+    return `${diffDay} 天前更新`;
+  }
+
+  function renderCountries() {
+    const listEl = document.getElementById('country-list');
+    const toggleBtn = document.getElementById('country-toggle');
+    if (!allCountries.length) {
+      listEl.innerHTML = '<span class="kpi-sub">暂无地区统计数据</span>';
+      toggleBtn.style.display = 'none';
+      return;
+    }
+
+    const maxVal = Math.max(...allCountries.map(([, v]) => v), 1);
+    const limit = 7;
+    const visible = countriesExpanded ? allCountries : allCountries.slice(0, limit);
+
+    listEl.innerHTML = visible.map(([code, count]) => {
+      const info = COUNTRY_MAP[code] || ['🏳️', code];
+      const pct = Math.max((count / maxVal) * 100, 3);
+      return `
+        <div class="country-row">
+          <div class="country-name" title="${info[1]} (${code})">
+            <span>${info[0]}</span>
+            <span>${info[1]}</span>
+          </div>
+          <div class="country-bar-track">
+            <div class="country-bar-fill" style="width:${pct.toFixed(1)}%"></div>
+          </div>
+          <div class="country-val">${count.toLocaleString()}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (allCountries.length > limit) {
+      toggleBtn.style.display = 'block';
+      toggleBtn.textContent = countriesExpanded
+        ? '收起地区列表'
+        : `展开全部 ${allCountries.length} 个地区`;
+    } else {
+      toggleBtn.style.display = 'none';
+    }
+  }
+
+  document.getElementById('country-toggle').addEventListener('click', () => {
+    countriesExpanded = !countriesExpanded;
+    renderCountries();
+  });
+
+  function parseSourceLabel(url) {
+    try {
+      const u = new URL(url);
+      if (u.hostname === 'raw.githubusercontent.com') {
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (parts.length >= 2) {
+          return {
+            label: `${parts[0]}/${parts[1]}`,
+            href: `https://github.com/${parts[0]}/${parts[1]}`
+          };
+        }
+      }
+      return { label: u.hostname + u.pathname.slice(0, 24), href: url };
+    } catch (e) {
+      return { label: url, href: '#' };
+    }
+  }
+
+  function renderStats(s) {
+    // KPI 1: Total
+    const total = Number(s.total || 0);
+    const deduped = Number(s.total_deduped || 0);
+    document.getElementById('kpi-total').textContent = total.toLocaleString();
+    document.getElementById('kpi-deduped').textContent = `去重节点池 ${deduped.toLocaleString()} 个`;
+
+    // KPI 2: TCP Health
+    const rateEl = document.getElementById('kpi-rate');
+    const barEl = document.getElementById('kpi-rate-bar');
+    const testedEl = document.getElementById('kpi-tested');
+    if (s.tested) {
+      const passed = Number(s.tcp_passed || 0);
+      const tcpTotal = Number(s.tcp_total || 0);
+      const pct = tcpTotal > 0 ? ((passed / tcpTotal) * 100) : 0;
+      rateEl.textContent = pct.toFixed(1) + '%';
+      barEl.style.width = Math.min(pct, 100).toFixed(1) + '%';
+      testedEl.textContent = `TCP 通过 ${passed.toLocaleString()} / ${tcpTotal.toLocaleString()}`;
+    } else {
+      rateEl.textContent = '未测活';
+      barEl.style.width = '100%';
+      barEl.style.background = 'var(--amber)';
+      testedEl.textContent = s.reason ? `保留全量（${s.reason}）` : '当前环境保留全量节点';
+    }
+
+    // KPI 3: Coverage
+    const protos = Object.entries(s.by_protocol || {});
+    const countries = Object.entries(s.by_country || {});
+    const knownCountries = countries.filter(([k]) => k !== 'Other').length;
+    document.getElementById('kpi-coverage').textContent = `${protos.length} 协议 · ${knownCountries || countries.length} 地区`;
+    document.getElementById('kpi-coverage-sub').textContent = protos.map(([k]) => k.toUpperCase()).slice(0, 4).join(' / ') || '暂无数据';
+
+    // KPI 4: Updated time
+    const updatedShort = s.updated_at ? s.updated_at.slice(5, 16) : '-';
+    document.getElementById('kpi-updated').textContent = updatedShort;
+    document.getElementById('kpi-updated').title = (s.updated_at || '') + ' (北京时间)';
+    document.getElementById('kpi-relative').textContent = formatRelativeBeijing(s.updated_at);
+
+    // Protocols
+    const protoTotal = protos.reduce((acc, [, v]) => acc + v, 0) || 1;
+    document.getElementById('proto-bar').innerHTML = protos.map(([k, v], i) => {
+      const color = PROTO_COLORS[k.toLowerCase()] || FALLBACK_COLORS[i % FALLBACK_COLORS.length];
+      const pct = (v / protoTotal) * 100;
+      return `<div class="stacked-seg" style="width:${pct.toFixed(2)}%;background:${color}" title="${k.toUpperCase()}: ${v} (${pct.toFixed(1)}%)"></div>`;
+    }).join('');
+
+    document.getElementById('proto-list').innerHTML = protos.length ? protos.map(([k, v], i) => {
+      const color = PROTO_COLORS[k.toLowerCase()] || FALLBACK_COLORS[i % FALLBACK_COLORS.length];
+      const pct = ((v / protoTotal) * 100).toFixed(1);
+      return `
+        <div class="proto-row">
+          <div class="proto-left">
+            <span class="color-dot" style="background:${color}"></span>
+            <span class="proto-name">${k}</span>
+          </div>
+          <div class="proto-right">
+            <span class="proto-count">${v.toLocaleString()}</span>
+            <span class="proto-pct">${pct}%</span>
+          </div>
+        </div>
+      `;
+    }).join('') : '<span class="kpi-sub">暂无协议数据</span>';
+
+    // Countries (put Other at bottom for cleaner visual hierarchy, or keep sorted with known first)
+    allCountries = [...countries].sort((a, b) => {
+      if (a[0] === 'Other') return 1;
+      if (b[0] === 'Other') return -1;
+      return b[1] - a[1];
+    });
+    renderCountries();
+
+    // Sources
+    const sources = Array.isArray(s.sources) ? s.sources : [];
+    const okCount = sources.filter(src => src.fetched && src.count > 0).length;
+    document.getElementById('sources-summary').textContent = `有效源 ${okCount} / ${sources.length}`;
+    document.getElementById('sources-grid').innerHTML = sources.length ? sources.map(src => {
+      const meta = parseSourceLabel(src.url);
+      const dotClass = !src.fetched ? 'err' : (src.count > 0 ? 'ok' : 'empty');
+      const statusText = !src.fetched ? '拉取失败' : (src.count > 0 ? `成功获取 ${src.count} 条` : '本次无新增');
+      return `
+        <a class="source-item" href="${meta.href}" target="_blank" rel="noopener noreferrer" title="${statusText}">
+          <div class="source-left">
+            <span class="status-dot ${dotClass}"></span>
+            <span class="source-name">${meta.label}</span>
+          </div>
+          <span class="source-count">${src.fetched ? src.count : 'ERR'}</span>
+        </a>
+      `;
+    }).join('') : '<span class="kpi-sub">暂无来源记录</span>';
+  }
+
+  // Initial render
+  updateMirrorUI();
+
+  fetch('stats.json', { cache: 'no-cache' })
+    .then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(renderStats)
+    .catch(() => {
+      document.getElementById('kpi-total').textContent = '-';
+      document.getElementById('kpi-deduped').textContent = '等待首次构建完成';
+      document.getElementById('kpi-rate').textContent = '-';
+      document.getElementById('kpi-tested').textContent = '暂无测活记录';
+      document.getElementById('kpi-coverage').textContent = '-';
+      document.getElementById('kpi-coverage-sub').textContent = '暂无统计';
+      document.getElementById('kpi-updated').textContent = '暂无数据';
+      document.getElementById('kpi-relative').textContent = '请等待 Actions 运行完成';
+      document.getElementById('proto-list').innerHTML = '<span class="kpi-sub">暂无数据</span>';
+      document.getElementById('country-list').innerHTML = '<span class="kpi-sub">暂无数据</span>';
+      document.getElementById('sources-grid').innerHTML = '<span class="kpi-sub">暂无数据</span>';
+    });
+})();
 </script>
 </body>
 </html>
