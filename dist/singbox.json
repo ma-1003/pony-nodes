@@ -133,14 +133,6 @@
     },
     {
       "tag": "FR-vless-001",
-      "server": "152.228.162.19",
-      "server_port": 80,
-      "type": "vless",
-      "uuid": "25f86cb1-2140-4085-abcb-c3a0ea7a4be0",
-      "flow": ""
-    },
-    {
-      "tag": "FR-vless-002",
       "server": "ov-france1.09vpn.com",
       "server_port": 80,
       "type": "vless",
@@ -436,14 +428,6 @@
       "flow": ""
     },
     {
-      "tag": "GB-vless-002",
-      "server": "71b840t.de7.h1clayd.click",
-      "server_port": 443,
-      "type": "vless",
-      "uuid": "26843758-24de-4f76-b5d0-624038e353c4",
-      "flow": ""
-    },
-    {
       "tag": "Other-vless-009",
       "server": "196.242.10.64",
       "server_port": 443,
@@ -452,7 +436,7 @@
       "flow": ""
     },
     {
-      "tag": "GB-vless-003",
+      "tag": "GB-vless-002",
       "server": "bdc5a0t.lt3.h1clayd.click",
       "server_port": 443,
       "type": "vless",
@@ -460,7 +444,7 @@
       "flow": ""
     },
     {
-      "tag": "GB-vless-004",
+      "tag": "GB-vless-003",
       "server": "55661dt.nl9.hopnode.icu",
       "server_port": 443,
       "type": "vless",
@@ -468,7 +452,7 @@
       "flow": ""
     },
     {
-      "tag": "GB-vless-005",
+      "tag": "GB-vless-004",
       "server": "c3c488t.de27.hopnode.icu",
       "server_port": 443,
       "type": "vless",
@@ -580,7 +564,7 @@
       "flow": ""
     },
     {
-      "tag": "GB-vless-006",
+      "tag": "GB-vless-005",
       "server": "95e489t.pl17.hopnode.icu",
       "server_port": 443,
       "type": "vless",
@@ -699,7 +683,7 @@
       "flow": ""
     },
     {
-      "tag": "GB-vless-007",
+      "tag": "GB-vless-006",
       "server": "bdc5a0t.lt1.h1clayd.click",
       "server_port": 443,
       "type": "vless",
@@ -779,7 +763,7 @@
       "flow": ""
     },
     {
-      "tag": "GB-vless-008",
+      "tag": "GB-vless-007",
       "server": "chuixuevl20.blowingsnowclouds.cc",
       "server_port": 443,
       "type": "vless",
@@ -804,7 +788,7 @@
       "alter_id": 0
     },
     {
-      "tag": "GB-vless-009",
+      "tag": "GB-vless-008",
       "server": "c2a3fcg.de27.hopnode.icu",
       "server_port": 443,
       "type": "vless",
@@ -3592,6 +3576,20 @@
     {
       "tag": "Other-trojan-391",
       "server": "188.42.88.34",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-392",
+      "server": "190.93.244.198",
+      "server_port": 443,
+      "type": "trojan",
+      "password": "blue2024"
+    },
+    {
+      "tag": "Other-trojan-393",
+      "server": "190.93.244.208",
       "server_port": 443,
       "type": "trojan",
       "password": "blue2024"

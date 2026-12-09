@@ -208,18 +208,6 @@ proxies:
   servername: vlesse.fsonwon.tech
 - name: FR-vless-001
   type: vless
-  server: 152.228.162.19
-  port: 80
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 152.228.162.19
-- name: FR-vless-002
-  type: vless
   server: ov-france1.09vpn.com
   port: 80
   uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
@@ -626,14 +614,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: 8d3887t.nl25.h1clayd.shop
-- name: GB-vless-002
-  type: vless
-  server: 71b840t.de7.h1clayd.click
-  port: 443
-  uuid: 26843758-24de-4f76-b5d0-624038e353c4
-  tls: true
-  skip-cert-verify: true
-  servername: 71b840t.de7.h1clayd.click
 - name: Other-vless-009
   type: vless
   server: 196.242.10.64
@@ -643,7 +623,7 @@ proxies:
   skip-cert-verify: true
   servername: 805c0et.il1.safetunn.shop
   flow: xtls-rprx-vision
-- name: GB-vless-003
+- name: GB-vless-002
   type: vless
   server: bdc5a0t.lt3.h1clayd.click
   port: 443
@@ -651,7 +631,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: bdc5a0t.lt3.h1clayd.click
-- name: GB-vless-004
+- name: GB-vless-003
   type: vless
   server: 55661dt.nl9.hopnode.icu
   port: 443
@@ -659,7 +639,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: 55661dt.nl9.hopnode.icu
-- name: GB-vless-005
+- name: GB-vless-004
   type: vless
   server: c3c488t.de27.hopnode.icu
   port: 443
@@ -776,7 +756,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: 95e489t.pl17.hopnode.icu
-- name: GB-vless-006
+- name: GB-vless-005
   type: vless
   server: 95e489t.pl17.hopnode.icu
   port: 443
@@ -902,7 +882,7 @@ proxies:
   skip-cert-verify: true
   servername: www.github.com
   flow: xtls-rprx-vision
-- name: GB-vless-007
+- name: GB-vless-006
   type: vless
   server: bdc5a0t.lt1.h1clayd.click
   port: 443
@@ -991,7 +971,7 @@ proxies:
   skip-cert-verify: true
   servername: cdn-dynmedia-1.microsoft.com
   flow: xtls-rprx-vision
-- name: GB-vless-008
+- name: GB-vless-007
   type: vless
   server: chuixuevl20.blowingsnowclouds.cc
   port: 443
@@ -1018,7 +998,7 @@ proxies:
   cipher: auto
   tls: false
   skip-cert-verify: true
-- name: GB-vless-009
+- name: GB-vless-008
   type: vless
   server: c2a3fcg.de27.hopnode.icu
   port: 443
@@ -3812,6 +3792,20 @@ proxies:
   password: blue2024
   sni: ta.promote.icu
   skip-cert-verify: true
+- name: Other-trojan-392
+  type: trojan
+  server: 190.93.244.198
+  port: 443
+  password: blue2024
+  sni: td.promote.icu
+  skip-cert-verify: true
+- name: Other-trojan-393
+  type: trojan
+  server: 190.93.244.208
+  port: 443
+  password: blue2024
+  sni: hb.lii2010.us.kg
+  skip-cert-verify: true
 proxy-groups:
 - name: 自动选择
   type: url-test
@@ -3831,7 +3825,6 @@ proxy-groups:
   - GB-vmess-001
   - DE-vmess-004
   - FR-vless-001
-  - FR-vless-002
   - NL-vless-001
   - US-trojan-001
   - Other-vless-004
@@ -3868,11 +3861,10 @@ proxy-groups:
   - US-vmess-006
   - RU-vless-001
   - GB-vless-001
-  - GB-vless-002
   - Other-vless-009
+  - GB-vless-002
   - GB-vless-003
   - GB-vless-004
-  - GB-vless-005
   - DE-vless-006
   - RU-vless-002
   - Other-vless-010
@@ -3886,7 +3878,7 @@ proxy-groups:
   - FI-vless-003
   - SG-vless-004
   - Other-vless-012
-  - GB-vless-006
+  - GB-vless-005
   - FI-vless-004
   - NL-vless-006
   - Other-vless-013
@@ -3901,7 +3893,7 @@ proxy-groups:
   - DE-vless-012
   - Other-vless-014
   - DE-vless-013
-  - GB-vless-007
+  - GB-vless-006
   - JP-vless-001
   - JP-vless-002
   - SG-vless-006
@@ -3911,10 +3903,10 @@ proxy-groups:
   - TW-vless-001
   - KR-vless-001
   - US-vless-009
-  - GB-vless-008
+  - GB-vless-007
   - DE-vless-014
   - DE-vmess-005
-  - GB-vless-009
+  - GB-vless-008
   - Other-vless-015
   - DE-vless-015
   - Other-vless-016
@@ -4312,6 +4304,8 @@ proxy-groups:
   - Other-trojan-389
   - Other-trojan-390
   - Other-trojan-391
+  - Other-trojan-392
+  - Other-trojan-393
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: 手动选择
