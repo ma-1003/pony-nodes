@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pony-nodes · 免费节点打野分享站</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#222;background:#fafafa}
+h1{font-size:26px} .card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:16px;margin:14px 0}
+code{word-break:break-all;background:#f2f2f2;padding:2px 6px;border-radius:6px;font-size:13px}
+button{padding:8px 14px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;margin-left:8px}
+button:hover{background:#eee}
+.warn{background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:14px 16px}
+.muted{color:#777;font-size:13px}
+table{border-collapse:collapse} td,th{border:1px solid #ddd;padding:4px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>🐴 pony-nodes · 免费节点打野分享站</h1>
+<p class="muted">自动聚合公开免费节点，每 6 小时更新一次 · 不用注册 · 导入一次订阅链接即可</p>
+
+<div class="card">
+  <div>更新时间：<b id="updated">加载中…</b></div>
+  <div>节点总数：<b id="total">-</b></div>
+  <div>测活状态：<b id="tested">-</b></div>
+  <div id="countries" style="margin-top:8px"></div>
+  <div id="protocols" style="margin-top:4px"></div>
+</div>
+
+<div class="card">
+  <h3>订阅链接（一键复制）</h3>
+  <p>通用订阅（小火箭 / v2rayN / v2rayNG）<br>
+    <code id="u1">https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub_base64.txt</code>
+    <button onclick="copyText('u1')">复制</button></p>
+  <p>Clash / Mihomo<br>
+    <code id="u2">https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/clash.yaml</code>
+    <button onclick="copyText('u2')">复制</button></p>
+  <p>原始链接列表<br>
+    <code id="u3">https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub.txt</code>
+    <button onclick="copyText('u3')">复制</button></p>
+  <p class="muted">国内拉 raw 不稳时改用 jsDelivr：把 raw.githubusercontent.com/ma-1003/pony-nodes/main 换成 cdn.jsdelivr.net/gh/ma-1003/pony-nodes@main</p>
+  <p><a href="https://github.com/ma-1003/pony-nodes">GitHub 仓库 →</a></p>
+</div>
+
+<div class="warn">
+  ⚠️ 免费节点仅供临时测试，勿登重要账号。节点运营者能看到你的流量，不要用于网银、支付和重要账号登录。速度慢、随时失效是常态。
+</div>
+
+<script>
+function copyText(id){
+  const t=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(t).then(()=>alert('已复制'));
+}
+fetch('stats.json').then(r=>r.json()).then(s=>{
+  document.getElementById('updated').textContent=s.updated_at+' (北京时间)';
+  document.getElementById('total').textContent=s.total+'（去重后 '+s.total_deduped+'）';
+  document.getElementById('tested').textContent=s.tested?('已测活，通过 '+s.tcp_passed+'/'+s.tcp_total):('未测活（'+(s.reason||'')+'），保留全部节点');
+  document.getElementById('countries').innerHTML='按国家：'+Object.entries(s.by_country||{}).slice(0,10).map(([k,v])=>k+' '+v).join(' · ');
+  document.getElementById('protocols').innerHTML='按协议：'+Object.entries(s.by_protocol||{}).map(([k,v])=>k+' '+v).join(' · ');
+}).catch(()=>{document.getElementById('updated').textContent='暂无数据（等第一次 Actions 跑完）';});
+</script>
+</body>
+</html>
