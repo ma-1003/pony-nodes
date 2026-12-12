@@ -2,7 +2,7 @@
 
 自动聚合公开免费节点，每 6 小时更新一次，不用注册、不用手动找。
 
-- 分享站：https://ma-1003.github.io/pony-nodes/ （计划绑定 nodes.littlepony.tech）
+- 分享站：https://ma-1003.github.io/pony-nodes/ 
 - 仓库：https://github.com/ma-1003/pony-nodes
 
 ## 订阅链接（固定不变，内容每天自动换）
