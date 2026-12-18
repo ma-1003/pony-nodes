@@ -1,38 +1,39 @@
 {
-  "updated_at": "2026-12-19 01:26:43",
+  "updated_at": "2026-12-19 05:34:35",
   "updated_at_tz": "Asia/Shanghai",
-  "total": 119,
-  "total_deduped": 9788,
+  "total": 125,
+  "total_deduped": 9639,
   "tested": true,
   "verify_mode": "e2e_proxy",
-  "e2e_verified": 80,
-  "avg_latency_ms": 904,
+  "e2e_verified": 86,
+  "avg_latency_ms": 806,
   "reason": "",
-  "tcp_passed": 119,
+  "tcp_passed": 125,
   "tcp_total": 3500,
   "by_country": {
-    "Other": 54,
+    "Other": 52,
+    "US": 18,
     "DE": 15,
-    "US": 14,
-    "JP": 8,
+    "JP": 7,
     "GB": 5,
-    "HK": 4,
-    "AE": 3,
+    "NL": 5,
+    "HK": 5,
     "SG": 3,
-    "NL": 2,
-    "FI": 2,
+    "AE": 3,
     "FR": 2,
+    "FI": 2,
     "KR": 2,
-    "CZ": 1,
     "VN": 1,
     "AU": 1,
     "MY": 1,
-    "PL": 1
+    "TR": 1,
+    "PL": 1,
+    "IN": 1
   },
   "by_protocol": {
-    "vless": 45,
+    "vless": 49,
     "vmess": 39,
-    "trojan": 35
+    "trojan": 37
   },
   "sources": [
     {
@@ -43,32 +44,32 @@
     {
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
       "fetched": true,
-      "count": 441
+      "count": 439
     },
     {
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
       "fetched": true,
-      "count": 486
+      "count": 572
     },
     {
       "url": "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
       "fetched": true,
-      "count": 138
+      "count": 117
     },
     {
       "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
       "fetched": true,
-      "count": 3
+      "count": 1
     },
     {
       "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt",
       "fetched": true,
-      "count": 1305
+      "count": 1229
     },
     {
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en",
       "fetched": true,
-      "count": 12
+      "count": 13
     },
     {
       "url": "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
@@ -78,17 +79,17 @@
     {
       "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
       "fetched": true,
-      "count": 3076
+      "count": 3009
     },
     {
       "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
       "fetched": true,
-      "count": 3300
+      "count": 3221
     },
     {
       "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/nodev2ray.txt",
       "fetched": true,
-      "count": 634
+      "count": 643
     },
     {
       "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashnode.txt",
@@ -98,7 +99,7 @@
     {
       "url": "telegram:proxygogogo",
       "fetched": true,
-      "count": 11
+      "count": 12
     },
     {
       "url": "telegram-sub:proxygogogo:https://sub.proxygo.org/v2ray.php?key=58329c80c2ff59b4ea9809",
@@ -138,22 +139,22 @@
     {
       "url": "telegram-sub:dns68:https://zhuhai.uk/subs/TG-%40dns68-04d9361813aa.txt",
       "fetched": true,
-      "count": 18
+      "count": 17
     },
     {
       "url": "telegram-sub:dns68:https://shsub001.dingzhi01.cfd/api/v1/client/subscribe?token",
       "fetched": true,
-      "count": 6
+      "count": 5
     },
     {
       "url": "telegram-sub:dns68:https://zhuhai.uk/subs/TG-%40dns68-fdfa42ee79b3.txt",
       "fetched": true,
-      "count": 29
+      "count": 33
     },
     {
       "url": "telegram-sub:dns68:https://zhuhai.uk/subs/TG-%40dns68-ba34bc497391.txt",
       "fetched": true,
-      "count": 14
+      "count": 13
     },
     {
       "url": "telegram:freenodedaily",
