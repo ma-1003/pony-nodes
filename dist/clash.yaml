@@ -4,26 +4,33 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- name: Other-trojan-001-131ms
-  type: trojan
-  server: 107.174.218.92
-  port: 8443
-  password: dHv013vydkcElOjBP24jhj
-  sni: 107.174.218.92
-  skip-cert-verify: true
-- name: Other-vless-001-148ms
+- name: Other-vless-001-87ms
   type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  tls: false
+  server: 104.18.41.157
+  port: 443
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  tls: true
   skip-cert-verify: true
+  servername: jghj-4yv.pages.dev
   network: ws
   ws-opts:
-    path: /vless/
+    path: /novels/stars/star/proxyip=ProxyIP.US.CMLiussss.net
     headers:
-      Host: 38.107.232.36
-- name: Other-vless-002-234ms
+      Host: jghj-4yv.pages.dev
+- name: Other-vless-002-98ms
+  type: vless
+  server: 104.19.168.19
+  port: 2096
+  uuid: ef413bb6-c1f1-4eb9-8b1e-d112ac195a1d
+  tls: true
+  skip-cert-verify: true
+  servername: 1-5l3.pages.dev
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 1-5l3.pages.dev
+- name: Other-vless-003-104ms
   type: vless
   server: 66.163.113.9
   port: 443
@@ -31,55 +38,53 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: kuruish.org
-- name: US-trojan-001-266ms
-  type: trojan
-  server: 154.23.160.126
-  port: 8444
-  password: 7791bb300c8e7840b29e95b062148425
-  sni: 154.23.160.126
+- name: Other-vless-004-107ms
+  type: vless
+  server: 162.159.158.225
+  port: 2083
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  tls: true
   skip-cert-verify: true
-- name: GB-vless-001-303ms
+  servername: jghj-4yv.pages.dev
+  network: ws
+  ws-opts:
+    path: /season/game/proxyip=ProxyIP.US.CMLiussss.netfp=chrome
+    headers:
+      Host: jghj-4yv.pages.dev
+- name: Other-vless-005-108ms
+  type: vless
+  server: 104.19.151.232
+  port: 2083
+  uuid: ef413bb6-c1f1-4eb9-8b1e-d112ac195a1d
+  tls: true
+  skip-cert-verify: true
+  servername: 1-5l3.pages.dev
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 1-5l3.pages.dev
+- name: GB-vless-001-161ms
   type: vless
   server: 57.129.131.200
   port: 4443
   uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
   tls: false
   skip-cert-verify: true
-- name: JP-trojan-001-306ms
-  type: trojan
-  server: 94.177.131.173
-  port: 443
-  password: UX82473651
-  sni: logical-kodiak.otter826.click
-  skip-cert-verify: true
-- name: Other-vless-003-317ms
+- name: Other-vless-006-164ms
   type: vless
-  server: 159.195.207.238
-  port: 49313
-  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-  tls: false
-  skip-cert-verify: true
-- name: Other-vless-004-326ms
-  type: vless
-  server: 85.234.83.253
-  port: 443
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  server: 172.64.229.177
+  port: 2083
+  uuid: ef413bb6-c1f1-4eb9-8b1e-d112ac195a1d
   tls: true
   skip-cert-verify: true
-  servername: 85.234.83.253
-- name: Other-trojan-002-331ms
-  type: trojan
-  server: 172.67.155.224
-  port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  sni: proxy.csctvawtfagent.com
-  skip-cert-verify: true
+  servername: 1-5l3.pages.dev
   network: ws
   ws-opts:
-    path: /trojan-cf
+    path: /fp=chrome
     headers:
-      Host: proxy.csctvawtfagent.com
-- name: CA-vless-001-349ms
+      Host: 1-5l3.pages.dev
+- name: CA-vless-001-179ms
   type: vless
   server: lfk45ky1.zibayeman.com
   port: 8443
@@ -92,63 +97,41 @@ proxies:
     path: /
     headers:
       Host: lfk45ky1.zibayeman.com
-- name: Other-trojan-003-358ms
+- name: DE-vless-001-200ms
+  type: vless
+  server: 159.195.207.238
+  port: 49313
+  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+  tls: false
+  skip-cert-verify: true
+- name: Other-trojan-001-244ms
   type: trojan
-  server: logical-kodiak.otter826.click
-  port: 443
-  password: UX82473651
-  sni: logical-kodiak.otter826.click
+  server: 107.174.218.92
+  port: 8443
+  password: dHv013vydkcElOjBP24jhj
+  sni: 107.174.218.92
   skip-cert-verify: true
-- name: US-trojan-002-374ms
+- name: US-trojan-001-258ms
   type: trojan
-  server: proxy.csctvawtfagent.com
+  server: 154.23.160.126
+  port: 8444
+  password: 7791bb300c8e7840b29e95b062148425
+  sni: 154.23.160.126
+  skip-cert-verify: true
+- name: US-vless-001-279ms
+  type: vless
+  server: 141.98.41.20
   port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  sni: proxy.csctvawtfagent.com
+  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+  tls: true
   skip-cert-verify: true
+  servername: v1n3.11676767.xyz
   network: ws
   ws-opts:
-    path: /trojan-cf
+    path: /picture/lessons
     headers:
-      Host: proxy.csctvawtfagent.com
-- name: Other-vless-005-428ms
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 152.69.226.63
-- name: Other-vless-006-444ms
-  type: vless
-  server: ov-france1.09vpn.com
-  port: 80
-  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
-  tls: false
-  skip-cert-verify: true
-  servername: ov-france1.09vpn.com
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: ov-france1.09vpn.com
-- name: NL-vless-001-450ms
-  type: vless
-  server: 163.172.214.188
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 163.172.214.188
-- name: Other-vless-007-456ms
+      Host: v1n3.11676767.xyz
+- name: Other-vless-007-292ms
   type: vless
   server: 216.106.187.170
   port: 443
@@ -156,100 +139,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: kuruish.org
-- name: US-trojan-003-475ms
-  type: trojan
-  server: 104.21.13.111
-  port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  sni: proxy.csctvawtfagent.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: Other-trojan-004-486ms
-  type: trojan
-  server: 87.121.33.113
-  port: 443
-  password: UX82473651
-  sni: glad-mallard.otter826.click
-  skip-cert-verify: true
-- name: DE-trojan-001-489ms
+- name: DE-trojan-001-300ms
   type: trojan
   server: 217.217.222.230
   port: 20003
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   sni: hk.catxstar.com
   skip-cert-verify: true
-- name: Other-trojan-005-492ms
-  type: trojan
-  server: 87.121.33.34
-  port: 443
-  password: UX82473651
-  sni: liked-doe.otter826.click
-  skip-cert-verify: true
-- name: Other-trojan-006-492ms
-  type: trojan
-  server: 86.38.247.109
-  port: 2087
-  password: sshs8_6481354771
-  sni: ul-singapore1.09vpn.com
-  skip-cert-verify: true
-- name: SG-trojan-001-493ms
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  sni: faithful-lemming.otter826.click
-  skip-cert-verify: true
-- name: VN-vless-001-493ms
-  type: vless
-  server: 150.95.109.109
-  port: 2086
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  tls: false
-  skip-cert-verify: true
-- name: AU-trojan-001-502ms
-  type: trojan
-  server: 87.121.33.206
-  port: 443
-  password: UX82473651
-  sni: inviting-serval.otter826.click
-  skip-cert-verify: true
-- name: Other-vless-008-510ms
-  type: vless
-  server: 152.228.162.19
-  port: 80
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 152.228.162.19
-- name: US-vless-001-512ms
-  type: vless
-  server: cf.meiqiu816.top
-  port: 2083
-  uuid: cf9b375b-0eff-4762-b312-1ed73c051940
-  tls: true
-  skip-cert-verify: true
-  servername: cf.meiqiu816.top
-  network: ws
-  ws-opts:
-    path: /cfws
-    headers:
-      Host: cf.meiqiu816.top
-- name: AU-trojan-002-526ms
-  type: trojan
-  server: liked-doe.otter826.click
-  port: 443
-  password: UX82473651
-  sni: liked-doe.otter826.click
-  skip-cert-verify: true
-- name: NL-trojan-001-527ms
+- name: NL-trojan-001-321ms
   type: trojan
   server: 8.47.69.0
   port: 443
@@ -261,39 +158,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: Other-trojan-007-534ms
-  type: trojan
-  server: glad-mallard.otter826.click
-  port: 443
-  password: UX82473651
-  sni: glad-mallard.otter826.click
-  skip-cert-verify: true
-- name: Other-trojan-008-534ms
-  type: trojan
-  server: 104.16.89.120
-  port: 443
-  password: humanity
-  sni: www.creationlong.org
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.creationlong.org
-- name: NL-vless-002-536ms
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  tls: false
-  skip-cert-verify: true
-  servername: sc-thenetherlands1.09vpn.com
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: NL-trojan-002-544ms
+- name: NL-trojan-002-325ms
   type: trojan
   server: 104.21.33.59
   port: 443
@@ -305,49 +170,19 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: HK-trojan-001-571ms
+- name: Other-trojan-002-357ms
   type: trojan
-  server: 185.14.47.138
+  server: 104.16.89.120
   port: 443
-  password: UX82473651
-  sni: peaceful-lamprey.otter826.click
+  password: humanity
+  sni: www.creationlong.org
   skip-cert-verify: true
-- name: SG-vless-001-576ms
-  type: vless
-  server: 172.64.146.66
-  port: 8080
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  tls: false
-  skip-cert-verify: true
-  servername: free.nadun.store
   network: ws
   ws-opts:
-    path: /
+    path: /assignment
     headers:
-      Host: free.nadun.store
-- name: DE-trojan-002-577ms
-  type: trojan
-  server: 157.254.38.210
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: 157.254.38.210
-  skip-cert-verify: true
-- name: Other-vless-009-577ms
-  type: vless
-  server: 91.199.84.134
-  port: 443
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  tls: true
-  skip-cert-verify: true
-  servername: ekb.eg
-- name: Other-trojan-009-590ms
-  type: trojan
-  server: 118.253.167.243
-  port: 59443
-  password: 4d8e20bdae228d69021cdac530a5ce6d
-  sni: tyy129.magiclampcloud.com
-  skip-cert-verify: true
-- name: Other-trojan-010-605ms
+      Host: www.creationlong.org
+- name: Other-trojan-003-365ms
   type: trojan
   server: 104.16.79.73
   port: 443
@@ -359,91 +194,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.creationlong.org
-- name: Other-trojan-011-614ms
-  type: trojan
-  server: peaceful-lamprey.otter826.click
-  port: 443
-  password: UX82473651
-  sni: peaceful-lamprey.otter826.click
-  skip-cert-verify: true
-- name: SG-vless-002-628ms
-  type: vless
-  server: 104.16.80.73
-  port: 8080
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: free.nadun.store
-- name: Other-vless-010-629ms
-  type: vless
-  server: 3h-unitedstates1.09vpn.com
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  tls: false
-  skip-cert-verify: true
-  servername: 3h-unitedstates1.09vpn.com
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-unitedstates1.09vpn.com
-- name: Other-vless-011-629ms
-  type: vless
-  server: 185.125.50.21
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  tls: true
-  skip-cert-verify: true
-  servername: st3b6e5.rumedia-cdn.com
-  network: ws
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: Other-vless-012-630ms
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  tls: true
-  skip-cert-verify: true
-  servername: st3b6e5.rumedia-cdn.com
-  network: ws
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: SG-vless-003-638ms
-  type: vless
-  server: 172.67.68.157
-  port: 8080
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: free.nadun.store
-- name: Other-trojan-012-641ms
-  type: trojan
-  server: 42.51.25.69
-  port: 59443
-  password: da5051376e910e2b7c371ef039ab6a28
-  sni: ja262.magiclampcloud.cn
-  skip-cert-verify: true
-- name: Other-trojan-013-651ms
-  type: trojan
-  server: 171.15.37.203
-  port: 59443
-  password: 81f683c3f594588c69c9494526a57f3d
-  sni: ja304.magiclampcloud.cn
-  skip-cert-verify: true
-- name: DE-vless-001-652ms
+- name: DE-vless-002-409ms
   type: vless
   server: 91.107.188.129
   port: 2083
@@ -456,19 +207,59 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: FR-vless-001-662ms
+- name: DE-vless-003-411ms
   type: vless
-  server: 13.140.56.100
-  port: 14430
-  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
-  tls: false
+  server: 191.217.215.228
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  tls: true
   skip-cert-verify: true
+  servername: st3b6e5.rumedia-cdn.com
   network: ws
   ws-opts:
-    path: /vless
+    path: /cdn/v3/live
     headers:
-      Host: 13.140.56.100
-- name: DE-vless-002-671ms
+      Host: st3b6e5.rumedia-cdn.com
+- name: DE-vless-004-414ms
+  type: vless
+  server: 185.125.50.21
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  tls: true
+  skip-cert-verify: true
+  servername: st3b6e5.rumedia-cdn.com
+  network: ws
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
+- name: Other-vless-008-445ms
+  type: vless
+  server: 188.114.96.9
+  port: 443
+  uuid: 2e305ebe-f6e6-4689-b32f-cd04ab5ff541
+  tls: true
+  skip-cert-verify: true
+  servername: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+  network: ws
+  ws-opts:
+    path: /vl/9yvcoLdzdOXLUYfH7r5gwJhu1CHrj
+    headers:
+      Host: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+- name: Other-vless-009-449ms
+  type: vless
+  server: 104.18.79.242
+  port: 443
+  uuid: bb2a729c-6185-4170-8769-6f5b9f64d5b8
+  tls: true
+  skip-cert-verify: true
+  servername: cloud-sync-3d1512-gw.maziarkish.workers.dev
+  network: ws
+  ws-opts:
+    path: /11290579a72cdb4e?ed=2560
+    headers:
+      Host: cloud-sync-3d1512-gw.maziarkish.workers.dev
+- name: FI-vless-001-456ms
   type: vless
   server: 46.62.152.237
   port: 8009
@@ -476,14 +267,34 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: hy.cksurge.ir
-- name: Other-trojan-014-733ms
+- name: Other-trojan-004-487ms
   type: trojan
-  server: 47.250.84.25
+  server: 172.67.155.224
   port: 443
-  password: 5931134d1cde66bf83a54acdfebe7ab2
-  sni: 47.250.84.25
+  password: SvCfTrojanbcdd0a945ddc
+  sni: proxy.csctvawtfagent.com
   skip-cert-verify: true
-- name: DE-vless-003-754ms
+  network: ws
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
+- name: JP-trojan-001-494ms
+  type: trojan
+  server: 94.177.131.173
+  port: 443
+  password: UX82473651
+  sni: logical-kodiak.otter826.click
+  skip-cert-verify: true
+- name: Other-vless-010-495ms
+  type: vless
+  server: 85.234.83.253
+  port: 443
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  tls: true
+  skip-cert-verify: true
+  servername: 85.234.83.253
+- name: DE-vless-005-497ms
   type: vless
   server: 188.114.99.137
   port: 2083
@@ -496,15 +307,26 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: Other-vless-013-757ms
-  type: vless
-  server: zibanabz.jonsonvip.ir
-  port: 8080
-  uuid: 09f985f1-ce18-4aca-b524-9ec55f089e04
-  tls: false
+- name: Other-trojan-005-526ms
+  type: trojan
+  server: logical-kodiak.otter826.click
+  port: 443
+  password: UX82473651
+  sni: logical-kodiak.otter826.click
   skip-cert-verify: true
-  servername: zibanabz.jonsonvip.ir
-- name: DE-vless-004-781ms
+- name: US-trojan-002-528ms
+  type: trojan
+  server: proxy.csctvawtfagent.com
+  port: 443
+  password: SvCfTrojanbcdd0a945ddc
+  sni: proxy.csctvawtfagent.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
+- name: DE-vless-006-530ms
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -517,20 +339,186 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: DE-vless-005-825ms
-  type: vless
-  server: voucherportal.cleanfoodshop.org
+- name: US-trojan-003-555ms
+  type: trojan
+  server: 104.21.13.111
   port: 443
-  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
-  tls: true
+  password: SvCfTrojanbcdd0a945ddc
+  sni: proxy.csctvawtfagent.com
   skip-cert-verify: true
-  servername: voucherportal.cleanfoodshop.org
   network: ws
   ws-opts:
-    path: /media/ws/
+    path: /trojan-cf
     headers:
-      Host: voucherportal.cleanfoodshop.org
-- name: Other-vless-014-837ms
+      Host: proxy.csctvawtfagent.com
+- name: DE-vless-007-579ms
+  type: vless
+  server: s4.ir-learn.com
+  port: 443
+  uuid: d5c55b67-3495-40f2-986e-7cf756e6addf
+  tls: true
+  skip-cert-verify: true
+  servername: s4.ir-learn.com
+  network: ws
+  ws-opts:
+    path: /Cpanel/api/logs/key=65se4fs85e556s5e5rf6se8r23se16e8fs5se4fsEFSEefffef
+    headers:
+      Host: s4.ir-learn.com
+- name: Other-trojan-006-584ms
+  type: trojan
+  server: 87.121.33.113
+  port: 443
+  password: UX82473651
+  sni: glad-mallard.otter826.click
+  skip-cert-verify: true
+- name: DE-vless-008-586ms
+  type: vless
+  server: aws7.ir-learn.com
+  port: 443
+  uuid: cce7ed72-0d9a-47db-82ea-f25ee5ebbf58
+  tls: true
+  skip-cert-verify: true
+  servername: aws7.ir-learn.com
+  network: ws
+  ws-opts:
+    path: /Cpanel/api/logs/key999s6ef6sef545ef3sef32se3fse2ffef63646565656565
+    headers:
+      Host: aws7.ir-learn.com
+- name: Other-vless-011-591ms
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.69.226.63
+- name: AU-trojan-001-596ms
+  type: trojan
+  server: 87.121.33.206
+  port: 443
+  password: UX82473651
+  sni: inviting-serval.otter826.click
+  skip-cert-verify: true
+- name: Other-trojan-007-612ms
+  type: trojan
+  server: glad-mallard.otter826.click
+  port: 443
+  password: UX82473651
+  sni: glad-mallard.otter826.click
+  skip-cert-verify: true
+- name: Other-trojan-008-613ms
+  type: trojan
+  server: inviting-serval.otter826.click
+  port: 443
+  password: UX82473651
+  sni: inviting-serval.otter826.click
+  skip-cert-verify: true
+- name: Other-trojan-009-620ms
+  type: trojan
+  server: 87.121.33.34
+  port: 443
+  password: UX82473651
+  sni: liked-doe.otter826.click
+  skip-cert-verify: true
+- name: DE-vless-009-633ms
+  type: vless
+  server: leviko-de0720.shopingggg.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  tls: true
+  skip-cert-verify: true
+  servername: wdefrer.iddns.ir
+- name: FR-vless-001-652ms
+  type: vless
+  server: 13.140.56.100
+  port: 14430
+  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
+  tls: false
+  skip-cert-verify: true
+  servername: 13.140.56.100
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: 13.140.56.100
+- name: AU-trojan-002-654ms
+  type: trojan
+  server: liked-doe.otter826.click
+  port: 443
+  password: UX82473651
+  sni: liked-doe.otter826.click
+  skip-cert-verify: true
+- name: SG-trojan-001-672ms
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  sni: faithful-lemming.otter826.click
+  skip-cert-verify: true
+- name: DE-trojan-002-672ms
+  type: trojan
+  server: 157.254.38.210
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  skip-cert-verify: true
+- name: Other-trojan-010-673ms
+  type: trojan
+  server: 46.62.230.149
+  port: 443
+  password: humanity
+  sni: www.pleadcourt.org
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: SE-vless-001-675ms
+  type: vless
+  server: aws6.ir-learn.com
+  port: 443
+  uuid: cce7ed72-0d9a-47db-82ea-f25ee5ebbf58
+  tls: true
+  skip-cert-verify: true
+  servername: aws6.ir-learn.com
+  network: ws
+  ws-opts:
+    path: /Cpanel/api/logs/key999s6ef6sef545ef3sef32se3fse2ffef63646565656565
+    headers:
+      Host: aws6.ir-learn.com
+- name: Other-trojan-011-683ms
+  type: trojan
+  server: 193.8.139.22
+  port: 443
+  password: DyxOlYWfEYVf
+  sni: sb24.ir
+  skip-cert-verify: true
+- name: VN-vless-001-686ms
+  type: vless
+  server: 150.95.109.109
+  port: 2086
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  tls: false
+  skip-cert-verify: true
+- name: NL-vless-001-689ms
+  type: vless
+  server: 167.17.70.66
+  port: 443
+  uuid: 43BCAE0A-10A6-4003-8615-BD510F4215BA
+  tls: true
+  skip-cert-verify: true
+  servername: fr-free.fastestrelay.com
+  network: ws
+  ws-opts:
+    path: /700gvl-us-free
+    headers:
+      Host: fr-free.fastestrelay.com
+- name: AE-vless-001-701ms
   type: vless
   server: 95.174.68.188
   port: 14430
@@ -543,93 +531,94 @@ proxies:
     path: /vless
     headers:
       Host: 95.174.68.188
-- name: US-trojan-004-863ms
+- name: Other-trojan-012-719ms
   type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
+  server: 86.38.247.109
+  port: 2087
+  password: sshs8_6481354771
+  sni: ul-singapore1.09vpn.com
   skip-cert-verify: true
-- name: Other-trojan-015-915ms
-  type: trojan
-  server: 193.8.139.22
-  port: 443
-  password: DyxOlYWfEYVf
-  sni: sb24.ir
-  skip-cert-verify: true
-- name: Other-trojan-016-925ms
-  type: trojan
-  server: 46.62.230.149
-  port: 443
-  password: humanity
-  sni: www.pleadcourt.org
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: DE-trojan-003-989ms
-  type: trojan
-  server: 45.129.228.124
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
-  skip-cert-verify: true
-- name: JP-vless-001-1103ms
+- name: Other-vless-012-731ms
   type: vless
-  server: 188.114.99.137
+  server: 91.199.84.134
   port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
   tls: true
   skip-cert-verify: true
-  servername: jp3.yohototo.top
+  servername: ekb.eg
+- name: DE-vless-010-733ms
+  type: vless
+  server: voucherportal.cleanfoodshop.org
+  port: 443
+  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
+  tls: true
+  skip-cert-verify: true
+  servername: voucherportal.cleanfoodshop.org
   network: ws
   ws-opts:
-    path: /tyxyws
+    path: /media/ws/
     headers:
-      Host: jp3.yohototo.top
-- name: Other-trojan-017-1136ms
-  type: trojan
-  server: sclass-b1.catcat321.com
-  port: 20051
-  password: d7563108-615c-4338-a7bd-77f359869a4a
-  sni: hk.catxstar.com
+      Host: voucherportal.cleanfoodshop.org
+- name: NL-vless-002-740ms
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  tls: false
   skip-cert-verify: true
-- name: Other-trojan-018-1150ms
+  servername: sc-thenetherlands1.09vpn.com
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: HK-trojan-001-743ms
   type: trojan
-  server: tyy129.magiclampcloud.com
+  server: 185.14.47.138
+  port: 443
+  password: UX82473651
+  sni: peaceful-lamprey.otter826.click
+  skip-cert-verify: true
+- name: Other-trojan-013-778ms
+  type: trojan
+  server: peaceful-lamprey.otter826.click
+  port: 443
+  password: UX82473651
+  sni: peaceful-lamprey.otter826.click
+  skip-cert-verify: true
+- name: Other-trojan-014-830ms
+  type: trojan
+  server: 118.253.167.243
   port: 59443
-  password: 367473e73056a0192925e43298b88201
+  password: 4d8e20bdae228d69021cdac530a5ce6d
   sni: tyy129.magiclampcloud.com
   skip-cert-verify: true
-- name: Other-vless-015-1156ms
+- name: Other-vless-013-836ms
   type: vless
-  server: aisplay.ais.co.th
-  port: 80
-  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
+  server: 104.16.148.244
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
   tls: false
   skip-cert-verify: true
-  servername: aisplay.ais.co.th
+  servername: free.nadun.store
   network: ws
   ws-opts:
-    path: /yay
+    path: /
     headers:
-      Host: d37bawnvqx75hf.cloudfront.net
-- name: US-vless-002-1252ms
+      Host: free.nadun.store
+- name: SG-vless-001-837ms
   type: vless
-  server: aisplay.ais.co.th
-  port: 80
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
+  server: 172.67.68.157
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
   tls: false
   skip-cert-verify: true
-  servername: aisplay.ais.co.th
   network: ws
   ws-opts:
-    path: /put
+    path: /
     headers:
-      Host: ds6fb3q8fg3nh.cloudfront.net
-- name: Other-vless-016-1254ms
+      Host: free.nadun.store
+- name: FR-vless-002-839ms
   type: vless
   server: 185.16.110.62
   port: 443
@@ -642,64 +631,47 @@ proxies:
     path: /usiHjIz
     headers:
       Host: shazam.wbciran.com
-- name: Other-trojan-019-1293ms
+- name: Other-trojan-015-860ms
   type: trojan
-  server: ja304.magiclampcloud.cn
+  server: 42.51.25.69
   port: 59443
-  password: a967a0bdb0a9aee1d9581130a2dcd19a
-  sni: ja304.magiclampcloud.cn
-  skip-cert-verify: true
-- name: Other-trojan-020-1296ms
-  type: trojan
-  server: ja304.magiclampcloud.cn
-  port: 59443
-  password: 828b96278358962c945c18913e3ce5b7
-  sni: ja304.magiclampcloud.cn
-  skip-cert-verify: true
-- name: Other-trojan-021-1299ms
-  type: trojan
-  server: ja304.magiclampcloud.cn
-  port: 59443
-  password: 7141b5f0592f2e7f459ea2e8cfcd8a84
-  sni: ja304.magiclampcloud.cn
-  skip-cert-verify: true
-- name: Other-trojan-022-1304ms
-  type: trojan
-  server: ja304.magiclampcloud.cn
-  port: 59443
-  password: 90d4384d3893a8f46c45746e8abf889a
-  sni: ja304.magiclampcloud.cn
-  skip-cert-verify: true
-- name: JP-trojan-002-1347ms
-  type: trojan
-  server: 193.123.160.109
-  port: 8443
-  password: F3NzMNuYnG7akU2mSlBY
-  sni: 193.123.160.109
-  skip-cert-verify: true
-- name: Other-trojan-023-1353ms
-  type: trojan
-  server: ja304.magiclampcloud.cn
-  port: 59443
-  password: 53b0c468a3ef95de5ec22f517072bdcd
-  sni: ja304.magiclampcloud.cn
-  skip-cert-verify: true
-- name: Other-trojan-024-1362ms
-  type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: ce0c3a409dd52a7fcefeb25dc7e32d5f
+  password: da5051376e910e2b7c371ef039ab6a28
   sni: ja262.magiclampcloud.cn
   skip-cert-verify: true
-- name: Other-vless-017-1473ms
+- name: Other-vless-014-875ms
   type: vless
-  server: yutrtgb.localip.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  server: 104.24.181.93
+  port: 8443
+  uuid: 50414e45-4c5f-5a45-5553-02f655f579ee
   tls: true
   skip-cert-verify: true
-  servername: yutrtgb.localip.ir
-- name: DE-vless-006-1676ms
+  servername: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/02f655f579ee
+    headers:
+      Host: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
+- name: Other-trojan-016-880ms
+  type: trojan
+  server: iikk.j7qe.47mb.a.rros.cc
+  port: 9444
+  password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
+  sni: iikk.j7qe.47mb.a.rros.cc
+  skip-cert-verify: true
+- name: JP-vless-001-892ms
+  type: vless
+  server: 188.114.99.137
+  port: 443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  skip-cert-verify: true
+  servername: jp3.yohototo.top
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: FI-vless-002-913ms
   type: vless
   server: static.237.152.62.46.clients.your-server.de
   port: 8009
@@ -707,7 +679,125 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: hy.cksurge.ir
-- name: DE-vless-007-1726ms
+- name: Other-trojan-017-924ms
+  type: trojan
+  server: 171.15.37.203
+  port: 59443
+  password: 81f683c3f594588c69c9494526a57f3d
+  sni: ja304.magiclampcloud.cn
+  skip-cert-verify: true
+- name: US-vless-002-947ms
+  type: vless
+  server: 168.144.132.93
+  port: 443
+  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+  tls: true
+  skip-cert-verify: true
+  servername: v1n4.11676767.xyz
+  network: ws
+  ws-opts:
+    path: /pdf/out.htmlfp=chrome
+    headers:
+      Host: v1n4.11676767.xyz
+- name: US-vless-003-958ms
+  type: vless
+  server: 104.20.5.93
+  port: 443
+  uuid: fa8bf33c-5684-499d-a793-83cadaa213c5
+  tls: true
+  skip-cert-verify: true
+  servername: dkt9xnol9qmo.k67412042.workers.dev
+  network: ws
+  ws-opts:
+    path: /stream/NV_CORE/83cadaa213c5?ed
+    headers:
+      Host: dkt9xnol9qmo.k67412042.workers.dev
+- name: Other-trojan-018-981ms
+  type: trojan
+  server: sclass-b1.catcat321.com
+  port: 20051
+  password: d7563108-615c-4338-a7bd-77f359869a4a
+  sni: hk.catxstar.com
+  skip-cert-verify: true
+- name: Other-trojan-019-982ms
+  type: trojan
+  server: netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev
+  port: 443
+  password: 170066c89ef8335b
+  sni: netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /tr/aWQNr3waAeiea0mQ1IQHeND0?ed=2560
+    headers:
+      Host: netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev
+- name: Other-vless-015-1043ms
+  type: vless
+  server: 104.24.197.20
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  tls: false
+  skip-cert-verify: true
+  servername: free.nadun.store
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+- name: US-trojan-004-1045ms
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  skip-cert-verify: true
+- name: CA-vless-002-1061ms
+  type: vless
+  server: 92.53.189.245
+  port: 443
+  uuid: 50414e45-4c5f-5a45-5553-548f3d923efa
+  tls: true
+  skip-cert-verify: true
+  servername: j8zyajexutxs.gdzliieyu01s.workers.dev
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/548f3d923efa/loc-1
+    headers:
+      Host: j8zyajexutxs.gdzliieyu01s.workers.dev
+- name: Other-vless-016-1152ms
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
+  tls: false
+  skip-cert-verify: true
+  servername: aisplay.ais.co.th
+  network: ws
+  ws-opts:
+    path: /yay
+    headers:
+      Host: d37bawnvqx75hf.cloudfront.net
+- name: DE-trojan-003-1165ms
+  type: trojan
+  server: 45.129.228.124
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: 45.129.228.124
+  skip-cert-verify: true
+- name: NL-vless-003-1173ms
+  type: vless
+  server: fr-free.fastestrelay.com
+  port: 443
+  uuid: 43BCAE0A-10A6-4003-8615-BD510F4215BA
+  tls: true
+  skip-cert-verify: true
+  servername: fr-free.fastestrelay.com
+  network: ws
+  ws-opts:
+    path: /700gvl-us-free
+    headers:
+      Host: fr-free.fastestrelay.com
+- name: DE-vless-011-1179ms
   type: vless
   server: wdefrer.iddns.ir
   port: 2087
@@ -715,7 +805,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: wdefrer.iddns.ir
-- name: Other-vless-018-1851ms
+- name: Other-vless-017-1234ms
   type: vless
   server: aisplay.ais.co.th
   port: 80
@@ -728,56 +818,82 @@ proxies:
     path: /ggf
     headers:
       Host: dz1wsoabehhmc.cloudfront.net
-- name: Other-vless-019-2455ms
+- name: Other-vless-018-1237ms
   type: vless
-  server: 9693b9f980.xorvia.ir
-  port: 443
-  uuid: 7b7eb5c3-dc0c-4016-ac34-1aabea0cbe30
-  tls: true
-  skip-cert-verify: true
-  servername: e2wvh8.qevdul.ir
-  flow: xtls-rprx-vision
-- name: Other-vless-020-2720ms
-  type: vless
-  server: 5b1884b0c7.xorvia.ir
-  port: 443
-  uuid: 7b7eb5c3-dc0c-4003-ac34-1aabea0cbe30
-  tls: true
-  skip-cert-verify: true
-  servername: f75264.qevdul.ir
-  flow: xtls-rprx-vision
-- name: Other-vless-021-2980ms
-  type: vless
-  server: 0beb557c63.xorvia.ir
-  port: 443
-  uuid: 7b7eb5c3-dc0c-4013-ac34-1aabea0cbe30
-  tls: true
-  skip-cert-verify: true
-  servername: y0ag4t.qevdul.ir
-  flow: xtls-rprx-vision
-- name: Other-vless-022-3307ms
-  type: vless
-  server: london1.herfeishoo20.com
-  port: 443
-  uuid: 05c1e0ae-20b2-497e-b3fb-4ec61d80c005
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
   tls: false
   skip-cert-verify: true
-  servername: london1.herfeishoo20.com
+  servername: aisplay.ais.co.th
+  network: ws
+  ws-opts:
+    path: /put
+    headers:
+      Host: ds6fb3q8fg3nh.cloudfront.net
+- name: DE-vless-012-1262ms
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  tls: true
+  skip-cert-verify: true
+  servername: r4rer3.iddns.ir
+- name: DE-vless-013-1292ms
+  type: vless
+  server: yutrtgb.localip.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  tls: true
+  skip-cert-verify: true
+  servername: yutrtgb.localip.ir
+- name: JP-trojan-002-1487ms
+  type: trojan
+  server: 193.123.160.109
+  port: 8443
+  password: F3NzMNuYnG7akU2mSlBY
+  sni: 193.123.160.109
+  skip-cert-verify: true
+- name: US-vless-004-1539ms
+  type: vless
+  server: cf.meiqiu816.top
+  port: 2083
+  uuid: cf9b375b-0eff-4762-b312-1ed73c051940
+  tls: true
+  skip-cert-verify: true
+  servername: cf.meiqiu816.top
+  network: ws
+  ws-opts:
+    path: /cfws
+    headers:
+      Host: cf.meiqiu816.top
+- name: Other-vless-019-1857ms
+  type: vless
+  server: support.zoom.us
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  tls: false
+  skip-cert-verify: true
+  servername: support.zoom.us
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: london1.herfeishoo20.com
-- name: Other-vless-023-3581ms
+      Host: free.nadun.store
+- name: Other-vless-020-3101ms
   type: vless
-  server: fa4fa90a22.xorvia.ir
-  port: 443
-  uuid: 7b7eb5c3-dc0c-4001-ac34-1aabea0cbe30
+  server: api2.safebridge.ir
+  port: 8443
+  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
   tls: true
   skip-cert-verify: true
-  servername: rcnlhy.qevdul.ir
-  flow: xtls-rprx-vision
-- name: GB-vless-002-6108ms
+  servername: uk.safebridge.ir
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: uk.safebridge.ir
+- name: GB-vless-002-6446ms
   type: vless
   server: 91.196.163.185
   port: 443
@@ -790,344 +906,7 @@ proxies:
     path: /cdn-cgi/ws
     headers:
       Host: uk1.connectsuite.org
-- name: US-vless-003-6197ms
-  type: vless
-  server: 104.21.84.217
-  port: 443
-  uuid: 14288ba3-e8e7-4287-bd29-992eb1c40958
-  tls: true
-  skip-cert-verify: true
-  servername: ws.holograms.media
-  network: ws
-  ws-opts:
-    path: /ws#TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: ws.holograms.media
-- name: Other-vmess-001-78ms
-  type: vmess
-  server: 129.146.77.248
-  port: 39495
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 129.146.77.248
-- name: Other-vmess-002-103ms
-  type: vmess
-  server: 204.28.128.85
-  port: 443
-  uuid: ee716238-0808-4db5-a6be-145dab475114
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: avgobeat.org
-  network: ws
-  ws-opts:
-    path: /linkvws
-    headers:
-      Host: avgobeat.org
-- name: CA-vmess-001-133ms
-  type: vmess
-  server: 188.114.97.6
-  port: 80
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws?ed
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: US-vmess-001-142ms
-  type: vmess
-  server: cg1c01.waimaojd.com
-  port: 443
-  uuid: be8e3136-b874-4085-bd23-ec3699300490
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: cg1c01.waimaojd.com
-  network: ws
-  ws-opts:
-    path: /api/v1/graphql
-    headers:
-      Host: cg1c01.waimaojd.com
-- name: US-vmess-002-143ms
-  type: vmess
-  server: cg1c04.waimaojd.com
-  port: 443
-  uuid: be8e3136-b874-4085-bd23-ec3699300490
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: cg1c04.waimaojd.com
-  network: ws
-  ws-opts:
-    path: /api/v1/graphql
-    headers:
-      Host: cg1c04.waimaojd.com
-- name: US-vmess-003-157ms
-  type: vmess
-  server: 172.67.190.164
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: US-vmess-004-159ms
-  type: vmess
-  server: cg1c07.waimaojd.com
-  port: 443
-  uuid: be8e3136-b874-4085-bd23-ec3699300490
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: cg1c07.waimaojd.com
-  network: ws
-  ws-opts:
-    path: /api/v1/graphql
-    headers:
-      Host: cg1c07.waimaojd.com
-- name: Other-vmess-003-168ms
-  type: vmess
-  server: cg1c14.waimaojd.com
-  port: 443
-  uuid: be8e3136-b874-4085-bd23-ec3699300490
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: cg1c14.waimaojd.com
-  network: ws
-  ws-opts:
-    path: /api/v1/graphql
-    headers:
-      Host: cg1c14.waimaojd.com
-- name: US-vmess-005-183ms
-  type: vmess
-  server: guanwang.awsno.com
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: US-vmess-006-192ms
-  type: vmess
-  server: 172.66.203.67
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: JP-vmess-001-203ms
-  type: vmess
-  server: 168.110.63.247
-  port: 8081
-  uuid: c3bde296-8e44-4b8c-a325-577d5b3cc7c8
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: 168.110.63.247
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 168.110.63.247
-- name: US-vmess-007-207ms
-  type: vmess
-  server: 188.114.99.137
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
-    headers:
-      Host: guanwang.awsno.com
-- name: JP-vmess-002-214ms
-  type: vmess
-  server: 161.33.20.255
-  port: 8880
-  uuid: e0856508-d693-450a-a099-455091dc4f25
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /e0856508-d693-450a-a099-455091dc4f25-vm
-    headers:
-      Host: 161.33.20.255
-- name: Other-vmess-004-243ms
-  type: vmess
-  server: 161.118.136.62
-  port: 23620
-  uuid: 6843fee4-fb63-4e90-bda9-039e68aa0c43
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 161.118.136.62
-- name: KR-vmess-001-246ms
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: 132.145.80.230
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 132.145.80.230
-- name: NL-vmess-001-278ms
-  type: vmess
-  server: 51.15.19.206
-  port: 80
-  uuid: d8d8b6c0-2ec6-11ee-b836-205c6d5f5d78
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /V2RayyNGvpn
-    headers:
-      Host: 51.15.19.206
-- name: Other-vmess-005-287ms
-  type: vmess
-  server: 57.128.164.21
-  port: 80
-  uuid: d94c0c3e-94cc-4177-ae6d-9a2ead84cd97
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: https.http.www.net.com.ramseyv2.ir.
-  network: ws
-  ws-opts:
-    path: /d3d3LmlyYW5ob3N0LmNvbQ==?ed=2560
-    headers:
-      Host: https.http.www.net.com.ramseyv2.ir.
-- name: GB-vmess-001-292ms
-  type: vmess
-  server: 57.129.132.223
-  port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: viber.com
-  network: ws
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: viber.com
-- name: Other-vmess-006-302ms
-  type: vmess
-  server: 62.60.217.179
-  port: 7777
-  uuid: 27848739-7e62-4138-9fd3-938a63964b6b
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /Q61sS17DDeoyPIpT8hezRjnHxXeQobbfiuuolOY
-    headers:
-      Host: 62.60.217.179
-- name: Other-vmess-007-312ms
-  type: vmess
-  server: 145.239.55.210
-  port: 80
-  uuid: 2bc80e77-9590-4ded-a48b-0eda493f611b
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
-- name: Other-vmess-008-324ms
-  type: vmess
-  server: 13.140.68.94
-  port: 80
-  uuid: 32adde06-2036-416a-de77-2665d5205883
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /@nkka404
-    headers:
-      Host: 13.140.68.94
-- name: SG-vmess-001-329ms
-  type: vmess
-  server: 8.222.172.146
-  port: 54327
-  uuid: 8a3d03bc-9b35-43b4-d901-c8531f2bbc6d
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: 8.222.172.146
-  network: ws
-  ws-opts:
-    path: /pages
-    headers:
-      Host: 8.222.172.146
-- name: Other-vmess-009-335ms
+- name: Other-vmess-001-86ms
   type: vmess
   server: aidrivercat.org
   port: 443
@@ -1142,80 +921,110 @@ proxies:
     path: /linkvws
     headers:
       Host: aidrivercat.org
-- name: JP-vmess-003-342ms
+- name: US-vmess-001-89ms
   type: vmess
-  server: fullaccesstojapannetsubnode1.azurewebsites.net
+  server: 104.21.7.133
   port: 443
-  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
   alterId: 0
   cipher: auto
   tls: true
   skip-cert-verify: true
-  servername: fullaccesstojapannetsubnode1.azurewebsites.net
+  servername: vmess.lbw666.dpdns.org
   network: ws
   ws-opts:
     path: /ws
     headers:
-      Host: fullaccesstojapannetsubnode1.azurewebsites.net
-- name: KR-vmess-002-366ms
+      Host: vmess.lbw666.dpdns.org
+- name: US-vmess-002-109ms
   type: vmess
-  server: fullaccesstokoreannetsubnode1.azurewebsites.net
-  port: 443
-  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: fullaccesstokoreannetsubnode1.azurewebsites.net
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: fullaccesstokoreannetsubnode1.azurewebsites.net
-- name: TH-vmess-001-372ms
-  type: vmess
-  server: 8.213.195.38
-  port: 31674
-  uuid: 59cb4547-90df-4a42-80a9-f610d15b0323
+  server: 129.146.77.248
+  port: 39495
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
   alterId: 0
   cipher: auto
   tls: false
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /111
+    path: /cctv13.m3u8
     headers:
-      Host: 8.213.195.38
-- name: US-vmess-008-385ms
+      Host: 129.146.77.248
+- name: US-vmess-003-140ms
   type: vmess
-  server: 204.12.225.226
-  port: 443
-  uuid: ee716238-0808-4db5-a6be-145dab475114
+  server: 104.17.77.77
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   alterId: 0
   cipher: auto
   tls: true
   skip-cert-verify: true
-  servername: avgobeat.org
+  servername: v2ray1.dozapp.xyz
   network: ws
   ws-opts:
-    path: /linkvws
+    path: /lMnsZUN4/
     headers:
-      Host: avgobeat.org
-- name: Other-vmess-010-392ms
+      Host: v2ray1.dozapp.xyz
+- name: Other-vmess-002-152ms
   type: vmess
-  server: 120.48.133.162
-  port: 10086
-  uuid: 6ff08aee-7083-4ba1-a454-4555cde8dc18
+  server: 57.129.132.223
+  port: 80
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
   alterId: 0
   cipher: auto
   tls: false
   skip-cert-verify: true
+  servername: google.com
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: google.com
+- name: US-vmess-004-166ms
+  type: vmess
+  server: 172.67.84.174
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: v2ray1.dozapp.xyz
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: NL-vmess-001-166ms
+  type: vmess
+  server: 51.15.19.206
+  port: 80
+  uuid: d8d8b6c0-2ec6-11ee-b836-205c6d5f5d78
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /V2RayyNGvpn
+    headers:
+      Host: 51.15.19.206
+- name: Other-vmess-003-170ms
+  type: vmess
+  server: 145.239.55.210
+  port: 80
+  uuid: 2bc80e77-9590-4ded-a48b-0eda493f611b
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: 120.48.133.162
-- name: FR-vmess-001-401ms
+      Host: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
+- name: FR-vmess-001-171ms
   type: vmess
   server: 145.239.55.210
   port: 80
@@ -1230,9 +1039,9 @@ proxies:
     path: /
     headers:
       Host: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
-- name: CA-vmess-002-414ms
+- name: US-vmess-005-176ms
   type: vmess
-  server: 188.114.97.3
+  server: 199.181.197.1
   port: 8443
   uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   alterId: 0
@@ -1245,51 +1054,96 @@ proxies:
     path: /lMnsZUN4/
     headers:
       Host: v2ray1.dozapp.xyz
-- name: Other-vmess-011-435ms
+- name: Other-vmess-004-184ms
   type: vmess
-  server: 120.48.133.162
-  port: 10086
-  uuid: c2739007-0b45-4799-8c8f-63265965d926
+  server: 62.60.217.179
+  port: 7777
+  uuid: 27848739-7e62-4138-9fd3-938a63964b6b
   alterId: 0
   cipher: auto
   tls: false
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /
+    path: /Q61sS17DDeoyPIpT8hezRjnHxXeQobbfiuuolOY
     headers:
-      Host: 120.48.133.162
-- name: HK-vmess-001-439ms
+      Host: 62.60.217.179
+- name: US-vmess-006-188ms
   type: vmess
-  server: fullaccesstohongkongnet.azurewebsites.net
+  server: cg1c04.waimaojd.com
   port: 443
-  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  uuid: be8e3136-b874-4085-bd23-ec3699300490
   alterId: 0
   cipher: auto
   tls: true
   skip-cert-verify: true
-  servername: fullaccesstohongkongnet.azurewebsites.net
+  servername: cg1c04.waimaojd.com
   network: ws
   ws-opts:
-    path: /ws
+    path: /api/v1/graphql
     headers:
-      Host: fullaccesstohongkongnet.azurewebsites.net
-- name: IN-vmess-001-480ms
+      Host: cg1c04.waimaojd.com
+- name: Other-vmess-005-191ms
   type: vmess
-  server: 152.67.8.205
+  server: 204.28.128.85
+  port: 443
+  uuid: ee716238-0808-4db5-a6be-145dab475114
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: avgobeat.org
+  network: ws
+  ws-opts:
+    path: /linkvws
+    headers:
+      Host: avgobeat.org
+- name: US-vmess-007-204ms
+  type: vmess
+  server: cg1c01.waimaojd.com
+  port: 443
+  uuid: be8e3136-b874-4085-bd23-ec3699300490
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: cg1c01.waimaojd.com
+  network: ws
+  ws-opts:
+    path: /api/v1/graphql
+    headers:
+      Host: cg1c01.waimaojd.com
+- name: PL-vmess-001-208ms
+  type: vmess
+  server: 54.37.131.126
   port: 80
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  uuid: d6f852a4-7eee-4d79-bca6-824e52193ba1
   alterId: 0
   cipher: auto
   tls: false
   skip-cert-verify: true
-  servername: 152.67.8.205
+  servername: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: 152.67.8.205
-- name: Other-vmess-012-482ms
+      Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
+- name: US-vmess-008-213ms
+  type: vmess
+  server: cg1c07.waimaojd.com
+  port: 443
+  uuid: be8e3136-b874-4085-bd23-ec3699300490
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: cg1c07.waimaojd.com
+  network: ws
+  ws-opts:
+    path: /api/v1/graphql
+    headers:
+      Host: cg1c07.waimaojd.com
+- name: Other-vmess-006-249ms
   type: vmess
   server: uk01a.anyco.vip
   port: 443
@@ -1304,37 +1158,7 @@ proxies:
     path: /ccLS/fsldse_192.m3u8
     headers:
       Host: www.bing.com
-- name: US-vmess-009-675ms
-  type: vmess
-  server: cf.0sm.com
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws?ed=2048
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: FR-vmess-002-942ms
-  type: vmess
-  server: byr3a.xiaoyan.io
-  port: 16622
-  uuid: 904f0569-8695-466f-97cf-0de2face1b46
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  servername: f9309cc88637c26f552a1a64fb311cae.mobgslb.tbcache.com
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: f9309cc88637c26f552a1a64fb311cae.mobgslb.tbcache.com
-- name: NL-vmess-002-1003ms
+- name: NL-vmess-002-251ms
   type: vmess
   server: 51.15.19.206
   port: 8443
@@ -1348,65 +1172,229 @@ proxies:
     path: /V2RayyNGvpn
     headers:
       Host: 51.15.19.206
-- name: US-vmess-010-1082ms
+- name: Other-vmess-007-265ms
   type: vmess
-  server: chatgpt.com
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  server: cg1c14.waimaojd.com
+  port: 443
+  uuid: be8e3136-b874-4085-bd23-ec3699300490
   alterId: 0
   cipher: auto
   tls: true
   skip-cert-verify: true
-  servername: v2ray1.dozapp.xyz
+  servername: cg1c14.waimaojd.com
   network: ws
   ws-opts:
-    path: /lMnsZUN4/
+    path: /api/v1/graphql
     headers:
-      Host: v2ray1.dozapp.xyz
-- name: US-vmess-011-1798ms
+      Host: cg1c14.waimaojd.com
+- name: US-vmess-009-284ms
+  type: vmess
+  server: 204.12.225.226
+  port: 443
+  uuid: ee716238-0808-4db5-a6be-145dab475114
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: avgobeat.org
+  network: ws
+  ws-opts:
+    path: /linkvws
+    headers:
+      Host: avgobeat.org
+- name: GB-vmess-001-289ms
+  type: vmess
+  server: 57.128.164.21
+  port: 80
+  uuid: d94c0c3e-94cc-4177-ae6d-9a2ead84cd97
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: https.http.www.net.com.ramseyv2.ir.
+  network: ws
+  ws-opts:
+    path: /d3d3LmlyYW5ob3N0LmNvbQ==?ed=2560
+    headers:
+      Host: https.http.www.net.com.ramseyv2.ir.
+- name: US-vmess-010-300ms
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: JP-vmess-001-314ms
+  type: vmess
+  server: 168.110.63.247
+  port: 8081
+  uuid: c3bde296-8e44-4b8c-a325-577d5b3cc7c8
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: 168.110.63.247
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: 168.110.63.247
+- name: US-vmess-011-325ms
   type: vmess
   server: 188.114.99.137
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: 0
   cipher: auto
   tls: true
   skip-cert-verify: true
-  servername: v2ray1.dozapp.xyz
+  servername: guanwang.awsno.com
   network: ws
   ws-opts:
-    path: /lMnsZUN4/
+    path: /hls/cctv5phd.m3u8
     headers:
-      Host: v2ray1.dozapp.xyz
-- name: NL-vmess-003-1984ms
+      Host: guanwang.awsno.com
+- name: Other-vmess-008-350ms
   type: vmess
-  server: 51.15.19.206
-  port: 2083
-  uuid: d8d8b6c0-2ec6-11ee-b836-205c6d5f5d78
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /V2RayyNGvpn
-    headers:
-      Host: 51.15.19.206
-- name: JP-vmess-004-2273ms
-  type: vmess
-  server: 168.138.43.75
+  server: 38.107.234.57
   port: 80
-  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: wrmelmwxlf.gktevlrqznwqqozy.fabpfs66gizmnojhcvqxwl.kytrcfzqla87gvgvs6c7kjnrubuh.cc
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: wrmelmwxlf.gktevlrqznwqqozy.fabpfs66gizmnojhcvqxwl.kytrcfzqla87gvgvs6c7kjnrubuh.cc
+- name: Other-vmess-009-357ms
+  type: vmess
+  server: 161.118.136.62
+  port: 23620
+  uuid: 6843fee4-fb63-4e90-bda9-039e68aa0c43
   alterId: 0
   cipher: auto
   tls: false
   skip-cert-verify: true
   network: ws
   ws-opts:
+    path: /
+    headers:
+      Host: 161.118.136.62
+- name: US-vmess-012-365ms
+  type: vmess
+  server: 172.67.137.158
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: nomino.11hi8itbaf.workers.dev
+  network: ws
+  ws-opts:
+    path: /guanwang.awsno.com/hls/cctv5phd.m3u8
+    headers:
+      Host: nomino.11hi8itbaf.workers.dev
+- name: KR-vmess-001-366ms
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: 132.145.80.230
+  network: ws
+  ws-opts:
     path: /cctv13.m3u8
     headers:
-      Host: 168.138.43.75
-- name: HK-vmess-002-4039ms
+      Host: 132.145.80.230
+- name: US-vmess-013-368ms
+  type: vmess
+  server: guanwang.awsno.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: US-vmess-014-441ms
+  type: vmess
+  server: nomino.11hi8itbaf.workers.dev
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: nomino.11hi8itbaf.workers.dev
+  network: ws
+  ws-opts:
+    path: /guanwang.awsno.com/hls/cctv5phd.m3u8
+    headers:
+      Host: nomino.11hi8itbaf.workers.dev
+- name: HK-vmess-001-444ms
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: www.pubgmobile.com
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: www.pubgmobile.com
+- name: SG-vmess-001-449ms
+  type: vmess
+  server: 8.222.172.146
+  port: 54327
+  uuid: 8a3d03bc-9b35-43b4-d901-c8531f2bbc6d
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /pages
+    headers:
+      Host: 8.222.172.146
+- name: Other-vmess-010-464ms
+  type: vmess
+  server: 13.140.68.94
+  port: 80
+  uuid: 32adde06-2036-416a-de77-2665d5205883
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /@nkka404
+    headers:
+      Host: 13.140.68.94
+- name: HK-vmess-002-479ms
   type: vmess
   server: 38.55.96.246
   port: 2082
@@ -1420,151 +1408,334 @@ proxies:
     path: /vmess
     headers:
       Host: 38.55.96.246
-- name: HK-vmess-003-6810ms
+- name: TH-vmess-001-497ms
   type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  server: 8.213.195.38
+  port: 31674
+  uuid: 59cb4547-90df-4a42-80a9-f610d15b0323
   alterId: 0
   cipher: auto
   tls: false
   skip-cert-verify: true
-  servername: 156.245.232.239
+  network: ws
+  ws-opts:
+    path: /111
+    headers:
+      Host: 8.213.195.38
+- name: JP-vmess-002-505ms
+  type: vmess
+  server: fullaccesstojapannetsubnode1.azurewebsites.net
+  port: 443
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: fullaccesstojapannetsubnode1.azurewebsites.net
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: fullaccesstojapannetsubnode1.azurewebsites.net
+- name: IN-vmess-001-507ms
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: 152.67.8.205
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: 156.245.232.239
+      Host: 152.67.8.205
+- name: Other-vmess-011-528ms
+  type: vmess
+  server: 120.48.133.162
+  port: 10086
+  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 120.48.133.162
+- name: Other-vmess-012-534ms
+  type: vmess
+  server: 120.48.133.162
+  port: 10086
+  uuid: 6ff08aee-7083-4ba1-a454-4555cde8dc18
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 120.48.133.162
+- name: Other-vmess-013-542ms
+  type: vmess
+  server: 120.48.133.162
+  port: 10086
+  uuid: c2739007-0b45-4799-8c8f-63265965d926
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 120.48.133.162
+- name: KR-vmess-002-552ms
+  type: vmess
+  server: fullaccesstokoreannetsubnode1.azurewebsites.net
+  port: 443
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: fullaccesstokoreannetsubnode1.azurewebsites.net
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: fullaccesstokoreannetsubnode1.azurewebsites.net
+- name: HK-vmess-003-616ms
+  type: vmess
+  server: fullaccesstohongkongnet.azurewebsites.net
+  port: 443
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: fullaccesstohongkongnet.azurewebsites.net
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: fullaccesstohongkongnet.azurewebsites.net
+- name: Other-vmess-014-824ms
+  type: vmess
+  server: 3h-kazakhstan1.09vpn.com
+  port: 80
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  servername: wrmelmwxlf.gktevlrqznwpqozy.fabpfs6fgizmnojhcvqxwl.kytrcfzqla87gvgvs6c7kjnrubuh.cc
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: wrmelmwxlf.gktevlrqznwpqozy.fabpfs6fgizmnojhcvqxwl.kytrcfzqla87gvgvs6c7kjnrubuh.cc
+- name: US-vmess-015-853ms
+  type: vmess
+  server: cf.877771.xyz
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: US-vmess-016-1178ms
+  type: vmess
+  server: profession-clarke-adrian-somebody.trycloudflare.com
+  port: 443
+  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: profession-clarke-adrian-somebody.trycloudflare.com
+  network: ws
+  ws-opts:
+    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
+    headers:
+      Host: profession-clarke-adrian-somebody.trycloudflare.com
+- name: NL-vmess-003-1475ms
+  type: vmess
+  server: 51.15.19.206
+  port: 2083
+  uuid: d8d8b6c0-2ec6-11ee-b836-205c6d5f5d78
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /V2RayyNGvpn
+    headers:
+      Host: 51.15.19.206
+- name: US-vmess-017-1989ms
+  type: vmess
+  server: cf.090227.xyz
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
 proxy-groups:
 - name: 自动选择
   type: url-test
   proxies: &id001
-  - Other-trojan-001-131ms
-  - Other-vless-001-148ms
-  - Other-vless-002-234ms
-  - US-trojan-001-266ms
-  - GB-vless-001-303ms
-  - JP-trojan-001-306ms
-  - Other-vless-003-317ms
-  - Other-vless-004-326ms
-  - Other-trojan-002-331ms
-  - CA-vless-001-349ms
-  - Other-trojan-003-358ms
-  - US-trojan-002-374ms
-  - Other-vless-005-428ms
-  - Other-vless-006-444ms
-  - NL-vless-001-450ms
-  - Other-vless-007-456ms
-  - US-trojan-003-475ms
-  - Other-trojan-004-486ms
-  - DE-trojan-001-489ms
-  - Other-trojan-005-492ms
-  - Other-trojan-006-492ms
-  - SG-trojan-001-493ms
-  - VN-vless-001-493ms
-  - AU-trojan-001-502ms
-  - Other-vless-008-510ms
-  - US-vless-001-512ms
-  - AU-trojan-002-526ms
-  - NL-trojan-001-527ms
-  - Other-trojan-007-534ms
-  - Other-trojan-008-534ms
-  - NL-vless-002-536ms
-  - NL-trojan-002-544ms
-  - HK-trojan-001-571ms
-  - SG-vless-001-576ms
-  - DE-trojan-002-577ms
-  - Other-vless-009-577ms
-  - Other-trojan-009-590ms
-  - Other-trojan-010-605ms
-  - Other-trojan-011-614ms
-  - SG-vless-002-628ms
-  - Other-vless-010-629ms
-  - Other-vless-011-629ms
-  - Other-vless-012-630ms
-  - SG-vless-003-638ms
-  - Other-trojan-012-641ms
-  - Other-trojan-013-651ms
-  - DE-vless-001-652ms
-  - FR-vless-001-662ms
-  - DE-vless-002-671ms
-  - Other-trojan-014-733ms
-  - DE-vless-003-754ms
-  - Other-vless-013-757ms
-  - DE-vless-004-781ms
-  - DE-vless-005-825ms
-  - Other-vless-014-837ms
-  - US-trojan-004-863ms
-  - Other-trojan-015-915ms
-  - Other-trojan-016-925ms
-  - DE-trojan-003-989ms
-  - JP-vless-001-1103ms
-  - Other-trojan-017-1136ms
-  - Other-trojan-018-1150ms
-  - Other-vless-015-1156ms
-  - US-vless-002-1252ms
-  - Other-vless-016-1254ms
-  - Other-trojan-019-1293ms
-  - Other-trojan-020-1296ms
-  - Other-trojan-021-1299ms
-  - Other-trojan-022-1304ms
-  - JP-trojan-002-1347ms
-  - Other-trojan-023-1353ms
-  - Other-trojan-024-1362ms
-  - Other-vless-017-1473ms
-  - DE-vless-006-1676ms
-  - DE-vless-007-1726ms
-  - Other-vless-018-1851ms
-  - Other-vless-019-2455ms
-  - Other-vless-020-2720ms
-  - Other-vless-021-2980ms
-  - Other-vless-022-3307ms
-  - Other-vless-023-3581ms
-  - GB-vless-002-6108ms
-  - US-vless-003-6197ms
-  - Other-vmess-001-78ms
-  - Other-vmess-002-103ms
-  - CA-vmess-001-133ms
-  - US-vmess-001-142ms
-  - US-vmess-002-143ms
-  - US-vmess-003-157ms
-  - US-vmess-004-159ms
-  - Other-vmess-003-168ms
-  - US-vmess-005-183ms
-  - US-vmess-006-192ms
-  - JP-vmess-001-203ms
-  - US-vmess-007-207ms
-  - JP-vmess-002-214ms
-  - Other-vmess-004-243ms
-  - KR-vmess-001-246ms
-  - NL-vmess-001-278ms
-  - Other-vmess-005-287ms
-  - GB-vmess-001-292ms
-  - Other-vmess-006-302ms
-  - Other-vmess-007-312ms
-  - Other-vmess-008-324ms
-  - SG-vmess-001-329ms
-  - Other-vmess-009-335ms
-  - JP-vmess-003-342ms
-  - KR-vmess-002-366ms
-  - TH-vmess-001-372ms
-  - US-vmess-008-385ms
-  - Other-vmess-010-392ms
-  - FR-vmess-001-401ms
-  - CA-vmess-002-414ms
-  - Other-vmess-011-435ms
-  - HK-vmess-001-439ms
-  - IN-vmess-001-480ms
-  - Other-vmess-012-482ms
-  - US-vmess-009-675ms
-  - FR-vmess-002-942ms
-  - NL-vmess-002-1003ms
-  - US-vmess-010-1082ms
-  - US-vmess-011-1798ms
-  - NL-vmess-003-1984ms
-  - JP-vmess-004-2273ms
-  - HK-vmess-002-4039ms
-  - HK-vmess-003-6810ms
+  - Other-vless-001-87ms
+  - Other-vless-002-98ms
+  - Other-vless-003-104ms
+  - Other-vless-004-107ms
+  - Other-vless-005-108ms
+  - GB-vless-001-161ms
+  - Other-vless-006-164ms
+  - CA-vless-001-179ms
+  - DE-vless-001-200ms
+  - Other-trojan-001-244ms
+  - US-trojan-001-258ms
+  - US-vless-001-279ms
+  - Other-vless-007-292ms
+  - DE-trojan-001-300ms
+  - NL-trojan-001-321ms
+  - NL-trojan-002-325ms
+  - Other-trojan-002-357ms
+  - Other-trojan-003-365ms
+  - DE-vless-002-409ms
+  - DE-vless-003-411ms
+  - DE-vless-004-414ms
+  - Other-vless-008-445ms
+  - Other-vless-009-449ms
+  - FI-vless-001-456ms
+  - Other-trojan-004-487ms
+  - JP-trojan-001-494ms
+  - Other-vless-010-495ms
+  - DE-vless-005-497ms
+  - Other-trojan-005-526ms
+  - US-trojan-002-528ms
+  - DE-vless-006-530ms
+  - US-trojan-003-555ms
+  - DE-vless-007-579ms
+  - Other-trojan-006-584ms
+  - DE-vless-008-586ms
+  - Other-vless-011-591ms
+  - AU-trojan-001-596ms
+  - Other-trojan-007-612ms
+  - Other-trojan-008-613ms
+  - Other-trojan-009-620ms
+  - DE-vless-009-633ms
+  - FR-vless-001-652ms
+  - AU-trojan-002-654ms
+  - SG-trojan-001-672ms
+  - DE-trojan-002-672ms
+  - Other-trojan-010-673ms
+  - SE-vless-001-675ms
+  - Other-trojan-011-683ms
+  - VN-vless-001-686ms
+  - NL-vless-001-689ms
+  - AE-vless-001-701ms
+  - Other-trojan-012-719ms
+  - Other-vless-012-731ms
+  - DE-vless-010-733ms
+  - NL-vless-002-740ms
+  - HK-trojan-001-743ms
+  - Other-trojan-013-778ms
+  - Other-trojan-014-830ms
+  - Other-vless-013-836ms
+  - SG-vless-001-837ms
+  - FR-vless-002-839ms
+  - Other-trojan-015-860ms
+  - Other-vless-014-875ms
+  - Other-trojan-016-880ms
+  - JP-vless-001-892ms
+  - FI-vless-002-913ms
+  - Other-trojan-017-924ms
+  - US-vless-002-947ms
+  - US-vless-003-958ms
+  - Other-trojan-018-981ms
+  - Other-trojan-019-982ms
+  - Other-vless-015-1043ms
+  - US-trojan-004-1045ms
+  - CA-vless-002-1061ms
+  - Other-vless-016-1152ms
+  - DE-trojan-003-1165ms
+  - NL-vless-003-1173ms
+  - DE-vless-011-1179ms
+  - Other-vless-017-1234ms
+  - Other-vless-018-1237ms
+  - DE-vless-012-1262ms
+  - DE-vless-013-1292ms
+  - JP-trojan-002-1487ms
+  - US-vless-004-1539ms
+  - Other-vless-019-1857ms
+  - Other-vless-020-3101ms
+  - GB-vless-002-6446ms
+  - Other-vmess-001-86ms
+  - US-vmess-001-89ms
+  - US-vmess-002-109ms
+  - US-vmess-003-140ms
+  - Other-vmess-002-152ms
+  - US-vmess-004-166ms
+  - NL-vmess-001-166ms
+  - Other-vmess-003-170ms
+  - FR-vmess-001-171ms
+  - US-vmess-005-176ms
+  - Other-vmess-004-184ms
+  - US-vmess-006-188ms
+  - Other-vmess-005-191ms
+  - US-vmess-007-204ms
+  - PL-vmess-001-208ms
+  - US-vmess-008-213ms
+  - Other-vmess-006-249ms
+  - NL-vmess-002-251ms
+  - Other-vmess-007-265ms
+  - US-vmess-009-284ms
+  - GB-vmess-001-289ms
+  - US-vmess-010-300ms
+  - JP-vmess-001-314ms
+  - US-vmess-011-325ms
+  - Other-vmess-008-350ms
+  - Other-vmess-009-357ms
+  - US-vmess-012-365ms
+  - KR-vmess-001-366ms
+  - US-vmess-013-368ms
+  - US-vmess-014-441ms
+  - HK-vmess-001-444ms
+  - SG-vmess-001-449ms
+  - Other-vmess-010-464ms
+  - HK-vmess-002-479ms
+  - TH-vmess-001-497ms
+  - JP-vmess-002-505ms
+  - IN-vmess-001-507ms
+  - Other-vmess-011-528ms
+  - Other-vmess-012-534ms
+  - Other-vmess-013-542ms
+  - KR-vmess-002-552ms
+  - HK-vmess-003-616ms
+  - Other-vmess-014-824ms
+  - US-vmess-015-853ms
+  - US-vmess-016-1178ms
+  - NL-vmess-003-1475ms
+  - US-vmess-017-1989ms
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: 手动选择
