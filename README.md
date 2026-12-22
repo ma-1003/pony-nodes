@@ -79,6 +79,10 @@ python3 -m unittest discover -s tests -v
 
 可选环境变量：`GLOBALPING_TOKEN`（提高 Globalping 配额）、`GLOBALPING_MAX`（单轮最多测量数，默认 180）。
 
+提高国内验证覆盖率（推荐）：到 https://dash.globalping.io/tokens 免费注册并创建 Token，然后在仓库
+`Settings → Secrets and variables → Actions` 添加 `GLOBALPING_TOKEN`。不加密时匿名配额约 250 次/小时，
+GitHub Actions 共享出口 IP 常常只够测 100 多个目标；加 Token 后可显著提高每轮能验证的节点数。
+
 ## 免责
 
 免费节点仅供临时测试、学习交流，速度慢、随时失效，节点运营者能看到你的流量。**勿用于登录网银、重要账号或支付**。请遵守当地法律法规。
