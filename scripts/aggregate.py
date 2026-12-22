@@ -78,6 +78,7 @@ SPEED_TIMEOUT = 10.0
 MAX_PER_COUNTRY = 30
 MAX_PER_BACKEND = 3
 STATE_KEEP_DAYS = 7
+STATE_MAX_UNKNOWN = 200   # keep at most this many China-unverified nodes for retesting
 
 # ------------------------------ sources ------------------------------
 # Curated public sources. Small, frequently-verified sources first; big bulk
@@ -2198,6 +2199,13 @@ def run_pipeline(args):
             "china_ok": bool(n.get("china_ok")),
             "source": n.get("source", ""),
         }
+    # Keep every China-verified node, but only the best China-unverified ones:
+    # retesting 1500+ GFW-blocked nodes would crowd fresh sources out of the pool.
+    true_items = [(sid, e) for sid, e in new_nodes.items() if e.get("china_ok")]
+    unknown_items = [(sid, e) for sid, e in new_nodes.items() if not e.get("china_ok")]
+    unknown_items.sort(key=lambda kv: (kv[1].get("streak", 0), kv[1].get("speed_kbps", 0),
+                                       -kv[1].get("latency_ms", 9999)), reverse=True)
+    new_nodes = dict(true_items + unknown_items[:STATE_MAX_UNKNOWN])
     src_stats = {}
     for n in candidates:
         s = src_stats.setdefault(n.get("source", "?"), {"tested": 0, "stage1": 0, "confirmed": 0})
