@@ -44,7 +44,19 @@ jobs:
           git config user.email "pony-nodes-bot@users.noreply.github.com"
           git add dist docs/stats.json data/state.json
           git diff --cached --quiet || git commit -m "chore: update nodes [skip ci]"
-          git push
+          # Remote main may have moved (manual pushes / overlapping runs).
+          # Rebase our freshly generated files on top and retry the push.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main
+            if git push origin main; then
+              break
+            fi
+            echo "push attempt $i failed, retrying..."
+            sleep 5
+            if [ "$i" = "3" ]; then
+              exit 1
+            fi
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
