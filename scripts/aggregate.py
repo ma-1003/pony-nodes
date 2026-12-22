@@ -1666,7 +1666,7 @@ def stage_china_reachability(nodes):
     Returns (reach_map, info) where reach_map[state_id] is True / False / None:
       True  -> at least one CN probe completed a TCP handshake
       False -> probes ran but none could establish TCP (blocked or dead)
-      None  -> not checked (UDP protocol, Cloudflare anycast heuristic, quota, error)
+      None  -> not checked (UDP protocol, CF anycast IP, quota, error)
     """
     info = {"enabled": True, "checked": 0, "reachable": 0, "blocked": 0,
             "unknown": 0, "skipped_cf": 0, "skipped_udp": 0, "quota_remaining": None}
@@ -1679,10 +1679,11 @@ def stage_china_reachability(nodes):
             info["skipped_udp"] += 1
             continue
         if is_cf_host(n["host"]):
-            # Cloudflare anycast IPs are reachable from China in practice; skip
-            # measuring to save Globalping quota. (workers.dev/pages.dev domains
-            # are still measured because DNS-level blocking happens there.)
-            reach[sid] = True
+            # CF anycast IPs usually accept TCP from China but are often reset at
+            # TLS/WS level (measured: only 1 of 27 such nodes actually worked).
+            # Do not auto-pass them: leave unknown and rank them behind measured
+            # nodes. CF-fronted *domains* are still measured (SNI/DNS matter).
+            reach[sid] = None
             info["skipped_cf"] += 1
             continue
         targets.setdefault((n["host"], n["port"]), []).append(sid)
@@ -2125,10 +2126,9 @@ def run_pipeline(args):
         streak = int(old.get("streak", 0)) if old.get("raw") else 0
         bucket = 0 if streak >= 2 else (1 if streak >= 1 else 2)
         eff_speed = n.get("speed_kbps", 0) or 30
-        cf_bonus = 1 if (is_cf_host(n["host"]) or is_cf_domain(n["host"])) else 0
         cn = n.get("china_ok")
         cn_bucket = 0 if cn is True else (1 if cn is None else 2)
-        return (cn_bucket, bucket, -min(eff_speed, 8000), n.get("latency_ms", 9999), -cf_bonus)
+        return (cn_bucket, bucket, -min(eff_speed, 8000), n.get("latency_ms", 9999))
 
     confirmed.sort(key=rank_key)
 

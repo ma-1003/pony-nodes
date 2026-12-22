@@ -324,7 +324,7 @@ class ChinaReachabilityTests(unittest.TestCase):
             reach, info = ag.stage_china_reachability(nodes)
         self.assertTrue(reach[ag.state_id(nodes[0])])
         self.assertFalse(reach[ag.state_id(nodes[1])])
-        self.assertTrue(reach[ag.state_id(nodes[2])])   # CF anycast auto-pass
+        self.assertIsNone(reach[ag.state_id(nodes[2])])  # CF anycast left unknown
         self.assertIsNone(reach[ag.state_id(nodes[3])])  # UDP not checked
         self.assertEqual(info["checked"], 2)
 

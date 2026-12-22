@@ -40,7 +40,7 @@ jsDelivr CDN（国内更稳）：
 2. **Stage 1**：每个节点一个本地 SOCKS 端口，经节点请求 `http://cp.cloudflare.com/generate_204`，必须返回 `204`（nginx 兜底页 200/301 一律不算）。
 3. **Stage 2**：换一个全新 sing-box 进程，再请求 `http://www.gstatic.com/generate_204`，必须 `204`。
 4. **Stage 3**：curl 走节点请求 `https://www.gstatic.com/generate_204` 必须 `204`（真 HTTPS）；同时用 Cloudflare trace 取真实出口国家/IP，测 300KB 下载速度。出口在 CN 的节点直接丢弃。
-5. **Stage 4 中国可达性**：用 [Globalping](https://globalping.io) 的国内探测点（北京/上海/杭州/深圳等）对节点 `host:port` 做 TCP 可达性检测，国内连不上的直接丢弃；Cloudflare 优选 IP / workers.dev / pages.dev 节点直接视为可达，省配额。可用 `GLOBALPING_TOKEN` secret 提高配额（免费匿名约 250 次/小时）。
+5. **Stage 4 中国可达性**：用 [Globalping](https://globalping.io) 的国内探测点（北京/上海/杭州/深圳等）对节点 `host:port` 做 TCP 可达性检测，国内连不上的直接丢弃；Cloudflare anycast IP 不做自动放行（实测 TCP 能连但 TLS/WS 常被重置），标记为未知并排在实测可达节点之后；workers.dev / pages.dev 域名仍会实测。可用 `GLOBALPING_TOKEN` secret 提高配额（免费匿名约 250 次/小时）。
 6. **稳定性排序**：`data/state.json` 记录每个节点连续通过次数，连续多轮通过的节点排前面，其次看速度、延迟。
 7. **输出控制**：最多发布 80 个节点（每个国家最多 30、同一后端最多 3），只发布本轮全部通过的节点；若本轮 0 个通过，不覆盖 `dist/`（绝不发布未测节点）。
 
