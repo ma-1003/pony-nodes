@@ -2188,7 +2188,10 @@ def run_pipeline(args):
             cn_bucket = 2 if cf_ip else 1  # unmeasured CF IPs rank last
         else:
             cn_bucket = 2
-        return (cn_bucket, bucket, -min(eff_speed, 8000), n.get("latency_ms", 9999))
+        # Trojan has been failing from China far more often than VLESS/VMess/
+        # AnyTLS in local re-checks (0/10 vs 21/33), so rank it last.
+        proto_bucket = 1 if n["proto"] == "trojan" else 0
+        return (cn_bucket, proto_bucket, bucket, -min(eff_speed, 8000), n.get("latency_ms", 9999))
 
     confirmed.sort(key=rank_key)
 
