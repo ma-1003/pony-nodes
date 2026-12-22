@@ -319,6 +319,7 @@ class ChinaReachabilityTests(unittest.TestCase):
 
         nodes = [mk("199.19.77.87", 443), mk("8.8.8.8", 81), mk("104.18.41.157", 443),
                  mk("example.com", 443, "hysteria2")]
+        nodes[0]["china_ok_prior"] = True
         fake = FakeGP()
         with mock.patch.object(ag, "_gp_http", fake), mock.patch("time.sleep"):
             reach, info = ag.stage_china_reachability(nodes)
@@ -326,7 +327,8 @@ class ChinaReachabilityTests(unittest.TestCase):
         self.assertFalse(reach[ag.state_id(nodes[1])])
         self.assertIsNone(reach[ag.state_id(nodes[2])])  # CF anycast left unknown
         self.assertIsNone(reach[ag.state_id(nodes[3])])  # UDP not checked
-        self.assertEqual(info["checked"], 2)
+        self.assertEqual(info["skipped_state"], 1)
+        self.assertEqual(info["checked"], 1)  # only the blocked host was measured
 
 
 class SingboxSchemaTests(unittest.TestCase):

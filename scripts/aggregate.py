@@ -1669,11 +1669,16 @@ def stage_china_reachability(nodes):
       None  -> not checked (UDP protocol, CF anycast IP, quota, error)
     """
     info = {"enabled": True, "checked": 0, "reachable": 0, "blocked": 0,
-            "unknown": 0, "skipped_cf": 0, "skipped_udp": 0, "quota_remaining": None}
+            "unknown": 0, "skipped_cf": 0, "skipped_udp": 0, "skipped_state": 0,
+            "quota_remaining": None}
     reach = {}
     targets = {}
     for n in nodes:
         sid = state_id(n)
+        if n.get("china_ok_prior"):
+            reach[sid] = True
+            info["skipped_state"] += 1
+            continue
         if n["proto"] in ("hysteria2", "tuic"):
             reach[sid] = None
             info["skipped_udp"] += 1
@@ -1690,6 +1695,8 @@ def stage_china_reachability(nodes):
 
     items = list(targets.items())[:GP_MAX_MEASUREMENTS]
     if not items:
+        info["reachable"] = sum(1 for v in reach.values() if v is True)
+        info["blocked"] = sum(1 for v in reach.values() if v is False)
         info["unknown"] = sum(1 for v in reach.values() if v is None)
         return reach, info
 
@@ -1795,6 +1802,10 @@ def state_nodes_for_retest(state):
         if n:
             n["source"] = "state"
             n["country"] = country_of(n.get("name", ""))
+            # Remember that this node was reachable from mainland China in a
+            # previous run: saves Globalping quota and keeps ordering stable
+            # when the anonymous quota is exhausted.
+            n["china_ok_prior"] = bool(entry.get("china_ok"))
             out.append(n)
     return out
 
@@ -2114,7 +2125,7 @@ def run_pipeline(args):
         print(f"Stage 4: checked={china_info.get('checked')} reachable={china_info.get('reachable')} "
               f"blocked={china_info.get('blocked')} unknown={china_info.get('unknown')} "
               f"skipped_cf={china_info.get('skipped_cf')} skipped_udp={china_info.get('skipped_udp')} "
-              f"in {time.time() - t0:.1f}s")
+              f"skipped_state={china_info.get('skipped_state')} in {time.time() - t0:.1f}s")
         if kept_cn:
             confirmed = kept_cn
         else:
@@ -2127,7 +2138,13 @@ def run_pipeline(args):
         bucket = 0 if streak >= 2 else (1 if streak >= 1 else 2)
         eff_speed = n.get("speed_kbps", 0) or 30
         cn = n.get("china_ok")
-        cn_bucket = 0 if cn is True else (1 if cn is None else 2)
+        cf_ip = is_cf_host(n["host"])
+        if cn is True:
+            cn_bucket = 0
+        elif cn is None:
+            cn_bucket = 2 if cf_ip else 1  # unmeasured CF IPs rank last
+        else:
+            cn_bucket = 2
         return (cn_bucket, bucket, -min(eff_speed, 8000), n.get("latency_ms", 9999))
 
     confirmed.sort(key=rank_key)
@@ -2178,6 +2195,7 @@ def run_pipeline(args):
             "speed_kbps": n.get("speed_kbps", 0),
             "exit_country": n.get("exit_country", ""),
             "exit_ip": n.get("exit_ip", ""),
+            "china_ok": bool(n.get("china_ok")),
             "source": n.get("source", ""),
         }
     src_stats = {}
