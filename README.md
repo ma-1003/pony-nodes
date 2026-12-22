@@ -78,11 +78,13 @@ python3 scripts/aggregate.py --no-china
 python3 -m unittest discover -s tests -v
 ```
 
-可选环境变量：`GLOBALPING_TOKEN`（提高 Globalping 配额）、`GLOBALPING_MAX`（单轮最多测量数，默认 180）。
+可选环境变量：`GLOBALPING_TOKEN`（提高 Globalping 配额）、`GLOBALPING_MAX`（单轮最多测量数，默认 600）、`GLOBALPING_PROBES`（每个目标使用的国内探测点数，默认 1；每多 1 个探测点就多消耗 1 次配额）。
+
+Globalping 配额规则：匿名 250 次/小时，免费 Token 500 次/小时；一次测量里每个 probe 算 1 次。脚本默认每个目标只用 1 个国内 probe，因此匿名每轮可测约 250 个目标、加 Token 约 500 个目标。
 
 提高国内验证覆盖率（推荐）：到 https://dash.globalping.io/tokens 免费注册并创建 Token，然后在仓库
-`Settings → Secrets and variables → Actions` 添加 `GLOBALPING_TOKEN`。不加密时匿名配额约 250 次/小时，
-GitHub Actions 共享出口 IP 常常只够测 100 多个目标；加 Token 后可显著提高每轮能验证的节点数。
+`Settings → Secrets and variables → Actions` 添加 `GLOBALPING_TOKEN`。不加密时匿名配额 250 次/小时，
+GitHub Actions 共享出口 IP 常常只够测 100 多个目标；加 Token 后可提高到约 500 个目标/轮。
 
 ## 免责
 

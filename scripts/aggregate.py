@@ -1642,7 +1642,10 @@ def tcp_precheck(nodes, timeout=TCP_TIMEOUT, concurrency=TCP_CONCURRENCY):
 
 # ------------------------------ China reachability (Globalping) ------------------------------
 GP_API = "https://api.globalping.io/v1/measurements"
-GP_MAX_MEASUREMENTS = int(os.environ.get("GLOBALPING_MAX", "180"))
+GP_MAX_MEASUREMENTS = int(os.environ.get("GLOBALPING_MAX", "600"))
+# Each probe in a measurement counts against the hourly quota (250 anonymous,
+# 500 with a free token), so 1 CN probe per target doubles coverage.
+GP_PROBES = int(os.environ.get("GLOBALPING_PROBES", "1"))
 
 
 def _gp_http(method, url, body=None, timeout=20):
@@ -1717,7 +1720,7 @@ def stage_china_reachability(nodes, blocked_cache=None):
         (host, port), _sids = item
         body = {
             "type": "http", "target": host,
-            "locations": [{"country": "CN", "limit": 2}],
+            "locations": [{"country": "CN", "limit": GP_PROBES}],
             # No custom "request" object: default GET / does not require a token.
             "measurementOptions": {"port": port, "protocol": "HTTP"},
         }
@@ -1751,7 +1754,7 @@ def stage_china_reachability(nodes, blocked_cache=None):
     if err0 and "429" in str(err0):
         rest = []
     elif info["quota_remaining"] is not None:
-        rest = rest[:max(0, info["quota_remaining"] - 1)]
+        rest = rest[:max(0, info["quota_remaining"] // max(1, GP_PROBES) - 1)]
     if rest:
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
             for key, mid, rem, err in ex.map(submit, rest):
