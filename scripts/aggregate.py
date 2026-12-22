@@ -1795,11 +1795,13 @@ def load_state():
 
 def state_nodes_for_retest(state):
     out = []
-    for sid, entry in (state.get("nodes") or {}).items():
-        raw = entry.get("raw")
-        if not raw:
-            continue
-        n = parse_link(raw)
+    entries = list((state.get("nodes") or {}).items())
+    true_items = [(sid, e) for sid, e in entries if e.get("china_ok") and e.get("raw")]
+    unknown_items = [(sid, e) for sid, e in entries if not e.get("china_ok") and e.get("raw")]
+    unknown_items.sort(key=lambda kv: (kv[1].get("streak", 0), kv[1].get("speed_kbps", 0),
+                                       -kv[1].get("latency_ms", 9999)), reverse=True)
+    for sid, entry in true_items + unknown_items[:STATE_MAX_UNKNOWN]:
+        n = parse_link(entry["raw"])
         if n:
             n["source"] = "state"
             n["country"] = country_of(n.get("name", ""))
@@ -1807,6 +1809,7 @@ def state_nodes_for_retest(state):
             # previous run: saves Globalping quota and keeps ordering stable
             # when the anonymous quota is exhausted.
             n["china_ok_prior"] = bool(entry.get("china_ok"))
+            n["china_ok"] = True if entry.get("china_ok") else None
             out.append(n)
     return out
 
