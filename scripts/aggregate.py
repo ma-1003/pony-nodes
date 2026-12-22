@@ -1718,8 +1718,8 @@ def stage_china_reachability(nodes, blocked_cache=None):
         body = {
             "type": "http", "target": host,
             "locations": [{"country": "CN", "limit": 2}],
-            "measurementOptions": {"port": port, "protocol": "HTTP",
-                                   "request": {"method": "GET", "path": "/"}},
+            # No custom "request" object: default GET / does not require a token.
+            "measurementOptions": {"port": port, "protocol": "HTTP"},
         }
         for attempt in range(2):
             try:
