@@ -78,7 +78,7 @@ SPEED_TIMEOUT = 10.0
 MAX_PER_COUNTRY = 30
 MAX_PER_BACKEND = 3
 STATE_KEEP_DAYS = 7
-STATE_MAX_UNKNOWN = 200   # keep at most this many China-unverified nodes for retesting
+STATE_MAX_UNKNOWN = 0     # keep only China-verified nodes in state; unverified ones crowd the pool
 
 # ------------------------------ sources ------------------------------
 # Curated public sources. Small, frequently-verified sources first; big bulk
@@ -1813,13 +1813,16 @@ def load_state():
 
 
 def state_nodes_for_retest(state):
+    """Only China-verified nodes are retested from state.
+
+    Unverified state nodes were tried before: they crowd the candidate pool and
+    consume the Globalping quota re-measuring targets already known to be blocked.
+    Fresh nodes from the sources should get that budget instead.
+    """
     out = []
     entries = list((state.get("nodes") or {}).items())
     true_items = [(sid, e) for sid, e in entries if e.get("china_ok") and e.get("raw")]
-    unknown_items = [(sid, e) for sid, e in entries if not e.get("china_ok") and e.get("raw")]
-    unknown_items.sort(key=lambda kv: (kv[1].get("streak", 0), kv[1].get("speed_kbps", 0),
-                                       -kv[1].get("latency_ms", 9999)), reverse=True)
-    for sid, entry in true_items + unknown_items[:STATE_MAX_UNKNOWN]:
+    for sid, entry in true_items:
         n = parse_link(entry["raw"])
         if n:
             n["source"] = "state"
@@ -1827,8 +1830,8 @@ def state_nodes_for_retest(state):
             # Remember that this node was reachable from mainland China in a
             # previous run: saves Globalping quota and keeps ordering stable
             # when the anonymous quota is exhausted.
-            n["china_ok_prior"] = bool(entry.get("china_ok"))
-            n["china_ok"] = True if entry.get("china_ok") else None
+            n["china_ok_prior"] = True
+            n["china_ok"] = True
             out.append(n)
     return out
 
