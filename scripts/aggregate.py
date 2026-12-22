@@ -78,7 +78,7 @@ SPEED_TIMEOUT = 10.0
 MAX_PER_COUNTRY = 30
 MAX_PER_BACKEND = 3
 STATE_KEEP_DAYS = 7
-STATE_MAX_UNKNOWN = 200   # keep best China-unverified nodes for later China-probe checks
+STATE_MAX_UNKNOWN = 800   # keep best China-unverified nodes for later China-probe checks
 
 # ------------------------------ sources ------------------------------
 # Curated public sources. Small, frequently-verified sources first; big bulk
