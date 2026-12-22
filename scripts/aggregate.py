@@ -1646,7 +1646,11 @@ GP_MAX_MEASUREMENTS = int(os.environ.get("GLOBALPING_MAX", "180"))
 
 
 def _gp_http(method, url, body=None, timeout=20):
-    headers = {"User-Agent": "pony-nodes/3.0", "Accept": "application/json"}
+    headers = {
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+        "Accept": "application/json",
+    }
     token = os.environ.get("GLOBALPING_TOKEN")
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -1660,25 +1664,33 @@ def _gp_http(method, url, body=None, timeout=20):
         return (json.loads(raw) if raw else {}), dict(r.headers)
 
 
-def stage_china_reachability(nodes):
+def stage_china_reachability(nodes, blocked_cache=None):
     """Check TCP reachability of each node's host:port from mainland China probes.
 
     Uses the free Globalping API (probes in Beijing/Shanghai/Hangzhou/...).
-    Returns (reach_map, info) where reach_map[state_id] is True / False / None:
+    Returns (reach_map, info, blocked_now) where reach_map[state_id] is
+    True / False / None:
       True  -> at least one CN probe completed a TCP handshake
       False -> probes ran but none could establish TCP (blocked or dead)
       None  -> not checked (UDP protocol, CF anycast IP, quota, error)
     """
+    blocked_cache = blocked_cache or {}
     info = {"enabled": True, "checked": 0, "reachable": 0, "blocked": 0,
             "unknown": 0, "skipped_cf": 0, "skipped_udp": 0, "skipped_state": 0,
-            "quota_remaining": None}
+            "skipped_blocked": 0, "quota_remaining": None}
     reach = {}
     targets = {}
+    blocked_now = []
     for n in nodes:
         sid = state_id(n)
         if n.get("china_ok_prior"):
             reach[sid] = True
             info["skipped_state"] += 1
+            continue
+        tp = f"{n['host']}:{n['port']}"
+        if tp in blocked_cache:
+            reach[sid] = False
+            info["skipped_blocked"] += 1
             continue
         if n["proto"] in ("hysteria2", "tuic"):
             reach[sid] = None
@@ -1699,7 +1711,7 @@ def stage_china_reachability(nodes):
         info["reachable"] = sum(1 for v in reach.values() if v is True)
         info["blocked"] = sum(1 for v in reach.values() if v is False)
         info["unknown"] = sum(1 for v in reach.values() if v is None)
-        return reach, info
+        return reach, info, blocked_now
 
     def submit(item):
         (host, port), _sids = item
@@ -1709,15 +1721,20 @@ def stage_china_reachability(nodes):
             "measurementOptions": {"port": port, "protocol": "HTTP",
                                    "request": {"method": "GET", "path": "/"}},
         }
-        try:
-            d, hdrs = _gp_http("POST", GP_API, body)
-            rem = hdrs.get("X-RateLimit-Remaining") or hdrs.get("x-ratelimit-remaining")
-            rem_i = int(rem) if rem is not None and str(rem).isdigit() else None
-            return (host, port), d.get("id"), rem_i, None
-        except urllib.error.HTTPError as e:
-            return (host, port), None, None, f"HTTP {e.code}"
-        except Exception as e:  # noqa: BLE001
-            return (host, port), None, None, str(e)[:80]
+        for attempt in range(2):
+            try:
+                d, hdrs = _gp_http("POST", GP_API, body)
+                rem = hdrs.get("X-RateLimit-Remaining") or hdrs.get("x-ratelimit-remaining")
+                rem_i = int(rem) if rem is not None and str(rem).isdigit() else None
+                return (host, port), d.get("id"), rem_i, None
+            except urllib.error.HTTPError as e:
+                if e.code == 403 and attempt == 0:
+                    time.sleep(1.5)  # Cloudflare/anti-abuse hiccup: retry once
+                    continue
+                return (host, port), None, None, f"HTTP {e.code}"
+            except Exception as e:  # noqa: BLE001
+                return (host, port), None, None, str(e)[:80]
+        return (host, port), None, None, "HTTP 403"
 
     pending = {}
     errors = []
@@ -1771,6 +1788,8 @@ def stage_china_reachability(nodes):
         blocked = bool(res_list) and not reachable
         for sid in targets.get(key, []):
             reach[sid] = True if reachable else (False if blocked else None)
+        if blocked:
+            blocked_now.append(f"{key[0]}:{key[1]}")
     for sid in [s for sids in targets.values() for s in sids]:
         reach.setdefault(sid, None)
 
@@ -1778,7 +1797,7 @@ def stage_china_reachability(nodes):
     info["reachable"] = sum(1 for v in reach.values() if v is True)
     info["blocked"] = sum(1 for v in reach.values() if v is False)
     info["unknown"] = sum(1 for v in reach.values() if v is None)
-    return reach, info
+    return reach, info, blocked_now
 
 
 # ------------------------------ state ------------------------------
@@ -2111,14 +2130,26 @@ def run_pipeline(args):
 
     # 8b) China reachability filter (Globalping probes inside mainland China).
     china_info = {"enabled": False}
+    blocked_cache = {}
+    blocked_now = []
+    if not args.verify_file:
+        for k, ts in (state.get("blocked_targets") or {}).items():
+            try:
+                t = datetime.strptime(ts, "%Y-%m-%d %H:%M:%S").replace(
+                    tzinfo=timezone(timedelta(hours=8))).timestamp()
+            except Exception:  # noqa: BLE001
+                continue
+            if time.time() - t < 12 * 3600:
+                blocked_cache[k] = ts
     if not args.no_china and confirmed:
         t0 = time.time()
-        print(f"Stage 4: China TCP reachability via Globalping on {len(confirmed)} nodes")
+        print(f"Stage 4: China TCP reachability via Globalping on {len(confirmed)} nodes "
+              f"(cached-blocked targets={len(blocked_cache)})")
         try:
-            reach, china_info = stage_china_reachability(confirmed)
+            reach, china_info, blocked_now = stage_china_reachability(confirmed, blocked_cache)
         except Exception as e:  # noqa: BLE001
             print(f"China stage failed (skipped): {e}")
-            reach, china_info = {}, {"enabled": False, "error": str(e)[:120]}
+            reach, china_info, blocked_now = {}, {"enabled": False, "error": str(e)[:120]}, []
         kept_cn = []
         for n in confirmed:
             r = reach.get(state_id(n))
@@ -2129,7 +2160,8 @@ def run_pipeline(args):
         print(f"Stage 4: checked={china_info.get('checked')} reachable={china_info.get('reachable')} "
               f"blocked={china_info.get('blocked')} unknown={china_info.get('unknown')} "
               f"skipped_cf={china_info.get('skipped_cf')} skipped_udp={china_info.get('skipped_udp')} "
-              f"skipped_state={china_info.get('skipped_state')} in {time.time() - t0:.1f}s")
+              f"skipped_state={china_info.get('skipped_state')} "
+              f"skipped_blocked={china_info.get('skipped_blocked')} in {time.time() - t0:.1f}s")
         if kept_cn:
             confirmed = kept_cn
         else:
@@ -2153,11 +2185,15 @@ def run_pipeline(args):
 
     confirmed.sort(key=rank_key)
 
-    # 10) cap: output limit, per-country, per-backend
+    # 10) cap: output limit, per-country, per-backend.
+    # Prefer publishing only China-verified nodes; only pad with unverified ones
+    # when the verified pool is tiny (e.g. Globalping was rate-limited/403).
+    true_confirmed = [n for n in confirmed if n.get("china_ok") is True]
+    select_pool = true_confirmed if len(true_confirmed) >= 15 else confirmed
     selected = []
     per_country = Counter()
     per_backend = Counter()
-    for n in confirmed:
+    for n in select_pool:
         if len(selected) >= (args.limit or OUTPUT_LIMIT):
             break
         cc = n.get("country") or "Other"
@@ -2217,7 +2253,11 @@ def run_pipeline(args):
         src_stats.setdefault(n.get("source", "?"), {"tested": 0, "stage1": 0, "confirmed": 0})["stage1"] += 1
     for n in confirmed:
         src_stats.setdefault(n.get("source", "?"), {"tested": 0, "stage1": 0, "confirmed": 0})["confirmed"] += 1
-    new_state = {"updated_at": now_str, "nodes": new_nodes, "source_stats": src_stats}
+    blocked_merged = dict(blocked_cache)
+    for k in blocked_now:
+        blocked_merged[k] = now_str
+    new_state = {"updated_at": now_str, "nodes": new_nodes, "source_stats": src_stats,
+                 "blocked_targets": blocked_merged}
     new_state = prune_state(new_state, set(new_nodes.keys()))
 
     # 13) stats
@@ -2242,6 +2282,7 @@ def run_pipeline(args):
         "stage1_passed": len(passed1),
         "stage2_passed": len(passed2),
         "https_verified": sum(1 for n in passed2 if (enrich.get(state_id(n)) or {}).get("https_ok")),
+        "china_verified_in_output": sum(1 for n in selected if n.get("china_ok") is True),
         "china": china_info,
         "by_country": by_country,
         "by_protocol": by_protocol,

@@ -42,7 +42,8 @@ jsDelivr CDN（国内更稳）：
 4. **Stage 3**：curl 走节点请求 `https://www.gstatic.com/generate_204` 必须 `204`（真 HTTPS）；同时用 Cloudflare trace 取真实出口国家/IP，测 300KB 下载速度。出口在 CN 的节点直接丢弃。
 5. **Stage 4 中国可达性**：用 [Globalping](https://globalping.io) 的国内探测点（北京/上海/杭州/深圳等）对节点 `host:port` 做 TCP 可达性检测，国内连不上的直接丢弃；Cloudflare anycast IP 不做自动放行（实测 TCP 能连但 TLS/WS 常被重置），标记为未知并排在实测可达节点之后；workers.dev / pages.dev 域名仍会实测。可用 `GLOBALPING_TOKEN` secret 提高配额（免费匿名约 250 次/小时）。
 6. **稳定性排序**：`data/state.json` 记录每个节点连续通过次数，连续多轮通过的节点排前面，其次看速度、延迟。
-7. **输出控制**：最多发布 80 个节点（每个国家最多 30、同一后端最多 3），只发布本轮全部通过的节点；若本轮 0 个通过，不覆盖 `dist/`（绝不发布未测节点）。
+7. **输出控制**：最多发布 80 个节点（每个国家最多 30、同一后端最多 3）；只要国内已验证节点 ≥15 个，就只发布这些节点，不拿未验证节点凑数；若本轮 0 个通过，不覆盖 `dist/`（绝不发布未测节点）。
+   - Globalping 测出被墙的 `host:port` 会记入 `data/state.json` 的 `blocked_targets`，12 小时内不再重复消耗配额。
 
 支持协议：VMess（tcp/ws/grpc/httpupgrade）、VLESS（tcp/ws/grpc/httpupgrade，含 TLS / REALITY / Vision）、Trojan、Shadowsocks（含 2022）、Hysteria2、TUIC、AnyTLS。
 

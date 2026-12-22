@@ -322,13 +322,22 @@ class ChinaReachabilityTests(unittest.TestCase):
         nodes[0]["china_ok_prior"] = True
         fake = FakeGP()
         with mock.patch.object(ag, "_gp_http", fake), mock.patch("time.sleep"):
-            reach, info = ag.stage_china_reachability(nodes)
+            reach, info, blocked = ag.stage_china_reachability(nodes)
         self.assertTrue(reach[ag.state_id(nodes[0])])
         self.assertFalse(reach[ag.state_id(nodes[1])])
         self.assertIsNone(reach[ag.state_id(nodes[2])])  # CF anycast left unknown
         self.assertIsNone(reach[ag.state_id(nodes[3])])  # UDP not checked
         self.assertEqual(info["skipped_state"], 1)
         self.assertEqual(info["checked"], 1)  # only the blocked host was measured
+        self.assertEqual(blocked, ["8.8.8.8:81"])
+
+        # A target remembered as blocked is skipped without spending quota.
+        with mock.patch.object(ag, "_gp_http", fake), mock.patch("time.sleep"):
+            reach2, info2, blocked2 = ag.stage_china_reachability(nodes, {"8.8.8.8:81": "x"})
+        self.assertFalse(reach2[ag.state_id(nodes[1])])
+        self.assertEqual(info2["skipped_blocked"], 1)
+        self.assertEqual(info2["checked"], 0)
+        self.assertEqual(blocked2, [])
 
 
 class SingboxSchemaTests(unittest.TestCase):
