@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="pony-nodes · 自动聚合公开免费节点，每 6 小时自动更新并 TCP 测活，支持通用订阅、Clash / Mihomo、sing-box 一键导入。">
+<meta name="description" content="pony-nodes · 自动聚合公开免费节点，每 2 小时自动更新，sing-box 端到端测活 + 国内可达性检测，支持通用订阅、Clash / Mihomo、sing-box 一键导入。">
 <title>PONY-NODES · 免费节点打野分享站</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='6' y='6' width='88' height='88' rx='8' fill='%23a3e635' stroke='%23111111' stroke-width='8'/><text x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-size='52'>🐴</text></svg>">
 <script>
@@ -1007,10 +1007,10 @@ a {
           <h1 class="brand-title">PONY-NODES</h1>
           <span class="live-badge" id="status-badge">
             <span class="live-dot"></span>
-            <span id="status-text">LIVE · 6H AUTO</span>
+            <span id="status-text">LIVE · 2H AUTO</span>
           </span>
         </div>
-        <p class="brand-subtitle">免费节点打野分享站 · 自动聚合去重 + TCP 测活 · 无需注册，导入即用</p>
+        <p class="brand-subtitle">免费节点打野分享站 · 自动聚合去重 + sing-box 真连测活 + 国内可达检测 · 无需注册，导入即用</p>
       </div>
     </div>
     <div class="header-actions">
@@ -1061,7 +1061,7 @@ a {
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <div class="kpi-value sm" id="kpi-updated"><span class="skeleton"></span></div>
-      <div class="kpi-sub" id="kpi-relative">每 6 小时自动刷新</div>
+      <div class="kpi-sub" id="kpi-relative">每 2 小时自动刷新</div>
     </div>
   </section>
 
@@ -1131,7 +1131,7 @@ a {
           <span class="title-tag" style="background:var(--lime)">SRC</span>
           上游公开聚合源
         </h2>
-        <p class="panel-desc">仅拉取公开免费聚合仓库，自动解码、去重并并发测活</p>
+        <p class="panel-desc">仅拉取公开免费源，自动解码、去重，用 sing-box 端到端测活 + 国内探测点验证可达性</p>
       </div>
       <span class="title-tag" id="sources-summary" style="background:var(--surface-alt);color:var(--ink)">加载中…</span>
     </div>
@@ -1160,7 +1160,7 @@ a {
       <div class="step-num s3">03</div>
       <div>
         <p class="step-title">开启自动更新</p>
-        <p class="step-desc">在客户端设置每 6~12 小时自动更新订阅，优先选用低延迟节点。</p>
+        <p class="step-desc">在客户端设置每 1~2 小时自动更新订阅，优先选用低延迟节点。</p>
       </div>
     </div>
   </section>
@@ -1176,7 +1176,7 @@ a {
 
   <!-- Footer -->
   <footer class="footer">
-    <span>PONY-NODES // GITHUB ACTIONS 每 6 小时自动构建部署</span>
+    <span>PONY-NODES // GITHUB ACTIONS 每 2 小时自动构建部署</span>
     <div class="footer-links">
       <a href="stats.json" target="_blank" rel="noopener noreferrer">stats.json</a>
       <a href="https://github.com/ma-1003/pony-nodes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
@@ -1422,7 +1422,7 @@ a {
     if (!tsStr) return '';
     const iso = tsStr.replace(' ', 'T') + '+08:00';
     const date = new Date(iso);
-    if (isNaN(date.getTime())) return '每 6 小时自动更新';
+    if (isNaN(date.getTime())) return '每 2 小时自动更新';
     const diffMin = Math.floor((Date.now() - date.getTime()) / 60000);
     if (diffMin < 1) return '刚刚更新';
     if (diffMin < 60) return `${diffMin} 分钟前更新`;
@@ -1511,7 +1511,7 @@ a {
       if (s.verify_mode === 'e2e_proxy') {
         rateEl.textContent = s.avg_latency_ms ? (s.avg_latency_ms + ' ms') : (pct.toFixed(1) + '%');
         barEl.style.width = Math.min(Math.max(pct * 5, 18), 100).toFixed(1) + '%';
-        testedEl.textContent = `实测可用 ${passed} / ${tcpTotal.toLocaleString()} (E2E 204)`;
+        testedEl.textContent = `实测可用 ${passed} / ${tcpTotal.toLocaleString()} (sing-box E2E + HTTPS)`;
       } else {
         rateEl.textContent = pct.toFixed(1) + '%';
         barEl.style.width = Math.min(pct, 100).toFixed(1) + '%';
