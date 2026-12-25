@@ -1,104 +1,104 @@
 {
-  "updated_at": "2026-12-25 04:06:08",
+  "updated_at": "2026-12-25 08:21:16",
   "updated_at_tz": "Asia/Shanghai",
   "total": 80,
-  "total_deduped": 17672,
+  "total_deduped": 18736,
   "tested": true,
   "verify_mode": "e2e_proxy",
   "engine": "sing-box 1.14.10",
-  "e2e_verified": 864,
-  "avg_latency_ms": 752,
-  "avg_speed_kbps": 3557,
+  "e2e_verified": 880,
+  "avg_latency_ms": 741,
+  "avg_speed_kbps": 4367,
   "reason": "",
   "tcp_passed": 80,
   "tcp_total": 5000,
-  "stage1_passed": 1497,
-  "stage2_passed": 1451,
-  "https_verified": 1433,
+  "stage1_passed": 1843,
+  "stage2_passed": 1836,
+  "https_verified": 1824,
   "china_verified_in_output": 80,
   "china": {
     "enabled": true,
     "checked": 497,
-    "reachable": 101,
-    "blocked": 566,
-    "unknown": 763,
-    "skipped_cf": 28,
-    "skipped_udp": 24,
-    "skipped_state": 67,
-    "skipped_blocked": 0,
+    "reachable": 196,
+    "blocked": 942,
+    "unknown": 684,
+    "skipped_cf": 158,
+    "skipped_udp": 13,
+    "skipped_state": 96,
+    "skipped_blocked": 483,
     "quota_remaining": 3,
     "errors": [
-      "128.1.186.132:8080 HTTP 400",
-      "141.98.101.181:443 HTTP 400"
+      "128.1.186.73:8080 HTTP 400",
+      "128.1.186.132:8080 HTTP 400"
     ]
   },
   "by_country": {
     "US": 21,
-    "DE": 18,
+    "DE": 19,
+    "NL": 8,
     "JP": 7,
-    "NL": 7,
     "MX": 4,
-    "IT": 3,
     "TH": 3,
     "CA": 2,
     "FR": 2,
+    "IT": 2,
     "LT": 2,
     "ES": 2,
-    "BR": 2,
+    "SE": 1,
     "BE": 1,
     "HR": 1,
-    "SE": 1,
     "TW": 1,
+    "Other": 1,
     "KZ": 1,
     "AT": 1,
-    "FI": 1
+    "PL": 1
   },
   "by_protocol": {
+    "vless": 36,
     "vmess": 35,
-    "vless": 34,
-    "ss": 9,
+    "ss": 7,
     "anytls": 2
   },
   "sources": [
     {
       "url": "https://radarhub.top/v2ray.txt",
       "fetched": true,
-      "count": 20
+      "count": 18
     },
     {
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
       "fetched": true,
-      "count": 109
+      "count": 119
     },
     {
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/stable/v2ray-base64-0001.txt",
       "fetched": true,
-      "count": 221
+      "count": 217
     },
     {
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
       "fetched": true,
-      "count": 1500
+      "count": 625
     },
     {
       "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt",
       "fetched": true,
-      "count": 77
+      "count": 344
     },
     {
       "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
       "fetched": true,
-      "count": 101
+      "count": 42
     },
     {
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
       "fetched": true,
-      "count": 34
+      "count": 81
     },
     {
       "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "fetched": true,
-      "count": 32
+      "count": 0
     },
     {
       "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt",
@@ -113,37 +113,37 @@
     {
       "url": "https://raw.githubusercontent.com/w1770946466/Auto_proxy/main/Long_term_subscription_num",
       "fetched": true,
-      "count": 212
+      "count": 201
     },
     {
       "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/refs/heads/main/sub/sub_plain.txt",
       "fetched": true,
-      "count": 122
+      "count": 180
     },
     {
       "url": "https://blog.bgcbuilding.com/freeharbor/sub/best.txt",
       "fetched": true,
-      "count": 0
+      "count": 1
     },
     {
       "url": "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/fastest.txt",
       "fetched": true,
-      "count": 13
+      "count": 5
     },
     {
       "url": "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix",
       "fetched": true,
-      "count": 292
+      "count": 318
     },
     {
       "url": "https://raw.githubusercontent.com/Nima-Monajjemy/v2ray-configs/main/configs.txt",
       "fetched": true,
-      "count": 37
+      "count": 34
     },
     {
       "url": "https://raw.githubusercontent.com/Nima-Monajjemy/v2ray-configs-nofolter/main/configs.txt",
       "fetched": true,
-      "count": 53
+      "count": 18
     },
     {
       "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/v2ray.txt",
@@ -153,47 +153,47 @@
     {
       "url": "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub",
       "fetched": true,
-      "count": 39
+      "count": 36
     },
     {
       "url": "https://raw.githubusercontent.com/WilliamStar007/ClashX-V2Ray-TopFreeProxy/main/combine/v2ray.config.txt",
       "fetched": true,
-      "count": 114
+      "count": 151
     },
     {
       "url": "https://raw.githubusercontent.com/bily1258-design/beimi/main/output/subscribe_b64.txt",
       "fetched": true,
-      "count": 28
+      "count": 27
     },
     {
       "url": "https://raw.githubusercontent.com/ts-sf/fly/main/v2",
       "fetched": true,
-      "count": 24
+      "count": 1
     },
     {
       "url": "https://raw.githubusercontent.com/Ashkan-m/v2ray/main/Sub.txt",
       "fetched": true,
-      "count": 4
+      "count": 3
     },
     {
       "url": "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/all",
       "fetched": true,
-      "count": 2
+      "count": 1
     },
     {
       "url": "https://raw.githubusercontent.com/kooker/FreeSubsCheck/main/base64.txt",
       "fetched": true,
-      "count": 0
+      "count": 1
     },
     {
       "url": "https://raw.githubusercontent.com/jagger235711/V2rayCollector/main/results/mixed_tested.txt",
       "fetched": true,
-      "count": 29
+      "count": 27
     },
     {
       "url": "https://raw.githubusercontent.com/pashadolf/Eternal-Sub/main/Github-Gemini.txt",
       "fetched": true,
-      "count": 1
+      "count": 0
     },
     {
       "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/v2ray.txt",
@@ -223,7 +223,7 @@
     {
       "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
       "fetched": true,
-      "count": 0
+      "count": 1
     },
     {
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en",
@@ -233,17 +233,17 @@
     {
       "url": "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
       "fetched": true,
-      "count": 10
+      "count": 12
     },
     {
       "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
       "fetched": true,
-      "count": 250
+      "count": 1028
     },
     {
       "url": "https://raw.githubusercontent.com/Eleven1985/Scrape-By-Country/main/configs/protocols/AllProtocols.txt",
       "fetched": true,
-      "count": 757
+      "count": 756
     },
     {
       "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
@@ -258,7 +258,7 @@
     {
       "url": "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/all_configs.txt",
       "fetched": true,
-      "count": 250
+      "count": 1500
     },
     {
       "url": "https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/separated_by_protocol/mixed.txt",
@@ -268,27 +268,27 @@
     {
       "url": "https://raw.githubusercontent.com/mheidari98/.proxy/main/all",
       "fetched": true,
-      "count": 800
+      "count": 1500
     },
     {
       "url": "https://raw.githubusercontent.com/LalatinaHub/Mineral/master/result/nodes",
       "fetched": true,
-      "count": 1500
+      "count": 250
     },
     {
       "url": "https://raw.githubusercontent.com/Mahdi0024/ProxyCollector/master/sub/proxies.txt",
       "fetched": true,
-      "count": 614
+      "count": 1500
     },
     {
       "url": "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/all_valid_proxies.txt",
       "fetched": true,
-      "count": 1399
+      "count": 1136
     },
     {
       "url": "https://raw.githubusercontent.com/Argh94/Proxy-List/main/All_Config.txt",
       "fetched": true,
-      "count": 867
+      "count": 353
     },
     {
       "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/All_Configs_Sub.txt",
@@ -298,27 +298,27 @@
     {
       "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
       "fetched": true,
-      "count": 1011
+      "count": 89
     },
     {
       "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
       "fetched": true,
-      "count": 250
+      "count": 1500
     },
     {
       "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/nodev2ray.txt",
       "fetched": true,
-      "count": 699
+      "count": 348
     },
     {
       "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashnode.txt",
       "fetched": true,
-      "count": 40
+      "count": 36
     },
     {
       "url": "https://freeclashnode.com/uploads/2026/12/20261225.yaml",
       "fetched": true,
-      "count": 2
+      "count": 126
     },
     {
       "url": "https://freeclashnode.com/uploads/2026/12/20261225.txt",
@@ -328,7 +328,7 @@
     {
       "url": "https://freeclashnode.com/uploads/2026/12/20261224.yaml",
       "fetched": true,
-      "count": 40
+      "count": 0
     },
     {
       "url": "https://freeclashnode.com/uploads/2026/12/20261224.txt",
@@ -383,7 +383,7 @@
     {
       "url": "telegram-sub:dns68:https://zhuhai.uk/subs/TG-%40dns68-47d645ec3bc7.txt",
       "fetched": true,
-      "count": 7
+      "count": 6
     },
     {
       "url": "telegram:v2ray_configs_pool",
