@@ -4,369 +4,7 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- name: US-vless-001-249ms
-  type: vless
-  server: 47.77.216.98
-  port: 443
-  uuid: 00000000-0000-0000-0000-000000000000
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: www.bing.com
-  reality-opts:
-    public-key: gX_whckmYG2mPhzQsQdMY6gJdTBlTN0AoTe8aRYnNzs
-    short-id: 6855792d0b9093d4
-  client-fingerprint: firefox
-- name: US-ss-001-179ms
-  type: ss
-  server: 185.116.173.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: US-vless-002-286ms
-  type: vless
-  server: 172.235.58.87
-  port: 443
-  uuid: 6df7893d-5ea1-4f88-80ef-d95c7e19f319
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: sFwTyRmivLEnFqKEqqmyP_tYCvPF86g1NEjTiVZFyQg
-    short-id: d9624900
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: GB-vless-001-298ms
-  type: vless
-  server: 57.128.159.177
-  port: 443
-  uuid: 0574bf4a-8d71-4eb0-898c-e0505d2bcd06
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
-    short-id: 91caff7495c0
-  client-fingerprint: chrome
-- name: GB-vless-002-289ms
-  type: vless
-  server: 57.128.159.177
-  port: 443
-  uuid: 0574bf4a-8d71-4eb0-898c-e0505d2bcd06
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
-    short-id: 91caff7495c0
-  client-fingerprint: chrome
-- name: GB-vless-003-290ms
-  type: vless
-  server: 57.128.159.177
-  port: 443
-  uuid: 0574bf4a-8d71-4eb0-898c-e0505d2bcd06
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
-    short-id: 91caff7495c0
-  client-fingerprint: chrome
-- name: US-vless-003-2790ms
-  type: vless
-  server: 38.189.62.62
-  port: 443
-  uuid: 129d2744-ba0e-4d71-89bf-fd25bdbe1abb
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.nvidia.com
-  reality-opts:
-    public-key: 6BhtqrguCQnV4QSM176rTDAqcqgboIngiwhHY0YArmg
-    short-id: ce8ab04b
-  client-fingerprint: firefox
-- name: JP-vless-001-665ms
-  type: vless
-  server: 139.162.90.40
-  port: 443
-  uuid: 11e7d5a9-f018-45e7-8596-40310de58605
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: n9FxdAN2dj1T8ClBd79XEraxi_i9_KJuP-c89IAfujY
-    short-id: d41fc650
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: JP-vless-002-665ms
-  type: vless
-  server: 139.162.91.247
-  port: 443
-  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
-    short-id: 3237556a
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: JP-vless-003-673ms
-  type: vless
-  server: 139.162.116.131
-  port: 443
-  uuid: 97fd035c-1158-47f4-bc36-3f90f4e907fd
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: ywZYALW85Ptx3MYoTUlwzJgClBnr4T-HyQfFpO-qmHU
-    short-id: 02c57647
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: KR-vless-001-658ms
-  type: vless
-  server: 89.19.49.175
-  port: 443
-  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
-    short-id: f0b83ca39040cf62
-  client-fingerprint: chrome
-- name: NG-ss-001-602ms
-  type: ss
-  server: 31.57.98.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: RU-vless-001-528ms
-  type: vless
-  server: 193.233.89.39
-  port: 443
-  uuid: 31cd4fca-b4bd-4434-871d-7832dc7f5482
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: biliberda.spectrus.space
-  reality-opts:
-    public-key: mb0tqhaP_7faGs4-HuGve9OSN8GJoMyeIIKKo2VNAWg
-    short-id: 0b51ddf12911312d
-  client-fingerprint: firefox
-- name: SA-vless-001-897ms
-  type: vless
-  server: 130.94.120.81
-  port: 443
-  uuid: 02889acc-ec94-4529-bb57-1ea9c0c82d92
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: H9m_8VF9PWF2NTCNCJT38h3zFB5rj0rC33NI56UVQ2w
-    short-id: bab903504066c4ca
-  client-fingerprint: firefox
-- name: KZ-vless-001-656ms
-  type: vless
-  server: 5.180.20.205
-  port: 10443
-  uuid: be0b86c7-0784-4f34-8776-10f8410d9220
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: kz1.myspeedytest.org
-  reality-opts:
-    public-key: 3iQcZzGuajRuGh2aR9Px1mRUQ7jQ7PU_5e_gZOaK7kY
-    short-id: 34dcdcbf662be8f8
-  client-fingerprint: firefox
-- name: SG-vmess-001-716ms
-  type: vmess
-  server: 91.124.168.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: TH-vless-001-1656ms
-  type: vless
-  server: aisplay.ais.co.th
-  port: 80
-  uuid: 4dad12f6-2e17-4578-90d0-2111db0f9404
-  udp: true
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /pro
-    headers:
-      Host: d3m1rd0rqz4xie.cloudfront.net
-- name: HK-vless-001-959ms
-  type: vless
-  server: 103.238.227.211
-  port: 21004
-  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
-    short-id: 2f34703f16523c80
-  client-fingerprint: chrome
-- name: IN-vless-001-860ms
-  type: vless
-  server: 135.126.72.14
-  port: 443
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ea
-  client-fingerprint: firefox
-- name: SG-vless-001-1000ms
-  type: vless
-  server: 38.127.216.82
-  port: 443
-  uuid: 89900e62-0bb3-410e-991f-73001837294c
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: 1lHyOfeMQnJ6e6tq75lwxCeLH6TGvjWoMP4R8zlCcBI
-    short-id: 13f0524036c12fc7
-  client-fingerprint: chrome
-- name: HK-vless-002-961ms
-  type: vless
-  server: 103.238.227.211
-  port: 21003
-  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
-    short-id: eb9539689690d35c
-  client-fingerprint: chrome
-- name: US-vless-004-228ms
-  type: vless
-  server: 38.189.61.61
-  port: 443
-  uuid: 08dc4761-7bd7-4cd1-9b60-e7180ee456d4
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: 2TPulWUJ_1qe2N7nA99jX3_d6fnaLatW8L1SlowuyEg
-    short-id: ab1d67d464eea6bd
-  client-fingerprint: firefox
-- name: FR-anytls-001-363ms
-  type: anytls
-  server: ip5.934618.xyz
-  port: 55001
-  password: dongtaiwang.com
-  sni: ip5.934618.xyz
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: US-vless-005-255ms
-  type: vless
-  server: 154.29.152.44
-  port: 443
-  uuid: 168f35a2-7aee-4e4d-b5d7-3079f3c85027
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.yahoo.com
-  reality-opts:
-    public-key: zWx9NyXp7id5okqQa58Hb3x0kzvVLUc_tf6LZS9Y9yA
-    short-id: dba1e660648adfe1
-  client-fingerprint: firefox
-- name: US-vless-006-234ms
-  type: vless
-  server: 23.238.36.72
-  port: 443
-  uuid: 05618594-885a-4c9d-91f2-39e3c59a597d
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: bOtgtp93iOasGrybAzLs50xivbZWbmReT2zD7k7-G10
-    short-id: 6b15fd7d569bef61
-  client-fingerprint: firefox
-- name: US-vmess-001-124ms
-  type: vmess
-  server: 38.91.100.217
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: US-vless-007-222ms
-  type: vless
-  server: mouths-allaying.freevideochats.org
-  port: 443
-  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn2.worldoftanks.com
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  client-fingerprint: chrome
-- name: US-vless-008-153ms
+- name: US-vless-001-131ms
   type: vless
   server: 87.120.252.61
   port: 443
@@ -380,66 +18,7 @@ proxies:
     public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
     short-id: ''
   client-fingerprint: chrome
-- name: US-vless-009-288ms
-  type: vless
-  server: 104.168.13.51
-  port: 443
-  uuid: 91dba296-5033-4204-885f-74ca707924f5
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.apple.com
-  reality-opts:
-    public-key: 1oRlWXtd4iw5SQAY2ql8AL3Yr-qnlNQXUXUDTTyZpVw
-    short-id: bb4e051376b08276
-  client-fingerprint: firefox
-- name: CH-vless-001-336ms
-  type: vless
-  server: 83.228.244.116
-  port: 443
-  uuid: f47b9c3c-7b4a-42da-8696-33d426b68562
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: GPIOKDE4zcYWIiKnsH_2MGI673VWY8t5nFuMC5htYRw
-    short-id: e94651569c57
-  client-fingerprint: chrome
-- name: FI-vless-001-702ms
-  type: vless
-  server: 95.129.236.176
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-- name: US-vmess-002-453ms
-  type: vmess
-  server: guanwang.awsno.com
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: US-vmess-003-157ms
+- name: US-vmess-001-172ms
   type: vmess
   server: 172.245.106.236
   port: 23567
@@ -457,7 +36,86 @@ proxies:
     headers:
       Host:
       - down-cdn.dingtalk.com
-- name: US-vmess-004-154ms
+- name: US-vless-002-195ms
+  type: vless
+  server: mouths-allaying.freevideochats.org
+  port: 443
+  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cdn2.worldoftanks.com
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+- name: US-vmess-002-195ms
+  type: vmess
+  server: 38.91.100.217
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: US-vless-003-180ms
+  type: vless
+  server: 47.77.216.98
+  port: 443
+  uuid: 00000000-0000-0000-0000-000000000000
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: www.bing.com
+  reality-opts:
+    public-key: gX_whckmYG2mPhzQsQdMY6gJdTBlTN0AoTe8aRYnNzs
+    short-id: 6855792d0b9093d4
+  client-fingerprint: firefox
+- name: US-vless-004-173ms
+  type: vless
+  server: 23.238.36.72
+  port: 443
+  uuid: 05618594-885a-4c9d-91f2-39e3c59a597d
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: bOtgtp93iOasGrybAzLs50xivbZWbmReT2zD7k7-G10
+    short-id: 6b15fd7d569bef61
+  client-fingerprint: firefox
+- name: US-vless-005-161ms
+  type: vless
+  server: 38.189.62.62
+  port: 443
+  uuid: 129d2744-ba0e-4d71-89bf-fd25bdbe1abb
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.nvidia.com
+  reality-opts:
+    public-key: 6BhtqrguCQnV4QSM176rTDAqcqgboIngiwhHY0YArmg
+    short-id: ce8ab04b
+  client-fingerprint: firefox
+- name: US-vless-006-171ms
+  type: vless
+  server: 154.29.152.44
+  port: 443
+  uuid: 168f35a2-7aee-4e4d-b5d7-3079f3c85027
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.yahoo.com
+  reality-opts:
+    public-key: zWx9NyXp7id5okqQa58Hb3x0kzvVLUc_tf6LZS9Y9yA
+    short-id: dba1e660648adfe1
+  client-fingerprint: firefox
+- name: US-vmess-003-175ms
   type: vmess
   server: 172.245.106.236
   port: 52080
@@ -475,34 +133,39 @@ proxies:
     headers:
       Host:
       - down-cdn.dingtalk.com
-- name: US-vless-010-691ms
+- name: US-vless-007-196ms
   type: vless
-  server: 45.205.30.74
+  server: 104.168.13.51
   port: 443
-  uuid: 3522607c-c017-4f88-b840-af915c915ccd
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: q9X7MHZh6dO_J07RjmsY78LlwTaOBpU5mov0zGy04QI
-    short-id: a01fef9dd91af3ab
-  client-fingerprint: firefox
-- name: US-vless-011-1510ms
-  type: vless
-  server: 87.120.106.173
-  port: 443
-  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
+  uuid: 91dba296-5033-4204-885f-74ca707924f5
   udp: true
   tls: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: worldoftanks.asia
+  servername: www.apple.com
   reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
+    public-key: 1oRlWXtd4iw5SQAY2ql8AL3Yr-qnlNQXUXUDTTyZpVw
+    short-id: bb4e051376b08276
+  client-fingerprint: firefox
+- name: US-vless-008-217ms
+  type: vless
+  server: 172.235.58.87
+  port: 443
+  uuid: 6df7893d-5ea1-4f88-80ef-d95c7e19f319
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: sFwTyRmivLEnFqKEqqmyP_tYCvPF86g1NEjTiVZFyQg
+    short-id: d9624900
   client-fingerprint: chrome
-- name: US-vless-012-400ms
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: US-vless-009-356ms
   type: vless
   server: 23.150.156.184
   port: 443
@@ -515,87 +178,93 @@ proxies:
     public-key: fANdESor_YoVX04PLxQAZu5iu0gsx9BWAwGcjm3x4GE
     short-id: cd7ca629d2f92f30
   client-fingerprint: firefox
-- name: US-vless-013-1847ms
-  type: vless
-  server: sawyers-debrief.sports-streams.org
+- name: US-ss-001-132ms
+  type: ss
+  server: 185.116.173.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: US-vmess-004-1046ms
+  type: vmess
+  server: guanwang.awsno.com
   port: 443
-  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
   udp: true
   tls: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: worldoftanks.asia
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  client-fingerprint: chrome
-- name: US-vless-014-1735ms
-  type: vless
-  server: sawyers-debrief.sports-streams.org
-  port: 443
-  uuid: 41b1216b-01ba-4da7-83b1-4c7b69c4b213
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.samsung.com
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  client-fingerprint: chrome
-- name: SG-vless-002-758ms
-  type: vless
-  server: sg-sg-003.superfast-vpn.com
-  port: 443
-  uuid: 8673eeae-6eb2-4161-bc64-eae476d74990
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: www.googletagmanager.com
-  reality-opts:
-    public-key: _Vh-CYHiog3kK0YFRlSAn3pqbZxzT2UMaEfdpzafhHY
-    short-id: 2a51b55c
-  client-fingerprint: chrome
-- name: TW-anytls-001-898ms
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: FR-anytls-001-439ms
   type: anytls
-  server: tyu.zlstar.sbs
-  port: 25521
-  password: bde1e050-090c-436a-9a11-e66c8562cb8a
-  sni: 670.zlstar.sbs
+  server: ip5.934618.xyz
+  port: 55001
+  password: dongtaiwang.com
+  sni: ip5.934618.xyz
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: JP-anytls-001-933ms
-  type: anytls
-  server: bii.zlstar.sbs
-  port: 45366
-  password: bde1e050-090c-436a-9a11-e66c8562cb8a
-  sni: 990.zlstar.sbs
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: IN-vless-002-844ms
+- name: GB-vless-001-360ms
   type: vless
-  server: 135.126.72.14
+  server: 57.128.159.177
   port: 443
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+  uuid: 0574bf4a-8d71-4eb0-898c-e0505d2bcd06
   udp: true
   tls: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: www.wikipedia.org
+  servername: www.cloudflare.com
   reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ea
+    public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
+    short-id: 91caff7495c0
   client-fingerprint: chrome
-- name: AU-anytls-001-1022ms
-  type: anytls
-  server: tyu.zlstar.sbs
-  port: 20450
-  password: bde1e050-090c-436a-9a11-e66c8562cb8a
-  sni: 223.zlstar.sbs
+- name: US-vless-010-644ms
+  type: vless
+  server: 45.205.30.74
+  port: 443
+  uuid: 3522607c-c017-4f88-b840-af915c915ccd
+  udp: true
+  tls: true
   skip-cert-verify: true
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: q9X7MHZh6dO_J07RjmsY78LlwTaOBpU5mov0zGy04QI
+    short-id: a01fef9dd91af3ab
+  client-fingerprint: firefox
+- name: GB-vless-002-359ms
+  type: vless
+  server: 57.128.159.177
+  port: 443
+  uuid: 0574bf4a-8d71-4eb0-898c-e0505d2bcd06
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
+    short-id: 91caff7495c0
   client-fingerprint: chrome
-- name: JP-vmess-001-5525ms
+- name: CH-vless-001-402ms
+  type: vless
+  server: 83.228.244.116
+  port: 443
+  uuid: f47b9c3c-7b4a-42da-8696-33d426b68562
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: GPIOKDE4zcYWIiKnsH_2MGI673VWY8t5nFuMC5htYRw
+    short-id: e94651569c57
+  client-fingerprint: chrome
+- name: JP-vmess-001-448ms
   type: vmess
   server: 129.225.213.140
   port: 2095
@@ -610,15 +279,61 @@ proxies:
     path: /e6812c30-39d1-486c-9f43-93a18141c120-vm
     headers:
       Host: www.bing.com
-- name: FR-anytls-002-1468ms
-  type: anytls
-  server: vvk.zlstar.sbs
-  port: 20053
-  password: bde1e050-090c-436a-9a11-e66c8562cb8a
-  sni: 225.zlstar.sbs
+- name: JP-vless-001-570ms
+  type: vless
+  server: 139.162.90.40
+  port: 443
+  uuid: 11e7d5a9-f018-45e7-8596-40310de58605
+  udp: true
+  tls: true
   skip-cert-verify: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: n9FxdAN2dj1T8ClBd79XEraxi_i9_KJuP-c89IAfujY
+    short-id: d41fc650
   client-fingerprint: chrome
-- name: JP-vless-004-687ms
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: JP-vless-002-574ms
+  type: vless
+  server: 139.162.91.247
+  port: 443
+  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
+    short-id: 3237556a
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: JP-vless-003-579ms
+  type: vless
+  server: 139.162.116.131
+  port: 443
+  uuid: 97fd035c-1158-47f4-bc36-3f90f4e907fd
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: ywZYALW85Ptx3MYoTUlwzJgClBnr4T-HyQfFpO-qmHU
+    short-id: 02c57647
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: JP-vless-004-573ms
   type: vless
   server: 45.76.100.165
   port: 443
@@ -636,35 +351,123 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: RO-vless-001-1062ms
+- name: GB-vless-003-379ms
   type: vless
-  server: 81.180.93.162
-  port: 858
-  uuid: fd2d497a-8aa5-4786-a0ef-5ac778d249f3
+  server: 57.128.159.177
+  port: 443
+  uuid: 0574bf4a-8d71-4eb0-898c-e0505d2bcd06
   udp: true
   tls: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: mobile.telekom.ro
+  servername: www.cloudflare.com
   reality-opts:
-    public-key: pkXw-bIo_cCG58wzJX_U2IDxnLnrevJk3Zdo4ft2eTE
-    short-id: b25fad35f7a026d8
+    public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
+    short-id: 91caff7495c0
   client-fingerprint: chrome
-- name: RO-vless-002-1055ms
+- name: KR-vless-001-550ms
   type: vless
-  server: 81.180.93.162
-  port: 858
-  uuid: fd2d497a-8aa5-4786-a0ef-5ac778d249f3
+  server: 89.19.49.175
+  port: 443
+  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
   udp: true
   tls: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: mobile.telekom.ro
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: pkXw-bIo_cCG58wzJX_U2IDxnLnrevJk3Zdo4ft2eTE
-    short-id: b25fad35f7a026d8
+    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
+    short-id: f0b83ca39040cf62
   client-fingerprint: chrome
-- name: DE-vless-001-1305ms
+- name: RU-vless-001-645ms
+  type: vless
+  server: 193.233.89.39
+  port: 443
+  uuid: 31cd4fca-b4bd-4434-871d-7832dc7f5482
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: biliberda.spectrus.space
+  reality-opts:
+    public-key: mb0tqhaP_7faGs4-HuGve9OSN8GJoMyeIIKKo2VNAWg
+    short-id: 0b51ddf12911312d
+  client-fingerprint: firefox
+- name: FI-vless-001-745ms
+  type: vless
+  server: 95.129.236.176
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+- name: NG-ss-001-654ms
+  type: ss
+  server: 31.57.98.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SG-vmess-001-627ms
+  type: vmess
+  server: 91.124.168.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: SG-vless-001-655ms
+  type: vless
+  server: 38.127.216.82
+  port: 443
+  uuid: 89900e62-0bb3-410e-991f-73001837294c
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: 1lHyOfeMQnJ6e6tq75lwxCeLH6TGvjWoMP4R8zlCcBI
+    short-id: 13f0524036c12fc7
+  client-fingerprint: chrome
+- name: US-vless-011-934ms
+  type: vless
+  server: 87.120.106.173
+  port: 443
+  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: worldoftanks.asia
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+- name: US-vless-012-962ms
+  type: vless
+  server: sawyers-debrief.sports-streams.org
+  port: 443
+  uuid: 41b1216b-01ba-4da7-83b1-4c7b69c4b213
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.samsung.com
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+- name: DE-vless-001-787ms
   type: vless
   server: 94.103.90.148
   port: 8111
@@ -681,7 +484,148 @@ proxies:
     path: /pilot-ws
     headers:
       Host: cascade-va304.axolab.org
-- name: SG-anytls-001-758ms
+- name: US-vless-013-946ms
+  type: vless
+  server: sawyers-debrief.sports-streams.org
+  port: 443
+  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: worldoftanks.asia
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+- name: KZ-vless-001-780ms
+  type: vless
+  server: 5.180.20.205
+  port: 10443
+  uuid: be0b86c7-0784-4f34-8776-10f8410d9220
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: kz1.myspeedytest.org
+  reality-opts:
+    public-key: 3iQcZzGuajRuGh2aR9Px1mRUQ7jQ7PU_5e_gZOaK7kY
+    short-id: 34dcdcbf662be8f8
+  client-fingerprint: firefox
+- name: IN-vless-001-846ms
+  type: vless
+  server: 135.126.72.14
+  port: 443
+  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.wikipedia.org
+  reality-opts:
+    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+    short-id: 8c2a1950542261ea
+  client-fingerprint: chrome
+- name: TW-anytls-001-828ms
+  type: anytls
+  server: tyu.zlstar.sbs
+  port: 25521
+  password: bde1e050-090c-436a-9a11-e66c8562cb8a
+  sni: 670.zlstar.sbs
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: JP-anytls-001-909ms
+  type: anytls
+  server: bii.zlstar.sbs
+  port: 45366
+  password: bde1e050-090c-436a-9a11-e66c8562cb8a
+  sni: 990.zlstar.sbs
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: SA-vless-001-950ms
+  type: vless
+  server: 130.94.120.81
+  port: 443
+  uuid: 02889acc-ec94-4529-bb57-1ea9c0c82d92
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: H9m_8VF9PWF2NTCNCJT38h3zFB5rj0rC33NI56UVQ2w
+    short-id: bab903504066c4ca
+  client-fingerprint: firefox
+- name: AU-anytls-001-1036ms
+  type: anytls
+  server: tyu.zlstar.sbs
+  port: 20450
+  password: bde1e050-090c-436a-9a11-e66c8562cb8a
+  sni: 223.zlstar.sbs
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: HK-vless-001-956ms
+  type: vless
+  server: 103.238.227.211
+  port: 21004
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: 2f34703f16523c80
+  client-fingerprint: chrome
+- name: HK-vless-002-948ms
+  type: vless
+  server: 103.238.227.211
+  port: 21003
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: eb9539689690d35c
+  client-fingerprint: chrome
+- name: IN-vless-002-946ms
+  type: vless
+  server: 135.126.72.14
+  port: 443
+  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.wikipedia.org
+  reality-opts:
+    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+    short-id: 8c2a1950542261ea
+  client-fingerprint: firefox
+- name: TH-vless-001-1426ms
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: 4dad12f6-2e17-4578-90d0-2111db0f9404
+  udp: true
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /pro
+    headers:
+      Host: d3m1rd0rqz4xie.cloudfront.net
+- name: FR-anytls-002-1452ms
+  type: anytls
+  server: vvk.zlstar.sbs
+  port: 20053
+  password: bde1e050-090c-436a-9a11-e66c8562cb8a
+  sni: 225.zlstar.sbs
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: SG-anytls-001-700ms
   type: anytls
   server: tyu.zlstar.sbs
   port: 23444
@@ -689,7 +633,7 @@ proxies:
   sni: 993.zlstar.sbs
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: TW-anytls-002-872ms
+- name: TW-anytls-002-861ms
   type: anytls
   server: bii.zlstar.sbs
   port: 53276
@@ -697,7 +641,7 @@ proxies:
   sni: 663.zlstar.sbs
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: TW-anytls-003-894ms
+- name: TW-anytls-003-878ms
   type: anytls
   server: vvk.zlstar.sbs
   port: 35546
@@ -705,7 +649,7 @@ proxies:
   sni: 991.zlstar.sbs
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: JP-anytls-002-940ms
+- name: JP-anytls-002-889ms
   type: anytls
   server: tyu.zlstar.sbs
   port: 53277
@@ -713,7 +657,7 @@ proxies:
   sni: 664.zlstar.sbs
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: HK-anytls-001-959ms
+- name: HK-anytls-001-918ms
   type: anytls
   server: tyu.zlstar.sbs
   port: 56669
@@ -721,15 +665,7 @@ proxies:
   sni: 666.zlstar.sbs
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: US-anytls-001-1277ms
-  type: anytls
-  server: tyu.zlstar.sbs
-  port: 24532
-  password: bde1e050-090c-436a-9a11-e66c8562cb8a
-  sni: 662.zlstar.sbs
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: US-anytls-002-1289ms
+- name: US-anytls-001-1261ms
   type: anytls
   server: bii.zlstar.sbs
   port: 25541
@@ -737,139 +673,14 @@ proxies:
   sni: 992.zlstar.sbs
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: US-ss-002-106ms
+- name: US-ss-002-143ms
   type: ss
   server: 169.197.141.84
   port: 443
   cipher: chacha20-ietf-poly1305
   password: TyWIy6paiFUX
   udp: true
-- name: US-vless-015-171ms
-  type: vless
-  server: 151.101.1.242
-  port: 443
-  uuid: d072677e-98c2-4ff0-a38f-4853af740ee1
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: minimize-evenness.cdn-content.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: minimize-evenness.cdn-content.com
-- name: US-vless-016-190ms
-  type: vless
-  server: guessable-turnpikes.cdn-content.com
-  port: 443
-  uuid: 93394fb6-1fde-414c-ae34-254985a79ae5
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guessable-turnpikes.cdn-content.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: guessable-turnpikes.cdn-content.com
-- name: US-vless-017-176ms
-  type: vless
-  server: piracy-android.video-streams.org
-  port: 443
-  uuid: 71ee5343-b431-44be-bed7-22b9b9f7253c
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: piracy-android.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: piracy-android.video-streams.org
-- name: US-vless-018-217ms
-  type: vless
-  server: guessable-turnpikes.cdn-content.com
-  port: 443
-  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guessable-turnpikes.cdn-content.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: guessable-turnpikes.cdn-content.com
-- name: US-vless-019-169ms
-  type: vless
-  server: minimize-evenness.cdn-content.com
-  port: 443
-  uuid: e836302b-2ab2-4286-b584-c1dcf2c2e6a0
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: minimize-evenness.cdn-content.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: minimize-evenness.cdn-content.com
-- name: US-vless-020-231ms
-  type: vless
-  server: adheres-scruple.quick-cdn.net
-  port: 443
-  uuid: 316f013e-4cf9-4a02-8415-73c22932594a
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: adheres-scruple.quick-cdn.net
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: adheres-scruple.quick-cdn.net
-- name: US-vless-021-322ms
-  type: vless
-  server: lassos-valves.cdn-content.com
-  port: 443
-  uuid: 6fc7c26a-db1d-479c-96b8-a40a05fbc1df
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: lassos-valves.cdn-content.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: lassos-valves.cdn-content.com
-- name: US-vless-022-388ms
-  type: vless
-  server: 199.232.153.242
-  port: 443
-  uuid: a375fa6a-bef7-4f71-92f0-17976e5afaac
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: minimize-evenness.cdn-content.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: minimize-evenness.cdn-content.com
-- name: NL-vless-001-306ms
+- name: NL-vless-001-366ms
   type: vless
   server: 89.105.212.7
   port: 443
@@ -883,7 +694,7 @@ proxies:
     public-key: NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA
     short-id: d27809ab7c93561d
   client-fingerprint: firefox
-- name: AT-vmess-001-337ms
+- name: AT-vmess-001-415ms
   type: vmess
   server: 82.110.60.60
   port: 11371
@@ -893,50 +704,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: DE-vless-002-358ms
-  type: vless
-  server: 45.13.226.192
-  port: 443
-  uuid: 8850dcb3-3978-488e-899c-18def71e1ad9
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: de.galactichub.online
-  reality-opts:
-    public-key: GBO_paFyK9FihgPMH8r_vHa4IKMkSGfvAQ2fhPK_1H4
-    short-id: ''
-  client-fingerprint: chrome
-- name: NL-vless-002-292ms
-  type: vless
-  server: 144.31.172.157
-  port: 443
-  uuid: 04ba63b1-be37-4feb-b7b4-d1cba7b94e15
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: git.wetkiss.ru
-  reality-opts:
-    public-key: NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA
-    short-id: d27809ab7c93561d
-  client-fingerprint: firefox
-- name: DE-vless-003-743ms
-  type: vless
-  server: star0.kharabetam.de
-  port: 2053
-  uuid: 3afeca27-8f56-4573-aa5d-1b6739586e54
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: cld.kharabetam.de
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /NoBodyKnowS
-    headers:
-      Host: cld.kharabetam.de
-- name: JP-vmess-002-2616ms
+- name: JP-vmess-002-453ms
   type: vmess
   server: 129.225.236.29
   port: 26965
@@ -951,7 +719,14 @@ proxies:
     path: /8a2fb1ed-0a9f-4de4-b16e-41c6014db025-vm
     headers:
       Host: www.bing.com
-- name: VN-anytls-001-881ms
+- name: FR-ss-001-1112ms
+  type: ss
+  server: 169.58.46.72
+  port: 8388
+  cipher: aes-256-gcm
+  password: rkNqU6U3TSbqsET81+XXz2omLJrPEStpZrO4+waMn2c=
+  udp: true
+- name: VN-anytls-001-864ms
   type: anytls
   server: vvk.zlstar.sbs
   port: 20160
@@ -959,7 +734,7 @@ proxies:
   sni: 994.zlstar.sbs
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: TH-vless-002-1859ms
+- name: TH-vless-002-1377ms
   type: vless
   server: aisplay.ais.co.th
   port: 80
@@ -972,115 +747,374 @@ proxies:
     path: /hag
     headers:
       Host: dqui7e5fwurxg.cloudfront.net
-- name: FR-ss-001-519ms
-  type: ss
-  server: 169.58.46.72
-  port: 8388
-  cipher: aes-256-gcm
-  password: rkNqU6U3TSbqsET81+XXz2omLJrPEStpZrO4+waMn2c=
-  udp: true
-- name: Other-vless-001-835ms
-  type: vless
-  server: 18.238.217.109
-  port: 80
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
-  udp: true
-  tls: false
+- name: US-anytls-002-1308ms
+  type: anytls
+  server: vvk.zlstar.sbs
+  port: 53888
+  password: bde1e050-090c-436a-9a11-e66c8562cb8a
+  sni: 671.zlstar.sbs
   skip-cert-verify: true
+  client-fingerprint: chrome
+- name: US-vless-014-93ms
+  type: vless
+  server: 2.27.197.1
+  port: 443
+  uuid: 3835ddf1-0858-47f9-9bf4-38e6b9db5aa2
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: 1.1.1.1
+  reality-opts:
+    public-key: fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI
+    short-id: db04ce8bdb8900f1
+  client-fingerprint: firefox
+- name: US-vless-015-199ms
+  type: vless
+  server: barbered-mattocks.video-streams.org
+  port: 443
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: barbered-mattocks.video-streams.org
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /put
+    path: /ws
     headers:
-      Host: ds6fb3q8fg3nh.cloudfront.net
-- name: IN-trojan-001-6757ms
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+      Host: barbered-mattocks.video-streams.org
+- name: US-vless-016-206ms
+  type: vless
+  server: joyfuller-altruists.quick-cdn.net
+  port: 443
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
   udp: true
-  sni: www.biliimg.com
+  tls: true
   skip-cert-verify: true
+  servername: joyfuller-altruists.quick-cdn.net
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: joyfuller-altruists.quick-cdn.net
+- name: US-vless-017-227ms
+  type: vless
+  server: imaginary-warren.video-streams.org
+  port: 443
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: imaginary-warren.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: imaginary-warren.video-streams.org
+- name: US-vless-018-258ms
+  type: vless
+  server: 192.220.35.23
+  port: 443
+  uuid: 7f23e991-37ac-4714-9abb-e5b1bf8b1161
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: eqsVdvVdKt-E9SrP8jPaQSVE6f0oPYjNJWTxKGkXPRI
+    short-id: 6eb42a46a2e0564e
+  client-fingerprint: firefox
+- name: US-ss-003-137ms
+  type: ss
+  server: 169.197.141.149
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: US-vless-019-432ms
+  type: vless
+  server: 151.101.21.242
+  port: 443
+  uuid: f80cfcb4-9bd1-4a0d-a50b-28e3eea107d8
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: bounded-crammed.video-streams.org
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: bounded-crammed.video-streams.org
+- name: NL-vless-002-370ms
+  type: vless
+  server: 141.0.187.119
+  port: 443
+  uuid: 491819d4-486e-4f7f-83d5-d3b7e3824186
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: grafana.wetkiss.ru
+  reality-opts:
+    public-key: NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA
+    short-id: d27809ab7c93561d
+  client-fingerprint: chrome
+- name: NL-vless-003-342ms
+  type: vless
+  server: 89.105.212.7
+  port: 443
+  uuid: f05abbe5-07a0-423b-b80f-a68bafda56e0
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: metrics.wetkiss.ru
+  reality-opts:
+    public-key: NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA
+    short-id: d27809ab7c93561d
+  client-fingerprint: firefox
+- name: NL-vless-004-466ms
+  type: vless
+  server: 153.76.190.31
+  port: 2083
+  uuid: d65fb384-5029-4edf-bdc7-0f5960600e3d
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: speedtestmark.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vless-ws
+    headers:
+      Host: speedtestmark.com
+- name: NL-vless-005-489ms
+  type: vless
+  server: 141.0.187.228
+  port: 2083
+  uuid: 71b9b927-f2bd-4443-bd61-85518410be69
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: speedtestmark.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vless-ws
+    headers:
+      Host: speedtestmark.com
+- name: DE-vless-002-527ms
+  type: vless
+  server: cdn.id.supercell.com
+  port: 443
+  uuid: fd2b9390-a192-416b-a5aa-d36032109cb3
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: d2h008me94llq4.cloudfront.net
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /ddeb189f4c124344a2023128
+    headers:
+      Host: d2h008me94llq4.cloudfront.net
+- name: NL-vless-006-436ms
+  type: vless
+  server: nl01.oasisv.su
+  port: 443
+  uuid: 313d5e18-7c14-4c53-a87a-a20b64899b74
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: nl01.oasisv.su
+  reality-opts:
+    public-key: mv_C6anmb0xLo3au9iO2ScAXg6VUM2e-44mRk76yhhs
+    short-id: e632bdae512b4ccc
+  client-fingerprint: chrome
+- name: JP-vless-005-574ms
+  type: vless
+  server: 139.162.91.182
+  port: 443
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: PH-anytls-001-821ms
+  type: anytls
+  server: bii.zlstar.sbs
+  port: 20020
+  password: bde1e050-090c-436a-9a11-e66c8562cb8a
+  sni: 221.zlstar.sbs
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: HK-vless-003-645ms
+  type: vless
+  server: 103.143.81.88
+  port: 8443
+  uuid: c1ab3442-af28-41f9-833c-d1ff68b0fc43
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: 0ndMUNRbnevBKJkFTXZJKKaUmtOhYLIRFu453oMOaWE
+    short-id: 6ba85179e30d4fc2
+  client-fingerprint: chrome
+- name: JP-vless-006-450ms
+  type: vless
+  server: 43.167.222.161
+  port: 8443
+  uuid: cc3e05f7-7971-4e82-bf03-f02feee5bb56
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: mXhU1DPXD32ff2fenSVr87c-SvWcbXgdaPNVoNMT8AY
+    short-id: 0123456789abcdef
+  client-fingerprint: firefox
+- name: IT-anytls-001-1081ms
+  type: anytls
+  server: bii.zlstar.sbs
+  port: 20190
+  password: bde1e050-090c-436a-9a11-e66c8562cb8a
+  sni: 230.zlstar.sbs
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: JP-vless-007-1242ms
+  type: vless
+  server: 209.248.46.191
+  port: 8443
+  uuid: 01031a63-071e-4f08-be37-1cfd2ff60f4c
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.python.org
+  reality-opts:
+    public-key: NM9noyeTi5SKN77e51syM3p7FzovacWP_qUwlKqfKTw
+    short-id: a26069da
+  client-fingerprint: chrome
+- name: KR-vless-002-505ms
+  type: vless
+  server: 72.155.88.50
+  port: 443
+  uuid: 679ac476-f488-4491-983e-c916c0972bbc
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: gateway.icloud.com
+  reality-opts:
+    public-key: s0MV-5CfLpqjx0-lGaYOuLZYoUDIX1RPsOfu2ieHuk4
+    short-id: b78b992ea8516674
+  client-fingerprint: chrome
 proxy-groups:
 - name: 自动选择
   type: url-test
   proxies: &id001
-  - US-vless-001-249ms
-  - US-ss-001-179ms
-  - US-vless-002-286ms
-  - GB-vless-001-298ms
-  - GB-vless-002-289ms
-  - GB-vless-003-290ms
-  - US-vless-003-2790ms
-  - JP-vless-001-665ms
-  - JP-vless-002-665ms
-  - JP-vless-003-673ms
-  - KR-vless-001-658ms
-  - NG-ss-001-602ms
-  - RU-vless-001-528ms
-  - SA-vless-001-897ms
-  - KZ-vless-001-656ms
-  - SG-vmess-001-716ms
-  - TH-vless-001-1656ms
-  - HK-vless-001-959ms
-  - IN-vless-001-860ms
-  - SG-vless-001-1000ms
-  - HK-vless-002-961ms
-  - US-vless-004-228ms
-  - FR-anytls-001-363ms
-  - US-vless-005-255ms
-  - US-vless-006-234ms
-  - US-vmess-001-124ms
-  - US-vless-007-222ms
-  - US-vless-008-153ms
-  - US-vless-009-288ms
-  - CH-vless-001-336ms
-  - FI-vless-001-702ms
-  - US-vmess-002-453ms
-  - US-vmess-003-157ms
-  - US-vmess-004-154ms
-  - US-vless-010-691ms
-  - US-vless-011-1510ms
-  - US-vless-012-400ms
-  - US-vless-013-1847ms
-  - US-vless-014-1735ms
-  - SG-vless-002-758ms
-  - TW-anytls-001-898ms
-  - JP-anytls-001-933ms
-  - IN-vless-002-844ms
-  - AU-anytls-001-1022ms
-  - JP-vmess-001-5525ms
-  - FR-anytls-002-1468ms
-  - JP-vless-004-687ms
-  - RO-vless-001-1062ms
-  - RO-vless-002-1055ms
-  - DE-vless-001-1305ms
-  - SG-anytls-001-758ms
-  - TW-anytls-002-872ms
-  - TW-anytls-003-894ms
-  - JP-anytls-002-940ms
-  - HK-anytls-001-959ms
-  - US-anytls-001-1277ms
-  - US-anytls-002-1289ms
-  - US-ss-002-106ms
-  - US-vless-015-171ms
-  - US-vless-016-190ms
-  - US-vless-017-176ms
-  - US-vless-018-217ms
-  - US-vless-019-169ms
-  - US-vless-020-231ms
-  - US-vless-021-322ms
-  - US-vless-022-388ms
-  - NL-vless-001-306ms
-  - AT-vmess-001-337ms
-  - DE-vless-002-358ms
-  - NL-vless-002-292ms
-  - DE-vless-003-743ms
-  - JP-vmess-002-2616ms
-  - VN-anytls-001-881ms
-  - TH-vless-002-1859ms
-  - FR-ss-001-519ms
-  - Other-vless-001-835ms
-  - IN-trojan-001-6757ms
+  - US-vless-001-131ms
+  - US-vmess-001-172ms
+  - US-vless-002-195ms
+  - US-vmess-002-195ms
+  - US-vless-003-180ms
+  - US-vless-004-173ms
+  - US-vless-005-161ms
+  - US-vless-006-171ms
+  - US-vmess-003-175ms
+  - US-vless-007-196ms
+  - US-vless-008-217ms
+  - US-vless-009-356ms
+  - US-ss-001-132ms
+  - US-vmess-004-1046ms
+  - FR-anytls-001-439ms
+  - GB-vless-001-360ms
+  - US-vless-010-644ms
+  - GB-vless-002-359ms
+  - CH-vless-001-402ms
+  - JP-vmess-001-448ms
+  - JP-vless-001-570ms
+  - JP-vless-002-574ms
+  - JP-vless-003-579ms
+  - JP-vless-004-573ms
+  - GB-vless-003-379ms
+  - KR-vless-001-550ms
+  - RU-vless-001-645ms
+  - FI-vless-001-745ms
+  - NG-ss-001-654ms
+  - SG-vmess-001-627ms
+  - SG-vless-001-655ms
+  - US-vless-011-934ms
+  - US-vless-012-962ms
+  - DE-vless-001-787ms
+  - US-vless-013-946ms
+  - KZ-vless-001-780ms
+  - IN-vless-001-846ms
+  - TW-anytls-001-828ms
+  - JP-anytls-001-909ms
+  - SA-vless-001-950ms
+  - AU-anytls-001-1036ms
+  - HK-vless-001-956ms
+  - HK-vless-002-948ms
+  - IN-vless-002-946ms
+  - TH-vless-001-1426ms
+  - FR-anytls-002-1452ms
+  - SG-anytls-001-700ms
+  - TW-anytls-002-861ms
+  - TW-anytls-003-878ms
+  - JP-anytls-002-889ms
+  - HK-anytls-001-918ms
+  - US-anytls-001-1261ms
+  - US-ss-002-143ms
+  - NL-vless-001-366ms
+  - AT-vmess-001-415ms
+  - JP-vmess-002-453ms
+  - FR-ss-001-1112ms
+  - VN-anytls-001-864ms
+  - TH-vless-002-1377ms
+  - US-anytls-002-1308ms
+  - US-vless-014-93ms
+  - US-vless-015-199ms
+  - US-vless-016-206ms
+  - US-vless-017-227ms
+  - US-vless-018-258ms
+  - US-ss-003-137ms
+  - US-vless-019-432ms
+  - NL-vless-002-370ms
+  - NL-vless-003-342ms
+  - NL-vless-004-466ms
+  - NL-vless-005-489ms
+  - DE-vless-002-527ms
+  - NL-vless-006-436ms
+  - JP-vless-005-574ms
+  - PH-anytls-001-821ms
+  - HK-vless-003-645ms
+  - JP-vless-006-450ms
+  - IT-anytls-001-1081ms
+  - JP-vless-007-1242ms
+  - KR-vless-002-505ms
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
